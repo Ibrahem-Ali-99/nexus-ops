@@ -1,8 +1,8 @@
 {
   "ok": true,
   "output": "release/phase-9d-candidate",
-  "file_count": 568,
+  "file_count": 580,
   "personal_mail_remaining_in_candidate": [],
-  "source_commit": "4ce1f6d420e1f42c8a7fa817794c4fcd6e954bcf",
+  "source_commit": "3618b334da708ce4972f618aef2f34cbf0bba8a3",
   "github_hosted_verification_passed": false
 }

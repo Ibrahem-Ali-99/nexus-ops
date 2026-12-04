@@ -1,9 +1,9 @@
 {
   "kind": "phase_9d_release_candidate",
-  "created_at": "2026-12-04T16:23:09.574593+00:00",
-  "source_commit": "3618b334da708ce4972f618aef2f34cbf0bba8a3",
+  "created_at": "2026-12-04T16:24:41.277896+00:00",
+  "source_commit": "9b9ed3c79788acb75ae48e4e4cd22555ec36e66e",
   "output": "release/phase-9d-candidate",
-  "file_count": 580,
+  "file_count": 582,
   "personal_mail_remaining_in_candidate": [],
   "publication_pushed": false,
   "github_hosted_verification_passed": false,
@@ -46,7 +46,7 @@
     },
     {
       "path": "Dockerfile.n8n",
-      "sha256": "e498ee6269bd0ac8ec58b2b5f10e26b94636e8636c4bf36043eebfdee0cd8c15",
+      "sha256": "43b8dc45636c723be6f4e242343721c5c7c85fcdb3a9a71b0fea0a952ecd305f",
       "personal_mail_hits": 0
     },
     {
@@ -1275,6 +1275,16 @@
       "personal_mail_hits": 0
     },
     {
+      "path": "eval/invoice_trust_boundary.cjs",
+      "sha256": "c8da0f619b3bc7573967289c5b69750cc38c147d6fafc87b303ab8e93c03324e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/metrics.py",
+      "sha256": "ac0b5fe24697e68bbb91f6e3c4b7f740cd355eef1381e541ed6e72b880a08f77",
+      "personal_mail_hits": 0
+    },
+    {
       "path": "eval/results/phase-7b-5-final-scorecard.json",
       "sha256": "a130bf8fc69915acccf2d31b6d4c68b3f5c20c2b87181f018c05721e69bdac4d",
       "personal_mail_hits": 0
@@ -1356,7 +1366,7 @@
     },
     {
       "path": "eval/results/phase-9d-release-candidate.json",
-      "sha256": "996dfddad35b48b627e90193690670da63876af27c7e795b8d333141df1130e6",
+      "sha256": "0221b0aec2c5c5794b4ed364061650ae634e4db1ba933ebab2b80ffe0372bf76",
       "personal_mail_hits": 0
     },
     {
@@ -1371,7 +1381,7 @@
     },
     {
       "path": "eval/results/phase-9d-unit-checks.json",
-      "sha256": "2c216d49d4adc3ffce4fdeefae3bf4b18c84d5f5db36dd7282668478edded6fe",
+      "sha256": "11e6364208e1df13749554e2b900667ad173e27212bb6d3b9e548c834866c727",
       "personal_mail_hits": 0
     },
     {
@@ -1806,7 +1816,7 @@
     },
     {
       "path": "scripts/package_phase_9d_release.py",
-      "sha256": "84b178c6cb54bfdac310789e63e46eb1bf8a72e0fbebb8b11a09157003c8c696",
+      "sha256": "f93c52ad797daf268e904aad3e0d83bae412ffe49ab0288b91b2064ac6ffbb5b",
       "personal_mail_hits": 0
     },
     {

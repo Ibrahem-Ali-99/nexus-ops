@@ -49,6 +49,8 @@ INCLUDE_GLOBS = [
     "release/phase-9c-acceptance/**",
     "release/sanitized-exports/**",
     "eval/__init__.py",
+    "eval/metrics.py",
+    "eval/invoice_trust_boundary.cjs",
     "eval/commercial/**",
     "eval/results/phase-7b-5-final-scorecard.json",
     "eval/results/phase-9b-*.json",
