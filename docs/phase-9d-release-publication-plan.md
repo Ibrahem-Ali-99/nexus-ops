@@ -1,6 +1,6 @@
 # Phase 9D — Release Publication Plan
 
-**Checkpoint:** Stop before push/publish. Explicit owner authorization required.
+**Checkpoint:** Publication authorized and executed on 2026-12-04. Public `main` updated via forward commits (no force-push). GitHub-hosted CI Verify and Linux IQ succeeded; Class C reference-model acceptance remains deferred.
 
 ## Context
 

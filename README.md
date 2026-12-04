@@ -218,7 +218,7 @@ Details: [Phase 9D CI/CD verification](docs/phase-9d-ci-cd-verification.md) · [
 - External Gmail / Telegram / live CRM write paths are inactive in the documented localhost posture and are not claimed as verified production integrations.
 - Broader production requirements (TLS, remote access, image advisories, off-host backup custody, multi-operator governance) remain open.
 - Free GitHub-hosted runners do not provide NVIDIA GPUs; warm CPU inference for `qwen3:8b` was measured ~151s and is not interactive-capable.
-- GitHub-hosted verification must succeed on GitHub before CI badges are treated as green evidence; local packaging alone is insufficient.
+- After publication, treat CI Verify / CI Linux IQ badges as GitHub-hosted evidence only when those workflows are green on `main` (see [phase-9d-ci-cd-verification.md](docs/phase-9d-ci-cd-verification.md) for recorded run URLs).
 
 ---
 

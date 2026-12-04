@@ -1,6 +1,6 @@
 # Phase 9D — CI/CD and Independent Verification
 
-**Status:** Local infrastructure prepared; **GitHub-hosted execution not claimed until workflows run successfully on GitHub**  
+**Status:** Public GitHub-hosted CI Verify and Linux IQ succeeded on 2026-12-04 (see run URLs below). Full reference-model (Class C) acceptance remains deferred.  
 **Source baseline:** Phase 9A–9C through commit `e4bb1ac`
 
 ## Objectives
@@ -78,9 +78,23 @@ Reports: JSON, JUnit XML, HTML under `eval/results/phase-9c-*` plus `phase-9d-ac
 
 Do not silently suppress findings — record exceptions in `phase-9d-security-checks.json`.
 
+## GitHub-hosted evidence (public repository)
+
+Public repo: https://github.com/Ibrahem-Ali-99/nexus-ops  
+Public tip at verification: `5e0398e` lineage culminating in dashboard IQ fix commit on `main`.
+
+| Workflow | Result | Duration (wall) | URL |
+| --- | --- | --- | --- |
+| CI Verify | success | ~3m27s | https://github.com/Ibrahem-Ali-99/nexus-ops/actions/runs/47378247201 |
+| CI Linux IQ | success | ~3m57s job / ~4m wall | https://github.com/Ibrahem-Ali-99/nexus-ops/actions/runs/47378247025 |
+
+Downloadable artifacts from those runs include `phase-9d-static-checks`, `phase-9d-unit-checks`, `phase-9d-security-checks`, `phase-9d-workflow-graph`, `phase-9d-npm-audit`, `phase-9d-trivy-dashboard`, `phase-9d-release-candidate-manifest`, `phase-9c-acceptance-historical`, and `phase-9d-linux-iq`.
+
+Phase 9C **44/44** remains **historical local greenfield** evidence uploaded by the historical job — not a GitHub-hosted reproduction of native reference-model acceptance.
+
 ## Local validation performed in Phase 9D authoring
 
-See completion report / `eval/results/phase-9d-*.json` produced during local runs. These are **not** GitHub-hosted results.
+See `eval/results/phase-9d-*.json` produced during local runs. Local packaging/smoke results are distinct from the GitHub-hosted runs above.
 
 ## Operational preservation
 

@@ -1,7 +1,7 @@
 {
   "kind": "phase_9d_release_candidate",
-  "created_at": "2026-12-04T16:38:30.988733+00:00",
-  "source_commit": "914b8db652b4ade917daa5497b0d27dceff7acdf",
+  "created_at": "2026-12-04T16:43:20.501279+00:00",
+  "source_commit": "34e4adb189f5d3840e5947f82b7899ef3cc2351e",
   "output": "release/phase-9d-candidate",
   "file_count": 583,
   "personal_mail_remaining_in_candidate": [],
@@ -51,7 +51,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "256ea4a84f6243764e402f462d3dbf97323109de9f9f46d149af2c25a4a6ff42",
+      "sha256": "98aca3c4867f1cf6d322933d7e053c24b1838aab4d540ad431efc3898f4f12fa",
       "personal_mail_hits": 0
     },
     {
@@ -1131,12 +1131,12 @@
     },
     {
       "path": "docs/phase-9d-ci-cd-verification.md",
-      "sha256": "1a9df1be5e901d7497276b768d93f66ac5f3adb96f103445bfebfaed6c03b3a3",
+      "sha256": "59bdc3baf904e86a1846d1276014e74209e21317c5b46188fe6a9dcda9b326e5",
       "personal_mail_hits": 0
     },
     {
       "path": "docs/phase-9d-release-publication-plan.md",
-      "sha256": "b49835b2b9dd62b4ff6e95e221fc9901e9cb0137b82c266a4cd82a4f0e89a794",
+      "sha256": "4b679a6b4600609dd189be6c5437e164a0231263c48a0d488fc477cd709ec5a4",
       "personal_mail_hits": 0
     },
     {
@@ -1371,7 +1371,7 @@
     },
     {
       "path": "eval/results/phase-9d-release-candidate.json",
-      "sha256": "d839f702012eb80d9186b493e1dd53cdb4c27cacdd97dd93023bb3878135ff29",
+      "sha256": "139cab4b3fcfce57928b51d23bc528d0f28b2ae0b4c072ed74476aa374fcd5b5",
       "personal_mail_hits": 0
     },
     {
