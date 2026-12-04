@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Phase 9E Failure Recovery</title>
+<style>body{font-family:Segoe UI,sans-serif;margin:2rem} table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #ddd;padding:.4rem;text-align:left} th{background:#f4f4f4}
+pre{background:#f7f7f7;padding:1rem;overflow:auto}</style></head><body>
+<h1>Phase 9E Failure Recovery</h1>
+<pre>{
+  &quot;phase&quot;: &quot;9E&quot;,
+  &quot;kind&quot;: &quot;failure_recovery&quot;,
+  &quot;ok&quot;: true,
+  &quot;duration_s&quot;: 36.74,
+  &quot;finished_at&quot;: &quot;2026-12-04T17:10:31.332089+00:00&quot;,
+  &quot;constraints&quot;: [
+    &quot;No Docker Desktop restart&quot;,
+    &quot;No host crash&quot;,
+    &quot;No operational mutation&quot;
+  ]
+}</pre>
+<table><thead><tr><th>Case</th><th>Status</th><th>Duration</th><th>Detail</th></tr></thead>
+<tbody><tr><td>database_temporary_unavailability</td><td style='color:#0a7'>pass</td><td>4.63s</td><td>recovered_in_s=0.1</td></tr><tr><td>ollama_unavailability</td><td style='color:#0a7'>pass</td><td>4.43s</td><td>recovered_in_s=0.0</td></tr><tr><td>espocrm_unavailability</td><td style='color:#0a7'>pass</td><td>8.43s</td><td>recovered_in_s=2.1</td></tr><tr><td>dashboard_interruption</td><td style='color:#0a7'>pass</td><td>7.58s</td><td>recovered_in_s=2.1</td></tr><tr><td>notification_delivery_failure_simulated</td><td style='color:#0a7'>pass</td><td>0.00s</td><td>Telegram/Gmail publishers remain inactive on greenfield; failure mode is non-delivery by configuration.</td></tr><tr><td>queue_depth_observation</td><td style='color:#0a7'>pass</td><td>0.53s</td><td>121
+</td></tr><tr><td>interrupted_workflow_runtime_n8n_restart</td><td style='color:#0a7'>pass</td><td>9.89s</td><td>recovered_in_s=4.1</td></tr><tr><td>ops_volumes_preserved</td><td style='color:#0a7'>pass</td><td>0.00s</td><td>operational volumes compared before/after</td></tr></tbody></table></body></html>

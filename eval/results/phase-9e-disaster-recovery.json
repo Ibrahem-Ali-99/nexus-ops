@@ -1,0 +1,191 @@
+{
+  "summary": {
+    "phase": "9E",
+    "kind": "disaster_recovery",
+    "ok": true,
+    "duration_s": 8.91,
+    "measured_restore_s": 3.055103302001953,
+    "measured_recovery_path": "greenfield pg_dump -> disposable postgres:18 volume restore",
+    "rto_rpo_claims": "none \u2014 measured restore duration only; no unsupported guarantees",
+    "artifacts": {
+      "dump": ".release-backups\\phase-9e\\greenfield-6a3241e9.dump"
+    },
+    "limitations": [
+      "EspoCRM file/SQL restore drill not repeated in this runner (postgres integrity primary).",
+      "Post-restore native n8n execution against disposable-only DB not wired (requires full stack).",
+      "Dashboard availability verified on greenfield separately, not on disposable-only DB."
+    ],
+    "finished_at": "2026-12-04T17:11:03.258293+00:00"
+  },
+  "cases": [
+    {
+      "id": "host_memory_gate",
+      "status": "pass",
+      "detail": "free_gib=2.79; pg_only_floor=1.5; full_stack_floor=3.0",
+      "duration_s": 0.0
+    },
+    {
+      "id": "greenfield_postgres_backup",
+      "status": "pass",
+      "detail": "bytes=2621651",
+      "duration_s": 0.9060115814208984
+    },
+    {
+      "id": "disposable_volume_created",
+      "status": "pass",
+      "detail": "nexus-ops-dr-9e-6a3241e9-pg",
+      "duration_s": 0.04089021682739258
+    },
+    {
+      "id": "disposable_postgres_ready",
+      "status": "pass",
+      "detail": "nexus-ops-dr-9e-6a3241e9-pg",
+      "duration_s": 2.5665361881256104
+    },
+    {
+      "id": "restore_integrity_nexus_ops_tables",
+      "status": "pass",
+      "detail": "nexus_ops_tables=58 migrations=59|59 pg_restore_code=1",
+      "duration_s": 3.055103302001953
+    },
+    {
+      "id": "isolated_credentials_key_preserved_on_source",
+      "status": "pass",
+      "detail": "Source greenfield encryption key retained; DR container uses disposable password only.",
+      "duration_s": 0.00015592575073242188
+    },
+    {
+      "id": "restore_not_on_operational_or_greenfield_volumes",
+      "status": "pass",
+      "detail": "nexus-ops-dr-9e-6a3241e9-pg",
+      "duration_s": 0.03877139091491699
+    },
+    {
+      "id": "ops_volumes_preserved",
+      "status": "pass",
+      "detail": "operational volumes compared before/after",
+      "duration_s": 0.0
+    }
+  ],
+  "steps": [
+    {
+      "id": "host_memory_gate",
+      "status": "pass",
+      "ok": true,
+      "detail": "free_gib=2.79; pg_only_floor=1.5; full_stack_floor=3.0",
+      "duration_s": 0.0
+    },
+    {
+      "id": "greenfield_postgres_backup",
+      "status": "pass",
+      "ok": true,
+      "detail": "bytes=2621651",
+      "duration_s": 0.9060115814208984
+    },
+    {
+      "id": "disposable_volume_created",
+      "status": "pass",
+      "ok": true,
+      "detail": "nexus-ops-dr-9e-6a3241e9-pg",
+      "duration_s": 0.04089021682739258
+    },
+    {
+      "id": "disposable_postgres_ready",
+      "status": "pass",
+      "ok": true,
+      "detail": "nexus-ops-dr-9e-6a3241e9-pg",
+      "duration_s": 2.5665361881256104
+    },
+    {
+      "id": "restore_integrity_nexus_ops_tables",
+      "status": "pass",
+      "ok": true,
+      "detail": "nexus_ops_tables=58 migrations=59|59 pg_restore_code=1",
+      "duration_s": 3.055103302001953
+    },
+    {
+      "id": "isolated_credentials_key_preserved_on_source",
+      "status": "pass",
+      "ok": true,
+      "detail": "Source greenfield encryption key retained; DR container uses disposable password only.",
+      "duration_s": 0.00015592575073242188
+    },
+    {
+      "id": "restore_not_on_operational_or_greenfield_volumes",
+      "status": "pass",
+      "ok": true,
+      "detail": "nexus-ops-dr-9e-6a3241e9-pg",
+      "duration_s": 0.03877139091491699
+    }
+  ],
+  "preflight": {
+    "ok": true,
+    "isolation": {
+      "project": "nexus-ops-9b-greenfield",
+      "compose_file": "compose.greenfield-9b.yaml",
+      "env_file": ".env.9b-greenfield",
+      "ok": true,
+      "checks": [
+        {
+          "check": "project_not_operational",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "compose_file_distinct",
+          "ok": true,
+          "detail": "compose.greenfield-9b.yaml"
+        },
+        {
+          "check": "env_file_distinct",
+          "ok": true,
+          "detail": ".env.9b-greenfield"
+        },
+        {
+          "check": "no_greenfield_operational_volume_name_collision",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "container_naming_sane",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    "operational_baseline": {
+      "kind": "operational_baseline",
+      "mode": "read_only",
+      "compose_project": "nexus-ops",
+      "containers": [
+        "nexus-ops-dashboard-1\tUp 5 hours (healthy)\t127.0.0.1:5690->8000/tcp",
+        "nexus-ops-espocrm-1\tUp 5 hours (healthy)\t127.0.0.1:5680->80/tcp",
+        "nexus-ops-n8n-1\tUp 5 hours (healthy)\t127.0.0.1:5679->5678/tcp",
+        "nexus-ops-postgres-1\tUp 5 hours (healthy)\t5432/tcp",
+        "nexus-ops-ollama-1\tUp 5 hours (healthy)\t11434/tcp",
+        "nexus-ops-espocrm-daemon-1\tUp 5 hours (healthy)\t80/tcp",
+        "nexus-ops-espocrm-db-1\tUp 5 hours (healthy)\t3306/tcp"
+      ],
+      "volumes": [
+        "nexus-ops-espocrm-custom",
+        "nexus-ops-espocrm-custom-client",
+        "nexus-ops-espocrm-data",
+        "nexus-ops-espocrm-db-data",
+        "nexus-ops-n8n-data",
+        "nexus-ops-ollama-models",
+        "nexus-ops-postgres-data"
+      ],
+      "networks": [
+        "nexus-ops-9d-ci_default",
+        "nexus-ops-espocrm-frontend",
+        "nexus-ops-espocrm-internal",
+        "nexus-ops_default"
+      ]
+    },
+    "host_memory": {
+      "free_gib": 2.768,
+      "total_gib": 31.149
+    },
+    "captured_at": "2026-12-04T17:10:54.349001+00:00"
+  }
+}

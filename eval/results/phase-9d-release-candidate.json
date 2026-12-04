@@ -1,8 +1,19 @@
 {
   "ok": true,
   "output": "release/phase-9d-candidate",
-  "file_count": 583,
+  "file_count": 639,
   "personal_mail_remaining_in_candidate": [],
-  "source_commit": "914b8db652b4ade917daa5497b0d27dceff7acdf",
-  "github_hosted_verification_passed": false
+  "source_commit": "ad41e240a9ba90c4be305a3bd9dffa0b49f617d8",
+  "github_hosted_verification_passed": false,
+  "kind": "phase_9e_release_candidate",
+  "disclosures": {
+    "production_ready": false,
+    "sustained_reliability_qualification": "incomplete",
+    "full_stack_disaster_recovery_qualification": "incomplete",
+    "openssl_cves_cleared": [
+      "CVE-2026-107494",
+      "CVE-2026-124709"
+    ],
+    "residual_trivy_high_rows_documented": 47
+  }
 }

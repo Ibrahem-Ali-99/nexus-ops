@@ -210,6 +210,19 @@ py -3 scripts/ci/run_security_checks.py
 
 Details: [Phase 9D CI/CD verification](docs/phase-9d-ci-cd-verification.md) · [Phase 9C acceptance](docs/phase-9c-end-to-end-acceptance.md)
 
+## Phase 9E / 9E.1 security and reliability (current)
+
+| Item | Status |
+| --- | --- |
+| Dashboard OpenSSL remediation | **3.5.10-1~deb13u1** — CVE-2026-107494 and CVE-2026-124709 cleared from remediationscan |
+| Residual Trivy HIGH findings | **47 rows / 11 unique CVEs** retained and classified — **not suppressed** |
+| 15-minute reliability preflight | Measured on isolated greenfield (~900 s) |
+| Four-hour sustained soak | **Incomplete** (deferred; needs ≥4 GiB free host RAM with co-resident stacks) |
+| Full-stack disposable DR | **Incomplete** (postgres-only greenfield restore measured; CRM/n8n/dashboard stack not) |
+| Production readiness | **Not claimed** |
+
+Docs: [phase-9e1-security-remediation](docs/phase-9e1-security-remediation.md) · [phase-9e-reliability-qualification](docs/phase-9e-reliability-qualification.md) · [phase-9e-customer-exposure-readiness](docs/phase-9e-customer-exposure-readiness.md) · [phase-9e-disaster-recovery](docs/phase-9e-disaster-recovery.md)
+
 ## Current limitations
 
 - Scanned invoice extraction quality remains limited.
@@ -218,6 +231,7 @@ Details: [Phase 9D CI/CD verification](docs/phase-9d-ci-cd-verification.md) · [
 - External Gmail / Telegram / live CRM write paths are inactive in the documented localhost posture and are not claimed as verified production integrations.
 - Broader production requirements (TLS, remote access, image advisories, off-host backup custody, multi-operator governance) remain open.
 - Free GitHub-hosted runners do not provide NVIDIA GPUs; warm CPU inference for `qwen3:8b` was measured ~151s and is not interactive-capable.
+- Sustained four-hour reliability and full-stack disaster-recovery qualification remain incomplete (see Phase 9E disclosures above).
 - After publication, treat CI Verify / CI Linux IQ badges as GitHub-hosted evidence only when those workflows are green on `main` (see [phase-9d-ci-cd-verification.md](docs/phase-9d-ci-cd-verification.md) for recorded run URLs).
 
 ---

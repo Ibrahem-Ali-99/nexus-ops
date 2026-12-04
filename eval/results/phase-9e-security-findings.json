@@ -1,0 +1,237 @@
+{
+  "findings": [
+    {
+      "id": "NPM-0",
+      "source": "npm_audit",
+      "severity": "none",
+      "applicability": "dashboard npm dependencies",
+      "exploitability": "n/a",
+      "remediation": "none required",
+      "residual_risk": "Low \u2014 re-audit on dependency changes",
+      "status": "resolved"
+    },
+    {
+      "id": "PIP-SKIP",
+      "source": "pip_audit",
+      "severity": "info",
+      "applicability": "dashboard Python requirements",
+      "exploitability": "unknown until scanned",
+      "remediation": "install pip-audit in CI and block on critical",
+      "residual_risk": "Medium \u2014 scanner gap from Phase 9D persists locally",
+      "status": "open_gap"
+    },
+    {
+      "id": "CVE-2025-69720",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libncursesw6', 'libtinfo6', 'ncurses-base', 'ncurses-bin'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Base image refresh.",
+      "residual_risk": "Library present in image layers.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "ncurses",
+        "occurrence_count": 4
+      }
+    },
+    {
+      "id": "CVE-2026-119373",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libsqlite3-0'] applicable=conditional",
+      "exploitability": "low",
+      "remediation": "Upgrade libsqlite3 with base image; confirm no runtime sqlite usage.",
+      "residual_risk": "If a dependency opens sqlite, reassess.",
+      "status": "conditional_residual",
+      "evidence": {
+        "family": "sqlite3",
+        "occurrence_count": 1
+      }
+    },
+    {
+      "id": "CVE-2026-119374",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libsqlite3-0'] applicable=conditional",
+      "exploitability": "low",
+      "remediation": "Base image refresh.",
+      "residual_risk": "Transitive OS package residual.",
+      "status": "conditional_residual",
+      "evidence": {
+        "family": "sqlite3",
+        "occurrence_count": 1
+      }
+    },
+    {
+      "id": "CVE-2026-119379",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libsqlite3-0'] applicable=conditional",
+      "exploitability": "low",
+      "remediation": "Base image refresh.",
+      "residual_risk": "Transitive OS package residual.",
+      "status": "conditional_residual",
+      "evidence": {
+        "family": "sqlite3",
+        "occurrence_count": 1
+      }
+    },
+    {
+      "id": "CVE-2026-16742",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libsystemd0', 'libudev1'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Base image refresh.",
+      "residual_risk": "OS library residual.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "systemd/udev libs",
+        "occurrence_count": 2
+      }
+    },
+    {
+      "id": "CVE-2026-54369",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libacl1'] applicable=conditional",
+      "exploitability": "low_to_medium",
+      "remediation": "Upgrade libacl when Debian fix lands; keep read_only + cap_drop on dashboard.",
+      "residual_risk": "Shared library present; keep filesystem controls.",
+      "status": "conditional_residual",
+      "evidence": {
+        "family": "libacl symlink traversal",
+        "occurrence_count": 1
+      }
+    },
+    {
+      "id": "CVE-2026-76642",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['bsdutils', 'libblkid1', 'liblastlog2-2', 'libmount1', 'libsmartcols1', 'libuuid1', 'login', 'mount', 'util-linux'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Rebuild dashboard base image when Debian util-linux security updates are available.",
+      "residual_risk": "Supply-chain residual until base image refreshes.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "util-linux mount helper",
+        "occurrence_count": 9
+      }
+    },
+    {
+      "id": "CVE-2026-78408",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['bsdutils', 'libblkid1', 'liblastlog2-2', 'libmount1', 'libsmartcols1', 'libuuid1', 'login', 'mount', 'util-linux'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Track util-linux package updates in python:3.12-slim base.",
+      "residual_risk": "Same as sibling util-linux CVEs.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "util-linux nsenter cgroup",
+        "occurrence_count": 9
+      }
+    },
+    {
+      "id": "CVE-2026-78409",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['bsdutils', 'libblkid1', 'liblastlog2-2', 'libmount1', 'libsmartcols1', 'libuuid1', 'login', 'mount', 'util-linux'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Base image package update.",
+      "residual_risk": "Residual OS package risk.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "util-linux X-mount.subdir",
+        "occurrence_count": 9
+      }
+    },
+    {
+      "id": "CVE-2026-78410",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['bsdutils', 'libblkid1', 'liblastlog2-2', 'libmount1', 'libsmartcols1', 'libuuid1', 'login', 'mount', 'util-linux'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Base image package update.",
+      "residual_risk": "Residual OS package risk.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "util-linux restricted bind mounts",
+        "occurrence_count": 9
+      }
+    },
+    {
+      "id": "CVE-2026-9538",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['perl-base'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Base image refresh.",
+      "residual_risk": "Unused interpreter residual.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "perl-base",
+        "occurrence_count": 1
+      }
+    },
+    {
+      "id": "TRIVY-POLICY",
+      "source": "trivy/ci",
+      "severity": "advisory",
+      "applicability": "dashboard image HIGH findings classified individually; no silent suppressions",
+      "exploitability": "see per-CVE rows",
+      "remediation": "rebuild base image; OpenSSL applicable for TLS-in-image claims",
+      "residual_risk": "53 HIGH rows / unique CVEs retained as evidence",
+      "status": "recorded",
+      "evidence": {
+        "total_finding_rows": 47,
+        "unique_cves": 11,
+        "classification_summary": {
+          "applicable_true": [],
+          "applicable_conditional": [
+            "CVE-2026-119373",
+            "CVE-2026-119374",
+            "CVE-2026-119379",
+            "CVE-2026-54369"
+          ],
+          "not_applicable_in_deployed_config": [
+            "CVE-2025-69720",
+            "CVE-2026-16742",
+            "CVE-2026-76642",
+            "CVE-2026-78408",
+            "CVE-2026-78409",
+            "CVE-2026-78410",
+            "CVE-2026-9538"
+          ],
+          "undocumented": []
+        },
+        "suppress_for_green_report": false
+      }
+    },
+    {
+      "id": "N8N-AUDIT",
+      "source": "n8n audit CLI",
+      "severity": "info",
+      "applicability": "credentials/database/nodes/filesystem/instance categories",
+      "exploitability": "see report",
+      "remediation": "address high findings from native audit when actionable",
+      "residual_risk": "Review report_tail in results JSON",
+      "status": "pass",
+      "evidence": {
+        "exit_code": 0,
+        "sha256": "37a959fcbed60fb328f3f3b5cd022bd20de9f911e227607ce5509264b292382e"
+      }
+    },
+    {
+      "id": "RATE-LIMIT-READINESS",
+      "source": "architecture_review",
+      "severity": "medium",
+      "applicability": "dashboard/n8n/EspoCRM HTTP APIs under customer-accessible deployment",
+      "exploitability": "login throttle exists (2s); general API rate limits incomplete",
+      "remediation": "edge rate limits + WAF before public/showcase exposure",
+      "residual_risk": "Accepted for loopback; blocker for customer-accessible profile",
+      "status": "open_gap"
+    }
+  ],
+  "generated_at": "2026-12-04T18:29:58.494303+00:00"
+}

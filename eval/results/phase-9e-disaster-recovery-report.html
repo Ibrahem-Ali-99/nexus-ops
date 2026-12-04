@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Phase 9E Disaster Recovery</title>
+<style>body{font-family:Segoe UI,sans-serif;margin:2rem} table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #ddd;padding:.4rem;text-align:left} th{background:#f4f4f4}
+pre{background:#f7f7f7;padding:1rem;overflow:auto}</style></head><body>
+<h1>Phase 9E Disaster Recovery</h1>
+<pre>{
+  &quot;phase&quot;: &quot;9E&quot;,
+  &quot;kind&quot;: &quot;disaster_recovery&quot;,
+  &quot;ok&quot;: true,
+  &quot;duration_s&quot;: 8.91,
+  &quot;measured_restore_s&quot;: 3.055103302001953,
+  &quot;measured_recovery_path&quot;: &quot;greenfield pg_dump -&gt; disposable postgres:18 volume restore&quot;,
+  &quot;rto_rpo_claims&quot;: &quot;none \u2014 measured restore duration only; no unsupported guarantees&quot;,
+  &quot;artifacts&quot;: {
+    &quot;dump&quot;: &quot;.release-backups\\phase-9e\\greenfield-6a3241e9.dump&quot;
+  },
+  &quot;limitations&quot;: [
+    &quot;EspoCRM file/SQL restore drill not repeated in this runner (postgres integrity primary).&quot;,
+    &quot;Post-restore native n8n execution against disposable-only DB not wired (requires full stack).&quot;,
+    &quot;Dashboard availability verified on greenfield separately, not on disposable-only DB.&quot;
+  ],
+  &quot;finished_at&quot;: &quot;2026-12-04T17:11:03.258293+00:00&quot;
+}</pre>
+<table><thead><tr><th>Case</th><th>Status</th><th>Duration</th><th>Detail</th></tr></thead>
+<tbody><tr><td>host_memory_gate</td><td style='color:#0a7'>pass</td><td>0.00s</td><td>free_gib=2.79; pg_only_floor=1.5; full_stack_floor=3.0</td></tr><tr><td>greenfield_postgres_backup</td><td style='color:#0a7'>pass</td><td>0.91s</td><td>bytes=2621651</td></tr><tr><td>disposable_volume_created</td><td style='color:#0a7'>pass</td><td>0.04s</td><td>nexus-ops-dr-9e-6a3241e9-pg</td></tr><tr><td>disposable_postgres_ready</td><td style='color:#0a7'>pass</td><td>2.57s</td><td>nexus-ops-dr-9e-6a3241e9-pg</td></tr><tr><td>restore_integrity_nexus_ops_tables</td><td style='color:#0a7'>pass</td><td>3.06s</td><td>nexus_ops_tables=58 migrations=59|59 pg_restore_code=1</td></tr><tr><td>isolated_credentials_key_preserved_on_source</td><td style='color:#0a7'>pass</td><td>0.00s</td><td>Source greenfield encryption key retained; DR container uses disposable password only.</td></tr><tr><td>restore_not_on_operational_or_greenfield_volumes</td><td style='color:#0a7'>pass</td><td>0.04s</td><td>nexus-ops-dr-9e-6a3241e9-pg</td></tr><tr><td>ops_volumes_preserved</td><td style='color:#0a7'>pass</td><td>0.00s</td><td>operational volumes compared before/after</td></tr></tbody></table></body></html>

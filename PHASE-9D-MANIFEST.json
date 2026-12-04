@@ -1,13 +1,25 @@
 {
-  "kind": "phase_9d_release_candidate",
-  "created_at": "2026-12-04T16:43:20.501279+00:00",
-  "source_commit": "34e4adb189f5d3840e5947f82b7899ef3cc2351e",
+  "kind": "phase_9e_release_candidate",
+  "created_at": "2026-12-04T18:33:03.468953+00:00",
+  "source_commit": "b6b39bf4218dfc1bfa626aab4b28e0e4a2fb9e52",
   "output": "release/phase-9d-candidate",
-  "file_count": 583,
+  "file_count": 640,
   "personal_mail_remaining_in_candidate": [],
   "publication_pushed": false,
   "github_hosted_verification_passed": false,
   "includes_ci_workflows": true,
+  "includes_phase_9e_evidence": true,
+  "includes_phase_9e1_openssl_remediation": true,
+  "disclosures": {
+    "production_ready": false,
+    "sustained_reliability_qualification": "incomplete",
+    "full_stack_disaster_recovery_qualification": "incomplete",
+    "openssl_cves_cleared": [
+      "CVE-2026-107494",
+      "CVE-2026-124709"
+    ],
+    "residual_trivy_high_rows_documented": 47
+  },
   "files": [
     {
       "path": ".env.example",
@@ -26,12 +38,12 @@
     },
     {
       "path": ".github/workflows/ci-verify.yml",
-      "sha256": "0a0ff2ab9e616915b30ed8b8fde461d59916e1310b5eb8b3e4edf2253a9aefa8",
+      "sha256": "ea81b4f451042ec09a55b7e64050a980dfdf96df0906d0a48a6ba0faf0379978",
       "personal_mail_hits": 0
     },
     {
       "path": ".gitignore",
-      "sha256": "6b7c76c585f9d681c06a2429075922e0ca09f97ff27e497015e50a75f5b4cb0d",
+      "sha256": "698e1824f0e336d11f73c22e8f4d55f36746acfd5dba1c7d266e4eab3c038494",
       "personal_mail_hits": 0
     },
     {
@@ -51,7 +63,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "98aca3c4867f1cf6d322933d7e053c24b1838aab4d540ad431efc3898f4f12fa",
+      "sha256": "9bcd84e3d02367790a8dd1973f06118d1caf99d1a379f9affaacad67db3eda6d",
       "personal_mail_hits": 0
     },
     {
@@ -101,7 +113,7 @@
     },
     {
       "path": "dashboard/Dockerfile",
-      "sha256": "05cadc8b22b20553434c177e0b7161aeaf696c8f9747cd00a57b062d762e5901",
+      "sha256": "dbba858667b23ef747f1c03c107f6be877a5754b6fb0a87247f9e9426728d211",
       "personal_mail_hits": 0
     },
     {
@@ -1091,7 +1103,7 @@
     },
     {
       "path": "docs/phase-9-roadmap.md",
-      "sha256": "4f141b6dd544867c2b6e7c700a91b3aa5e65c2a7543ef41d6f9760f5a2f1b53b",
+      "sha256": "e9db51c5e3c9bbd9b19712e082facd36b91eadf18f83ea9d24fed709780f6320",
       "personal_mail_hits": 0
     },
     {
@@ -1137,6 +1149,41 @@
     {
       "path": "docs/phase-9d-release-publication-plan.md",
       "sha256": "4b679a6b4600609dd189be6c5437e164a0231263c48a0d488fc477cd709ec5a4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e-customer-exposure-readiness.md",
+      "sha256": "09152a74469e370de8f4b807c3cc82040ea6ff02099c98fb559a1906136e3b5e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e-disaster-recovery.md",
+      "sha256": "eebfa62b03686a26c2b092f3cbf471aa2ecb916c3fc5088f80c1821fa6ff19a5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e-release-publication-plan.md",
+      "sha256": "67ecdcc963533a6b3738436decdce1d896c2de0c06c43a511b3a256b823e0a55",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e-reliability-qualification.md",
+      "sha256": "985fa4660efb5e6b9e652a70e1bc59cb83621f011d20e52f91b4fbd879082997",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e-security-qualification.md",
+      "sha256": "b16fb1670d78db76f925348bba763b5af03e5091a31b5569b330cf6f4f2c905c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e1-release-update.md",
+      "sha256": "826c9097d0afb91c920ba47cabcfd58147f535a8f407312b187131a35cf1d3ac",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e1-security-remediation.md",
+      "sha256": "d743d5949c753ffcc9d296bdfa2a9a653eb5933692dc5a829a038e559169d6d7",
       "personal_mail_hits": 0
     },
     {
@@ -1210,6 +1257,16 @@
       "personal_mail_hits": 0
     },
     {
+      "path": "docs/superpowers/plans/2026-12-04-phase-9e-security-reliability.md",
+      "sha256": "b0f671618427a3ed046392c7ec15d582e7ee8759c38bbfea0fb316a85887e2de",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-04-phase-9e1-security-remediation.md",
+      "sha256": "666fef8730a8be8d918c9be55db9792bac966fb2f38e7b6cc4c5cbb67a51db1b",
+      "personal_mail_hits": 0
+    },
+    {
       "path": "docs/superpowers/specs/2026-12-04-phase-9b-greenfield-deployment-design.md",
       "sha256": "b21448f85136f836b926f03c40f5f6b0a9cf953b2f4ead8fc794cd719fc3873b",
       "personal_mail_hits": 0
@@ -1217,6 +1274,11 @@
     {
       "path": "docs/superpowers/specs/2026-12-04-phase-9d-ci-cd-design.md",
       "sha256": "2dbe49c8afef644ab390de2a74a022ac03a2e61f673146fc54ed6b4b2f1a6d52",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/superpowers/specs/2026-12-04-phase-9e-security-reliability-design.md",
+      "sha256": "9e83337e074518ae20b3ef0473afd784be88e93fa4f7cc806811a24b72c957cf",
       "personal_mail_hits": 0
     },
     {
@@ -1370,18 +1432,28 @@
       "personal_mail_hits": 0
     },
     {
+      "path": "eval/results/phase-9d-npm-audit.json",
+      "sha256": "8049079e07b36f6405dff61448fdc4a5dc7763139734c129ac13ba380f9edceb",
+      "personal_mail_hits": 0
+    },
+    {
       "path": "eval/results/phase-9d-release-candidate.json",
-      "sha256": "139cab4b3fcfce57928b51d23bc528d0f28b2ae0b4c072ed74476aa374fcd5b5",
+      "sha256": "2a66db7082b79454227403d5fb58865ff7857d653d8ccb65f74f500503236847",
       "personal_mail_hits": 0
     },
     {
       "path": "eval/results/phase-9d-security-checks.json",
-      "sha256": "6ec9b0eb6c0292c4993e56e59bcd0d62b244f3d5b5cf9e78d655f97a832c4b3b",
+      "sha256": "a03fbe44f7fee3d5f8fbd935c55c45049f7606e441d6b3b3a18dbd86f55277d1",
       "personal_mail_hits": 0
     },
     {
       "path": "eval/results/phase-9d-static-checks.json",
       "sha256": "133cf5e92053f705d273a481920a19332603210c00161b58ab13db8d94937fbd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9d-trivy-dashboard.json",
+      "sha256": "711b929190a08c99a6611492efe96f308ea229b392e669a78c17682a75b74813",
       "personal_mail_hits": 0
     },
     {
@@ -1392,6 +1464,166 @@
     {
       "path": "eval/results/phase-9d-workflow-graph.json",
       "sha256": "21a638a75d79fbdbebfc3697a994e749116bfc458427560b1571f82a6322e7f9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-abort-thresholds.json",
+      "sha256": "877a4e7885c499196acaa2bcc5052efd1c633df00c96b3005cdb39c941521653",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-completion-summary.json",
+      "sha256": "263063a7e401bd002ed1e5d059d148df77ba4d1907e157162a7a14e05c93614b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-disaster-recovery-junit.xml",
+      "sha256": "513ab43e73fe9f1c7e4ba9646db04ab58ba34f0152dd50627089a75c68406ca2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-disaster-recovery-report.html",
+      "sha256": "3959654606fb1474918889283533ec11d72225ed9bbb488cec954c118752c0ba",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-disaster-recovery.json",
+      "sha256": "c38fbf75d3d20b8d84689d3ba2b88d94ce6c0f0f1dd6b2e945db65b685af76d3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-failure-recovery-junit.xml",
+      "sha256": "ad0be6949030ee2c682202375da700f55ace8f71a48ba82437044a05b9769b13",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-failure-recovery-report.html",
+      "sha256": "bed4806cc7be46df4c3c9e16c0e67b19c7cea2cc4f0e60c1a87709f30b93f1ac",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-failure-recovery.json",
+      "sha256": "a6da1093b924c8331e69e3c150d8f5fd81d93da66484eaadbf1618bab379ae67",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-after.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-before.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-dr-after.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-dr-before.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-failure-after.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-failure-before.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-reliability-after.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-reliability-before.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-security-after.json",
+      "sha256": "18571f44890807254c698c1a9722ef8a6f6e22d0e72a0d45848af35bc25d1da0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-security-before.json",
+      "sha256": "18571f44890807254c698c1a9722ef8a6f6e22d0e72a0d45848af35bc25d1da0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-release-candidate.json",
+      "sha256": "2a66db7082b79454227403d5fb58865ff7857d653d8ccb65f74f500503236847",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-reliability-junit.xml",
+      "sha256": "573944dd3cf3cbfdbec4f89ade0db0868d2cc0d886215bbf5e616df93627775e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-reliability-preflight.json",
+      "sha256": "0c2dade73a6547e6a5fbbd6d5fcc07ebc891858fb51f37319838902f4f71bdb3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-reliability-report.html",
+      "sha256": "5acd5319d809dfe331d6337f7f98c4d0785b1bd9cbbc79828b271b55efc39b65",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-reliability-results.json",
+      "sha256": "39de94949ec0490abc18906f18f67c85c056b2b205fc0759f57f7d0303c59d77",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-security-findings.json",
+      "sha256": "372c7c72bead6e4949b70e6ca3b2e2971359a38f00d4af063a3b734a83627d7c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-security-junit.xml",
+      "sha256": "798e063d11e324be8d89fb664b4951d9bdea34bf54c022d015c23546a803264e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-security-report.html",
+      "sha256": "74f98a69182dd7dfc416e21d1012ccab9c73e71328916aeddf26d674fbb06f0e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-security-results.json",
+      "sha256": "b5a8a377a17094f418eb6d8e7031cd14eb8db4a837f2abf8ad4bdc5a83bde1d2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-trivy-analysis.json",
+      "sha256": "023e15479eb2e5a512715ca99a3472119c929616703c6670295800c4013ad9c3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e1-completion-summary.json",
+      "sha256": "645f342660e3303ce1d9a64bb01d157a9206c7d6c337e55e53c7139a84df0949",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e1-cve-verification.json",
+      "sha256": "b332a6afe8d02d95b3a6b62a90bdbd90d22a0af3fec4c4527e5d548c3d860f2c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e1-trivy-analysis.json",
+      "sha256": "284c00a48a0c27dc7385887e7a1aea517be7e0ecb590c849809793b1566019ae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e1-trivy-dashboard.json",
+      "sha256": "4a070941bceaff66b94dcce9c08298e4bcc9ae3e21f52caf6d0df1d00b3b90de",
       "personal_mail_hits": 0
     },
     {
@@ -1665,6 +1897,16 @@
       "personal_mail_hits": 0
     },
     {
+      "path": "scripts/ci/analyze_phase_9e1_trivy.py",
+      "sha256": "85e43dfc26631b1aee79de57c0fdfd1e35737e835495fc3bf2b82075be657539",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/analyze_phase_9e_trivy.py",
+      "sha256": "7f467860abba1305c5edef9c7c39cd1bd9d718b34f4740e361cbc9dae0473c79",
+      "personal_mail_hits": 0
+    },
+    {
       "path": "scripts/ci/init_ci_env.py",
       "sha256": "8529ceef9a5612c88e3edacd476142fb0a70ec80e9b1ec1bdd149a86f4dc1704",
       "personal_mail_hits": 0
@@ -1677,6 +1919,26 @@
     {
       "path": "scripts/ci/run_linux_iq.py",
       "sha256": "9e1aac2038877bf1bdb80d368c6fe3de49a8112d1e81f03e3d421d14177e861a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_phase_9e_disaster_recovery.py",
+      "sha256": "ffef49638dc734020166ccc2542478c2bedc42f75fee503c85f4ecd9afcaf38e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_phase_9e_failure_recovery.py",
+      "sha256": "6d4fa95053fefea34d3056ea7d9fe8e3827138196de80b73130f4fbed05d51b3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_phase_9e_reliability.py",
+      "sha256": "0d041529a7818df651fe4bf5cffe2b75e1510724a8539058a0937a3e957ca15e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_phase_9e_security.py",
+      "sha256": "ee00f33bfff8c50ef1209b9d92ad204c69458110b805cf9c910c36dbb72393a0",
       "personal_mail_hits": 0
     },
     {
@@ -1821,12 +2083,17 @@
     },
     {
       "path": "scripts/package_phase_9d_release.py",
-      "sha256": "1460b5edcbe02b8d6439b082e0aa398b58c48a45113d4a28ebc7cd1b70bcc249",
+      "sha256": "beb09f337fa883d453cc4e07bf10e35c9c47cb156f3dcafca959da0c5f833c8b",
       "personal_mail_hits": 0
     },
     {
       "path": "scripts/patch_phase_9c_business_router_coerce.py",
       "sha256": "5e50332b22fafaa95be6ad6e614cf318ff187b4ef4f86fdb702962d719dd7b55",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/phase_9e_common.py",
+      "sha256": "5e3c79ab79953ead526fe356ae7f9465315cf11f891f9a8734e2cfd3b3ea9d0c",
       "personal_mail_hits": 0
     },
     {
@@ -1957,6 +2224,36 @@
     {
       "path": "scripts/run_phase_9c_acceptance.py",
       "sha256": "2b12d268c6366edb5e062df399437e3eed897be80045587cc5884373d2686d41",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e.py",
+      "sha256": "8066992695fa9fb3044218b2116cea0e4e9e2ebbe97a865c4e6a5d0fe5ddfb8f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e_disaster_recovery.py",
+      "sha256": "f332bb28948236541decf3686d2db4fe7ebc7b1adcc81205d8091b5a39ccf275",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e_failure_recovery.py",
+      "sha256": "4537802820bf7acac900d5ad64b3de76bae5e0a914ca4411adbd879368b99a4a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e_reliability.py",
+      "sha256": "d5d798ff792878f91ffe6c434b58ddb4c992e41ee3acf13fcf9532cd0bdf04d3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e_security.py",
+      "sha256": "0b2704ffcfcd594be281310a3a504ce433751b074298f7aec69aa658b8304f4b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e_soak.py",
+      "sha256": "591186bf020133101e1f4ebe503aa13f710274ce665e6867bdd25e6468bae8b1",
       "personal_mail_hits": 0
     },
     {

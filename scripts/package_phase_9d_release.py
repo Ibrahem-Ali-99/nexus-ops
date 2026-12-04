@@ -60,6 +60,10 @@ INCLUDE_GLOBS = [
     "eval/results/phase-9c-acceptance-*.html",
     "eval/results/phase-9c-operational-baseline-*.json",
     "eval/results/phase-9d-*.json",
+    "eval/results/phase-9e-*.json",
+    "eval/results/phase-9e-*.xml",
+    "eval/results/phase-9e-*.html",
+    "eval/results/phase-9e1-*.json",
 ]
 
 
@@ -131,7 +135,7 @@ def main() -> int:
 
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     report = {
-        "kind": "phase_9d_release_candidate",
+        "kind": "phase_9e_release_candidate",
         "created_at": datetime.now(timezone.utc).isoformat(),
         "source_commit": head,
         "output": str(OUT.relative_to(ROOT)).replace("\\", "/"),
@@ -140,23 +144,34 @@ def main() -> int:
         "publication_pushed": False,
         "github_hosted_verification_passed": False,
         "includes_ci_workflows": True,
+        "includes_phase_9e_evidence": True,
+        "includes_phase_9e1_openssl_remediation": True,
+        "disclosures": {
+            "production_ready": False,
+            "sustained_reliability_qualification": "incomplete",
+            "full_stack_disaster_recovery_qualification": "incomplete",
+            "openssl_cves_cleared": ["CVE-2026-107494", "CVE-2026-124709"],
+            "residual_trivy_high_rows_documented": 47,
+        },
         "files": manifest_files,
     }
     (OUT / "PHASE-9D-MANIFEST.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (OUT / "PHASE-9E-MANIFEST.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    candidate = {
+        "ok": len(remaining) == 0,
+        "output": report["output"],
+        "file_count": report["file_count"],
+        "personal_mail_remaining_in_candidate": remaining,
+        "source_commit": head,
+        "github_hosted_verification_passed": False,
+        "kind": "phase_9e_release_candidate",
+        "disclosures": report["disclosures"],
+    }
     (ROOT / "eval" / "results" / "phase-9d-release-candidate.json").write_text(
-        json.dumps(
-            {
-                "ok": len(remaining) == 0,
-                "output": report["output"],
-                "file_count": report["file_count"],
-                "personal_mail_remaining_in_candidate": remaining,
-                "source_commit": head,
-                "github_hosted_verification_passed": False,
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
+        json.dumps(candidate, indent=2) + "\n", encoding="utf-8"
+    )
+    (ROOT / "eval" / "results" / "phase-9e-release-candidate.json").write_text(
+        json.dumps(candidate, indent=2) + "\n", encoding="utf-8"
     )
     print(json.dumps({"ok": len(remaining) == 0, "output": report["output"], "personal_mail_remaining": remaining}, indent=2))
     return 0 if not remaining else 1

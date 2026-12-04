@@ -1,0 +1,799 @@
+{
+  "phase": "9E",
+  "finished_at": "2026-12-04T17:11:13.522107+00:00",
+  "published": false,
+  "next_phase": "9F_not_started",
+  "security": {
+    "phase": "9E",
+    "kind": "security_qualification",
+    "project": "nexus-ops-9b-greenfield",
+    "ok": true,
+    "security_report_green": false,
+    "customer_exposure_blockers": [
+      "CVE-2026-107494",
+      "CVE-2026-124709"
+    ],
+    "note": "ok reflects runtime control exercises only; Trivy HIGH findings are not suppressed. Customer-exposure TLS claims remain blocked while applicable OpenSSL HIGHs persist.",
+    "started_at": "2026-12-04T17:01:25.065071+00:00",
+    "finished_at": "2026-12-04T17:01:49.330144+00:00",
+    "host_memory": {
+      "free_gib": 3.744,
+      "total_gib": 31.149
+    },
+    "cases_total": 21,
+    "cases_failed": 0,
+    "cases_skipped": 1,
+    "open_critical_high_findings": 2,
+    "stats_snapshot": [
+      {
+        "name": "forge-api",
+        "cpu": "0.10%",
+        "mem_usage": "136.3MiB / 13.65GiB",
+        "mem_perc": "0.98%",
+        "net_io": "909kB / 973kB",
+        "block_io": "496kB / 24.6kB",
+        "cpu_pct": 0.1,
+        "mem_pct": 0.98,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "forge-inference",
+        "cpu": "0.09%",
+        "mem_usage": "222.8MiB / 13.65GiB",
+        "mem_perc": "1.59%",
+        "net_io": "127kB / 8.73kB",
+        "block_io": "3.33MB / 4.1kB",
+        "cpu_pct": 0.09,
+        "mem_pct": 1.59,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "forge-worker",
+        "cpu": "0.09%",
+        "mem_usage": "565.4MiB / 13.65GiB",
+        "mem_perc": "4.04%",
+        "net_io": "1.48MB / 1.3MB",
+        "block_io": "7.39MB / 33MB",
+        "cpu_pct": 0.09,
+        "mem_pct": 4.04,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "forge-job-worker",
+        "cpu": "1.72%",
+        "mem_usage": "267.4MiB / 13.65GiB",
+        "mem_perc": "1.91%",
+        "net_io": "14MB / 4.96MB",
+        "block_io": "15.4MB / 9.73MB",
+        "cpu_pct": 1.72,
+        "mem_pct": 1.91,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "forge-mlflow",
+        "cpu": "0.64%",
+        "mem_usage": "1.956GiB / 13.65GiB",
+        "mem_perc": "14.33%",
+        "net_io": "627kB / 835kB",
+        "block_io": "4.57MB / 176kB",
+        "cpu_pct": 0.64,
+        "mem_pct": 14.33,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-dashboard-1",
+        "cpu": "15.03%",
+        "mem_usage": "19.7MiB / 13.65GiB",
+        "mem_perc": "0.14%",
+        "net_io": "1.13MB / 1.07MB",
+        "block_io": "10.6MB / 28.7MB",
+        "cpu_pct": 15.03,
+        "mem_pct": 0.14,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-espocrm-daemon-1",
+        "cpu": "0.00%",
+        "mem_usage": "18.69MiB / 13.65GiB",
+        "mem_perc": "0.13%",
+        "net_io": "46.3MB / 49.2MB",
+        "block_io": "37.4MB / 25MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.13,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-n8n-1",
+        "cpu": "0.23%",
+        "mem_usage": "481.9MiB / 13.65GiB",
+        "mem_perc": "3.45%",
+        "net_io": "9.09MB / 11.7MB",
+        "block_io": "159MB / 69.9MB",
+        "cpu_pct": 0.23,
+        "mem_pct": 3.45,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-espocrm-1",
+        "cpu": "0.00%",
+        "mem_usage": "47.59MiB / 13.65GiB",
+        "mem_perc": "0.34%",
+        "net_io": "2.35MB / 4.45MB",
+        "block_io": "27.8MB / 25.2MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.34,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-postgres-1",
+        "cpu": "2.07%",
+        "mem_usage": "125.7MiB / 13.65GiB",
+        "mem_perc": "0.90%",
+        "net_io": "60.4MB / 160MB",
+        "block_io": "137MB / 307MB",
+        "cpu_pct": 2.07,
+        "mem_pct": 0.9,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-espocrm-db-1",
+        "cpu": "0.01%",
+        "mem_usage": "34.27MiB / 13.65GiB",
+        "mem_perc": "0.25%",
+        "net_io": "51.9MB / 48.5MB",
+        "block_io": "18.7MB / 294MB",
+        "cpu_pct": 0.01,
+        "mem_pct": 0.25,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-ollama-1",
+        "cpu": "0.00%",
+        "mem_usage": "90.68MiB / 13.65GiB",
+        "mem_perc": "0.65%",
+        "net_io": "2.34GB / 92.1MB",
+        "block_io": "18.5GB / 1.81GB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.65,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "atlas-review-n8n-n8n-1",
+        "cpu": "0.06%",
+        "mem_usage": "33.97MiB / 13.65GiB",
+        "mem_perc": "0.24%",
+        "net_io": "110kB / 2.95MB",
+        "block_io": "9.92MB / 96.7MB",
+        "cpu_pct": 0.06,
+        "mem_pct": 0.24,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-dashboard-1",
+        "cpu": "0.11%",
+        "mem_usage": "33.03MiB / 13.65GiB",
+        "mem_perc": "0.24%",
+        "net_io": "2.4MB / 3.4MB",
+        "block_io": "71.3MB / 36.3MB",
+        "cpu_pct": 0.11,
+        "mem_pct": 0.24,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "nexus-ops-espocrm-1",
+        "cpu": "0.00%",
+        "mem_usage": "40.31MiB / 13.65GiB",
+        "mem_perc": "0.29%",
+        "net_io": "1.04MB / 9.01MB",
+        "block_io": "66.5MB / 41.3MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.29,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "nexus-ops-n8n-1",
+        "cpu": "0.48%",
+        "mem_usage": "475.7MiB / 13.65GiB",
+        "mem_perc": "3.40%",
+        "net_io": "204MB / 97.9MB",
+        "block_io": "448MB / 326MB",
+        "cpu_pct": 0.48,
+        "mem_pct": 3.4,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "nexus-ops-postgres-1",
+        "cpu": "0.40%",
+        "mem_usage": "45.45MiB / 13.65GiB",
+        "mem_perc": "0.33%",
+        "net_io": "55.6MB / 188MB",
+        "block_io": "66.4MB / 28.7MB",
+        "cpu_pct": 0.4,
+        "mem_pct": 0.33,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "nexus-ops-ollama-1",
+        "cpu": "0.00%",
+        "mem_usage": "26.7MiB / 13.65GiB",
+        "mem_perc": "0.19%",
+        "net_io": "3.58kB / 2.81kB",
+        "block_io": "200MB / 3.16MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.19,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "atlas-review-postgres-1",
+        "cpu": "3.43%",
+        "mem_usage": "96.23MiB / 13.65GiB",
+        "mem_perc": "0.69%",
+        "net_io": "190MB / 341MB",
+        "block_io": "164MB / 633MB",
+        "cpu_pct": 3.43,
+        "mem_pct": 0.69,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-review-mailpit-1",
+        "cpu": "0.00%",
+        "mem_usage": "16.34MiB / 13.65GiB",
+        "mem_perc": "0.12%",
+        "net_io": "41.6kB / 35.8kB",
+        "block_io": "12.5MB / 9.61MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.12,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-espocrm-daemon-1",
+        "cpu": "0.00%",
+        "mem_usage": "14.74MiB / 13.65GiB",
+        "mem_perc": "0.11%",
+        "net_io": "68.5MB / 72.6MB",
+        "block_io": "37.9MB / 33.5MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.11,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "nexus-ops-espocrm-db-1",
+        "cpu": "0.01%",
+        "mem_usage": "66.35MiB / 13.65GiB",
+        "mem_perc": "0.47%",
+        "net_io": "73.6MB / 69.3MB",
+        "block_io": "155MB / 292MB",
+        "cpu_pct": 0.01,
+        "mem_pct": 0.47,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "forge-valkey",
+        "cpu": "0.18%",
+        "mem_usage": "7.199MiB / 13.65GiB",
+        "mem_perc": "0.05%",
+        "net_io": "15.3MB / 17.5MB",
+        "block_io": "19.1MB / 8.22MB",
+        "cpu_pct": 0.18,
+        "mem_pct": 0.05,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "forge-postgres",
+        "cpu": "0.68%",
+        "mem_usage": "107.7MiB / 13.65GiB",
+        "mem_perc": "0.77%",
+        "net_io": "22MB / 58.8MB",
+        "block_io": "81.3MB / 337MB",
+        "cpu_pct": 0.68,
+        "mem_pct": 0.77,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-n8n-1",
+        "cpu": "0.00%",
+        "mem_usage": "37.36MiB / 13.65GiB",
+        "mem_perc": "0.27%",
+        "net_io": "2.04kB / 126B",
+        "block_io": "26.4MB / 115MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.27,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-web-prod",
+        "cpu": "0.00%",
+        "mem_usage": "20.91MiB / 13.65GiB",
+        "mem_perc": "0.15%",
+        "net_io": "81.4kB / 126B",
+        "block_io": "129MB / 58.6MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.15,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-grafana-1",
+        "cpu": "0.88%",
+        "mem_usage": "208.8MiB / 384MiB",
+        "mem_perc": "54.39%",
+        "net_io": "616kB / 127kB",
+        "block_io": "944MB / 80.7MB",
+        "cpu_pct": 0.88,
+        "mem_pct": 54.39,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-prometheus-1",
+        "cpu": "0.34%",
+        "mem_usage": "72.64MiB / 512MiB",
+        "mem_perc": "14.19%",
+        "net_io": "4.21MB / 1.02MB",
+        "block_io": "166MB / 43.1MB",
+        "cpu_pct": 0.34,
+        "mem_pct": 14.19,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-tempo-1",
+        "cpu": "0.19%",
+        "mem_usage": "32.68MiB / 384MiB",
+        "mem_perc": "8.51%",
+        "net_io": "81.2kB / 126B",
+        "block_io": "171MB / 5.01MB",
+        "cpu_pct": 0.19,
+        "mem_pct": 8.51,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-otel-collector-1",
+        "cpu": "0.03%",
+        "mem_usage": "18.03MiB / 192MiB",
+        "mem_perc": "9.39%",
+        "net_io": "81.2kB / 126B",
+        "block_io": "101MB / 3.51MB",
+        "cpu_pct": 0.03,
+        "mem_pct": 9.39,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-postgres-exporter-1",
+        "cpu": "0.00%",
+        "mem_usage": "12.59MiB / 128MiB",
+        "mem_perc": "9.84%",
+        "net_io": "1.08MB / 3.59MB",
+        "block_io": "24.5MB / 1MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 9.84,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-kafka-exporter-1",
+        "cpu": "0.00%",
+        "mem_usage": "0B / 0B",
+        "mem_perc": "0.00%",
+        "net_io": "0B / 0B",
+        "block_io": "0B / 0B",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.0,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-staging-accept-6c094bab-grafana-1",
+        "cpu": "0.87%",
+        "mem_usage": "232.5MiB / 384MiB",
+        "mem_perc": "60.54%",
+        "net_io": "505kB / 136kB",
+        "block_io": "1.1GB / 72.3MB",
+        "cpu_pct": 0.87,
+        "mem_pct": 60.54,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-staging-accept-0e4d3145-grafana-1",
+        "cpu": "0.90%",
+        "mem_usage": "214.9MiB / 384MiB",
+        "mem_perc": "55.97%",
+        "net_io": "519kB / 138kB",
+        "block_io": "1.11GB / 80.1MB",
+        "cpu_pct": 0.9,
+        "mem_pct": 55.97,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-staging-accept-db34fa31-grafana-1",
+        "cpu": "0.95%",
+        "mem_usage": "203.7MiB / 384MiB",
+        "mem_perc": "53.04%",
+        "net_io": "509kB / 136kB",
+        "block_io": "860MB / 76.9MB",
+        "cpu_pct": 0.95,
+        "mem_pct": 53.04,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-staging-accept-cfbcb9b5-grafana-1",
+        "cpu": "0.92%",
+        "mem_usage": "228.3MiB / 384MiB",
+        "mem_perc": "59.45%",
+        "net_io": "527kB / 139kB",
+        "block_io": "1.11GB / 68.8MB",
+        "cpu_pct": 0.92,
+        "mem_pct": 59.45,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-web-1",
+        "cpu": "0.00%",
+        "mem_usage": "85.19MiB / 13.65GiB",
+        "mem_perc": "0.61%",
+        "net_io": "1.86kB / 126B",
+        "block_io": "201MB / 11.8MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.61,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-api-1",
+        "cpu": "0.18%",
+        "mem_usage": "42.96MiB / 13.65GiB",
+        "mem_perc": "0.31%",
+        "net_io": "7.86MB / 11.7MB",
+        "block_io": "157MB / 178MB",
+        "cpu_pct": 0.18,
+        "mem_pct": 0.31,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-restore-20261124-postgres-1",
+        "cpu": "0.00%",
+        "mem_usage": "18.38MiB / 13.65GiB",
+        "mem_perc": "0.13%",
+        "net_io": "1.7kB / 126B",
+        "block_io": "14.5MB / 8.94MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.13,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-restore-20261123-api-1",
+        "cpu": "0.22%",
+        "mem_usage": "59.06MiB / 13.65GiB",
+        "mem_perc": "0.42%",
+        "net_io": "7.86MB / 11.7MB",
+        "block_io": "211MB / 178MB",
+        "cpu_pct": 0.22,
+        "mem_pct": 0.42,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-restore-20261123-n8n-1",
+        "cpu": "0.00%",
+        "mem_usage": "35.32MiB / 13.65GiB",
+        "mem_perc": "0.25%",
+        "net_io": "1.65kB / 126B",
+        "block_io": "21.7MB / 111MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.25,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-restore-20261123-postgres-1",
+        "cpu": "0.03%",
+        "mem_usage": "28.79MiB / 13.65GiB",
+        "mem_perc": "0.21%",
+        "net_io": "11.7MB / 7.86MB",
+        "block_io": "45.6MB / 11.5MB",
+        "cpu_pct": 0.03,
+        "mem_pct": 0.21,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-caddy-1",
+        "cpu": "0.00%",
+        "mem_usage": "12.55MiB / 13.65GiB",
+        "mem_perc": "0.09%",
+        "net_io": "2.5kB / 126B",
+        "block_io": "66.2MB / 2.82MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.09,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-n8n-1",
+        "cpu": "0.00%",
+        "mem_usage": "40.3MiB / 13.65GiB",
+        "mem_perc": "0.29%",
+        "net_io": "2.32kB / 126B",
+        "block_io": "108MB / 110MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.29,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-mailpit-1",
+        "cpu": "0.00%",
+        "mem_usage": "8.77MiB / 13.65GiB",
+        "mem_perc": "0.06%",
+        "net_io": "1.9kB / 126B",
+        "block_io": "6.32MB / 688kB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.06,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-postgres-1",
+        "cpu": "3.00%",
+        "mem_usage": "19.58MiB / 13.65GiB",
+        "mem_perc": "0.14%",
+        "net_io": "11.7MB / 7.86MB",
+        "block_io": "7.24MB / 11.6MB",
+        "cpu_pct": 3.0,
+        "mem_pct": 0.14,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-ollama-1",
+        "cpu": "0.00%",
+        "mem_usage": "7.078MiB / 13.65GiB",
+        "mem_perc": "0.05%",
+        "net_io": "2.02kB / 126B",
+        "block_io": "926kB / 3.85MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.05,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-mailpit-1",
+        "cpu": "0.00%",
+        "mem_usage": "12.31MiB / 13.65GiB",
+        "mem_perc": "0.09%",
+        "net_io": "2.62kB / 1.61kB",
+        "block_io": "27.5MB / 754kB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.09,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-postgres-1",
+        "cpu": "0.00%",
+        "mem_usage": "22.6MiB / 13.65GiB",
+        "mem_perc": "0.16%",
+        "net_io": "48.9kB / 39.8kB",
+        "block_io": "96.8MB / 10.4MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.16,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      }
+    ],
+    "claims": {
+      "penetration_test_certification": false,
+      "complete_security_immunity": false
+    },
+    "operational_preservation": {
+      "before_container_count": 7,
+      "after_container_count": 7,
+      "volumes_unchanged": true
+    }
+  },
+  "reliability": {
+    "phase": "9E",
+    "kind": "reliability",
+    "ok": true,
+    "sustained_reliability_qualification": "incomplete",
+    "completed_duration_s": 307.25,
+    "preflight_seconds_requested": 300,
+    "four_hour_authorized": false,
+    "gates_before": {
+      "host_memory": {
+        "free_gib": 3.262,
+        "total_gib": 31.149
+      },
+      "foreign": {
+        "monitored_count": 42,
+        "degraded": [],
+        "degraded_noncritical": [
+          {
+            "name": "titan-kafka-exporter-1",
+            "status": "Restarting (255) 31 seconds ago",
+            "degraded": true
+          }
+        ],
+        "resource_hot": [],
+        "ok": true,
+        "thresholds": {
+          "cpu_abort_pct": 90.0,
+          "mem_abort_pct": 95.0,
+          "degrade_samples": 2,
+          "four_hour_min_free_gib": 4.0,
+          "preflight_min_free_gib": 1.0
+        },
+        "policy": "running_containers_only; oneshot init/migrate/bench ignored; exporter/grafana/prometheus sidecars non-aborting"
+      },
+      "block_four_hour": true,
+      "abort_preflight": false,
+      "reasons": [
+        "free_ram_below_four_hour_floor:3.26GiB"
+      ],
+      "captured_at": "2026-12-04T17:04:29.718071+00:00"
+    },
+    "gates_after_preflight": {
+      "host_memory": {
+        "free_gib": 3.085,
+        "total_gib": 31.149
+      },
+      "foreign": {
+        "monitored_count": 42,
+        "degraded": [],
+        "degraded_noncritical": [
+          {
+            "name": "titan-kafka-exporter-1",
+            "status": "Restarting (255) 39 seconds ago",
+            "degraded": true
+          }
+        ],
+        "resource_hot": [],
+        "ok": true,
+        "thresholds": {
+          "cpu_abort_pct": 90.0,
+          "mem_abort_pct": 95.0,
+          "degrade_samples": 2,
+          "four_hour_min_free_gib": 4.0,
+          "preflight_min_free_gib": 1.0
+        },
+        "policy": "running_containers_only; oneshot init/migrate/bench ignored; exporter/grafana/prometheus sidecars non-aborting"
+      },
+      "block_four_hour": true,
+      "abort_preflight": false,
+      "reasons": [
+        "free_ram_below_four_hour_floor:3.08GiB"
+      ],
+      "captured_at": "2026-12-04T17:09:43.791491+00:00"
+    },
+    "host_memory_after": {
+      "free_gib": 3.116,
+      "total_gib": 31.149
+    },
+    "finished_at": "2026-12-04T17:09:44.845213+00:00"
+  },
+  "failure_recovery": {
+    "phase": "9E",
+    "kind": "failure_recovery",
+    "ok": true,
+    "duration_s": 36.74,
+    "finished_at": "2026-12-04T17:10:31.332089+00:00",
+    "constraints": [
+      "No Docker Desktop restart",
+      "No host crash",
+      "No operational mutation"
+    ]
+  },
+  "disaster_recovery": {
+    "phase": "9E",
+    "kind": "disaster_recovery",
+    "ok": true,
+    "duration_s": 8.91,
+    "measured_restore_s": 3.055103302001953,
+    "measured_recovery_path": "greenfield pg_dump -> disposable postgres:18 volume restore",
+    "rto_rpo_claims": "none \u2014 measured restore duration only; no unsupported guarantees",
+    "artifacts": {
+      "dump": ".release-backups\\phase-9e\\greenfield-6a3241e9.dump"
+    },
+    "limitations": [
+      "EspoCRM file/SQL restore drill not repeated in this runner (postgres integrity primary).",
+      "Post-restore native n8n execution against disposable-only DB not wired (requires full stack).",
+      "Dashboard availability verified on greenfield separately, not on disposable-only DB."
+    ],
+    "finished_at": "2026-12-04T17:11:03.258293+00:00"
+  },
+  "customer_exposure_blockers": [
+    "CVE-2026-107494",
+    "CVE-2026-124709"
+  ],
+  "operational_preservation": {
+    "before_container_count": 7,
+    "after_container_count": 7,
+    "volumes_unchanged": true
+  },
+  "host_memory_final": {
+    "free_gib": 2.668,
+    "total_gib": 31.149
+  }
+}

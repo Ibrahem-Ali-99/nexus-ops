@@ -1,0 +1,287 @@
+{
+  "phase": "9E.1",
+  "kind": "trivy_dashboard_remediation_analysis",
+  "generated_at": "2026-12-04T18:26:46.080076+00:00",
+  "before": {
+    "source": "eval\\results\\phase-9d-trivy-dashboard.json",
+    "total_finding_rows": 53,
+    "unique_cves": 13,
+    "severity_counts": {
+      "CRITICAL": 0,
+      "HIGH": 53
+    },
+    "customer_exposure_blockers": [
+      "CVE-2026-107494",
+      "CVE-2026-124709"
+    ]
+  },
+  "after": {
+    "source": "eval\\results\\phase-9e1-trivy-dashboard.json",
+    "total_finding_rows": 47,
+    "unique_cves": 11,
+    "severity_counts": {
+      "CRITICAL": 0,
+      "HIGH": 47
+    },
+    "classification_summary": {
+      "applicable_true": [],
+      "applicable_conditional": [
+        "CVE-2026-119373",
+        "CVE-2026-119374",
+        "CVE-2026-119379",
+        "CVE-2026-54369"
+      ],
+      "not_applicable_in_deployed_config": [
+        "CVE-2025-69720",
+        "CVE-2026-16742",
+        "CVE-2026-76642",
+        "CVE-2026-78408",
+        "CVE-2026-78409",
+        "CVE-2026-78410",
+        "CVE-2026-9538"
+      ],
+      "undocumented": []
+    },
+    "unique_cve_analyses": [
+      {
+        "cve": "CVE-2025-69720",
+        "severity": "HIGH",
+        "packages": [
+          "libncursesw6",
+          "libtinfo6",
+          "ncurses-base",
+          "ncurses-bin"
+        ],
+        "occurrence_count": 4,
+        "analysis": {
+          "family": "ncurses",
+          "applicable": false,
+          "exploitability": "low_in_deployed_config",
+          "rationale": "ncurses used by CLI utilities; dashboard does not expose interactive terminal apps to untrusted input.",
+          "remediation": "Base image refresh.",
+          "residual_risk": "Library present in image layers."
+        }
+      },
+      {
+        "cve": "CVE-2026-119373",
+        "severity": "HIGH",
+        "packages": [
+          "libsqlite3-0"
+        ],
+        "occurrence_count": 1,
+        "analysis": {
+          "family": "sqlite3",
+          "applicable": "conditional",
+          "exploitability": "low",
+          "rationale": "Dashboard uses PostgreSQL via psycopg; sqlite may be transitive/system. No operator-facing sqlite API.",
+          "remediation": "Upgrade libsqlite3 with base image; confirm no runtime sqlite usage.",
+          "residual_risk": "If a dependency opens sqlite, reassess."
+        }
+      },
+      {
+        "cve": "CVE-2026-119374",
+        "severity": "HIGH",
+        "packages": [
+          "libsqlite3-0"
+        ],
+        "occurrence_count": 1,
+        "analysis": {
+          "family": "sqlite3",
+          "applicable": "conditional",
+          "exploitability": "low",
+          "rationale": "Same as CVE-2026-119373.",
+          "remediation": "Base image refresh.",
+          "residual_risk": "Transitive OS package residual."
+        }
+      },
+      {
+        "cve": "CVE-2026-119379",
+        "severity": "HIGH",
+        "packages": [
+          "libsqlite3-0"
+        ],
+        "occurrence_count": 1,
+        "analysis": {
+          "family": "sqlite3",
+          "applicable": "conditional",
+          "exploitability": "low",
+          "rationale": "Same as CVE-2026-119373.",
+          "remediation": "Base image refresh.",
+          "residual_risk": "Transitive OS package residual."
+        }
+      },
+      {
+        "cve": "CVE-2026-16742",
+        "severity": "HIGH",
+        "packages": [
+          "libsystemd0",
+          "libudev1"
+        ],
+        "occurrence_count": 2,
+        "analysis": {
+          "family": "systemd/udev libs",
+          "applicable": false,
+          "exploitability": "low_in_deployed_config",
+          "rationale": "libsystemd/libudev present as shared libs; dashboard does not manage host devices or systemd units.",
+          "remediation": "Base image refresh.",
+          "residual_risk": "OS library residual."
+        }
+      },
+      {
+        "cve": "CVE-2026-54369",
+        "severity": "HIGH",
+        "packages": [
+          "libacl1"
+        ],
+        "occurrence_count": 1,
+        "analysis": {
+          "family": "libacl symlink traversal",
+          "applicable": "conditional",
+          "exploitability": "low_to_medium",
+          "rationale": "Privilege escalation via libacl typically needs local attacker + crafted paths; container is read-only rootfs with dropped caps in greenfield profile.",
+          "remediation": "Upgrade libacl when Debian fix lands; keep read_only + cap_drop on dashboard.",
+          "residual_risk": "Shared library present; keep filesystem controls."
+        }
+      },
+      {
+        "cve": "CVE-2026-76642",
+        "severity": "HIGH",
+        "packages": [
+          "bsdutils",
+          "libblkid1",
+          "liblastlog2-2",
+          "libmount1",
+          "libsmartcols1",
+          "libuuid1",
+          "login",
+          "mount",
+          "util-linux"
+        ],
+        "occurrence_count": 9,
+        "analysis": {
+          "family": "util-linux mount helper",
+          "applicable": false,
+          "exploitability": "low_in_deployed_config",
+          "rationale": "Requires mount helper / privileged mount path; dashboard runs non-root without host mount operations.",
+          "remediation": "Rebuild dashboard base image when Debian util-linux security updates are available.",
+          "residual_risk": "Supply-chain residual until base image refreshes."
+        }
+      },
+      {
+        "cve": "CVE-2026-78408",
+        "severity": "HIGH",
+        "packages": [
+          "bsdutils",
+          "libblkid1",
+          "liblastlog2-2",
+          "libmount1",
+          "libsmartcols1",
+          "libuuid1",
+          "login",
+          "mount",
+          "util-linux"
+        ],
+        "occurrence_count": 9,
+        "analysis": {
+          "family": "util-linux nsenter cgroup",
+          "applicable": false,
+          "exploitability": "low_in_deployed_config",
+          "rationale": "nsenter/--join-cgroup not invoked by dashboard FastAPI process.",
+          "remediation": "Track util-linux package updates in python:3.12-slim base.",
+          "residual_risk": "Same as sibling util-linux CVEs."
+        }
+      },
+      {
+        "cve": "CVE-2026-78409",
+        "severity": "HIGH",
+        "packages": [
+          "bsdutils",
+          "libblkid1",
+          "liblastlog2-2",
+          "libmount1",
+          "libsmartcols1",
+          "libuuid1",
+          "login",
+          "mount",
+          "util-linux"
+        ],
+        "occurrence_count": 9,
+        "analysis": {
+          "family": "util-linux X-mount.subdir",
+          "applicable": false,
+          "exploitability": "low_in_deployed_config",
+          "rationale": "Detached-tree mount resolution unused by dashboard container entrypoint.",
+          "remediation": "Base image package update.",
+          "residual_risk": "Residual OS package risk."
+        }
+      },
+      {
+        "cve": "CVE-2026-78410",
+        "severity": "HIGH",
+        "packages": [
+          "bsdutils",
+          "libblkid1",
+          "liblastlog2-2",
+          "libmount1",
+          "libsmartcols1",
+          "libuuid1",
+          "login",
+          "mount",
+          "util-linux"
+        ],
+        "occurrence_count": 9,
+        "analysis": {
+          "family": "util-linux restricted bind mounts",
+          "applicable": false,
+          "exploitability": "low_in_deployed_config",
+          "rationale": "Bind-mount pinning issue affects mount tooling, not uvicorn app path.",
+          "remediation": "Base image package update.",
+          "residual_risk": "Residual OS package risk."
+        }
+      },
+      {
+        "cve": "CVE-2026-9538",
+        "severity": "HIGH",
+        "packages": [
+          "perl-base"
+        ],
+        "occurrence_count": 1,
+        "analysis": {
+          "family": "perl-base",
+          "applicable": false,
+          "exploitability": "low_in_deployed_config",
+          "rationale": "perl-base is OS layer; dashboard entrypoint is Python uvicorn only.",
+          "remediation": "Base image refresh.",
+          "residual_risk": "Unused interpreter residual."
+        }
+      }
+    ],
+    "customer_exposure_blockers": []
+  },
+  "delta": {
+    "high_rows_before": 53,
+    "high_rows_after": 47,
+    "high_rows_delta": -6,
+    "unique_cves_before": 13,
+    "unique_cves_after": 11,
+    "cleared_cves": [
+      "CVE-2026-107494",
+      "CVE-2026-124709"
+    ],
+    "introduced_cves": [],
+    "openssl_blockers_cleared": true
+  },
+  "policy": {
+    "suppress_for_green_report": false,
+    "note": "OpenSSL packages upgraded to 3.5.10-1~deb13u1; residual HIGHs remain classified, not suppressed."
+  },
+  "four_hour_soak": {
+    "status": "incomplete",
+    "deferred": true,
+    "resources_required": [
+      "Host free RAM >= 4.0 GiB while greenfield + operational stacks remain up",
+      "No Restarting/unhealthy core containers on nexus-ops / atlas / titan / forge during soak",
+      "Authorize py -3 scripts/run_phase_9e_reliability.py --hours 4 after gates clear"
+    ]
+  }
+}

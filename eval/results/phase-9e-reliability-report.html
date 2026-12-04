@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Phase 9E Reliability</title>
+<style>body{font-family:Segoe UI,sans-serif;margin:2rem} table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #ddd;padding:.4rem;text-align:left} th{background:#f4f4f4}
+pre{background:#f7f7f7;padding:1rem;overflow:auto}</style></head><body>
+<h1>Phase 9E Reliability</h1>
+<pre>{
+  &quot;phase&quot;: &quot;9E&quot;,
+  &quot;kind&quot;: &quot;reliability&quot;,
+  &quot;ok&quot;: true,
+  &quot;sustained_reliability_qualification&quot;: &quot;incomplete&quot;,
+  &quot;completed_duration_s&quot;: 900.11,
+  &quot;preflight_seconds_requested&quot;: 900,
+  &quot;four_hour_authorized&quot;: false,
+  &quot;gates_before&quot;: {
+    &quot;host_memory&quot;: {
+      &quot;free_gib&quot;: 2.687,
+      &quot;total_gib&quot;: 31.149
+    },
+    &quot;foreign&quot;: {
+      &quot;monitored_count&quot;: 42,
+      &quot;degraded&quot;: [],
+      &quot;degraded_noncritical&quot;: [
+        {
+          &quot;name&quot;: &quot;titan-kafka-exporter-1&quot;,
+          &quot;status&quot;: &quot;Restarting (255) 59 seconds ago&quot;,
+          &quot;degraded&quot;: true
+        }
+      ],
+      &quot;resource_hot&quot;: [],
+      &quot;ok&quot;: true,
+      &quot;thresholds&quot;: {
+        &quot;cpu_abort_pct&quot;: 90.0,
+        &quot;mem_abort_pct&quot;: 95.0,
+        &quot;degrade_samples&quot;: 2,
+        &quot;four_hour_min_free_gib&quot;: 4.0,
+        &quot;preflight_min_free_gib&quot;: 1.0
+      },
+      &quot;policy&quot;: &quot;running_containers_only; oneshot init/migrate/bench ignored; exporter/grafana/prometheus sidecars non-aborting&quot;
+    },
+    &quot;block_four_hour&quot;: true,
+    &quot;abort_preflight&quot;: false,
+    &quot;reasons&quot;: [
+      &quot;free_ram_below_four_hour_floor:2.69GiB&quot;
+    ],
+    &quot;captured_at&quot;: &quot;2026-12-04T17:11:05.969072+00:00&quot;
+  },
+  &quot;gates_after_preflight&quot;: {
+    &quot;host_memory&quot;: {
+      &quot;free_gib&quot;: 1.702,
+      &quot;total_gib&quot;: 31.149
+    },
+    &quot;foreign&quot;: {
+      &quot;monitored_count&quot;: 42,
+      &quot;degraded&quot;: [],
+      &quot;degraded_noncritical&quot;: [
+        {
+          &quot;name&quot;: &quot;titan-kafka-exporter-1&quot;,
+          &quot;status&quot;: &quot;Restarting (255) 50 seconds ago&quot;,
+          &quot;degraded&quot;: true
+        }
+      ],
+      &quot;resource_hot&quot;: [],
+      &quot;ok&quot;: true,
+      &quot;thresholds&quot;: {
+        &quot;cpu_abort_pct&quot;: 90.0,
+        &quot;mem_abort_pct&quot;: 95.0,
+        &quot;degrade_samples&quot;: 2,
+        &quot;four_hour_min_free_gib&quot;: 4.0,
+        &quot;preflight_min_free_gib&quot;: 1.0
+      },
+      &quot;policy&quot;: &quot;running_containers_only; oneshot init/migrate/bench ignored; exporter/grafana/prometheus sidecars non-aborting&quot;
+    },
+    &quot;block_four_hour&quot;: true,
+    &quot;abort_preflight&quot;: false,
+    &quot;reasons&quot;: [
+      &quot;free_ram_below_four_hour_floor:1.70GiB&quot;
+    ],
+    &quot;captured_at&quot;: &quot;2026-12-04T17:26:15.342417+00:00&quot;
+  },
+  &quot;host_memory_after&quot;: {
+    &quot;free_gib&quot;: 1.585,
+    &quot;total_gib&quot;: 31.149
+  },
+  &quot;finished_at&quot;: &quot;2026-12-04T17:26:16.857454+00:00&quot;
+}</pre>
+<table><thead><tr><th>Case</th><th>Status</th><th>Duration</th><th>Detail</th></tr></thead>
+<tbody><tr><td>9E-REL-PREFLIGHT-15M</td><td style='color:#0a7'>pass</td><td>900.11s</td><td>elapsed=900.11s clean throughput=31.73/min</td></tr><tr><td>9E-REL-4H-AUTHORIZED</td><td style='color:#888'>skip</td><td>0.00s</td><td>free_ram=1.70&lt;4.0</td></tr><tr><td>9E-REL-4H-SOAK</td><td style='color:#888'>skip</td><td>0.00s</td><td>Four-hour soak not authorized; sustained reliability incomplete.</td></tr><tr><td>9E-REL-OPS-PRESERVED</td><td style='color:#0a7'>pass</td><td>0.00s</td><td>operational volumes compared before/after</td></tr></tbody></table></body></html>

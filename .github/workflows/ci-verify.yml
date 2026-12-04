@@ -219,6 +219,34 @@ jobs:
           output: eval/results/phase-9d-trivy-dashboard.json
           severity: CRITICAL,HIGH
           exit-code: "0"
+      - name: Assert remediated OpenSSL CVEs absent
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          path = Path("eval/results/phase-9d-trivy-dashboard.json")
+          if not path.is_file():
+              print("Trivy JSON missing; cannot verify OpenSSL remediation")
+              sys.exit(1)
+          raw = json.loads(path.read_text(encoding="utf-8"))
+          blocked = {"CVE-2026-107494", "CVE-2026-124709"}
+          found = set()
+          high_rows = 0
+          for result in raw.get("Results") or []:
+              for vuln in result.get("Vulnerabilities") or []:
+                  if vuln.get("Severity") == "HIGH":
+                      high_rows += 1
+                  cve = vuln.get("VulnerabilityID")
+                  if cve in blocked:
+                      found.add(cve)
+          print(f"HIGH rows recorded (not suppressed): {high_rows}")
+          print(f"Remediated OpenSSL CVEs present: {sorted(found) or 'none'}")
+          if found:
+              print("FAIL: remediated OpenSSL CVEs still present in dashboard image")
+              sys.exit(1)
+          print("PASS: CVE-2026-107494 and CVE-2026-124709 absent")
+          PY
       - name: Surface Trivy summary
         if: always()
         run: |
@@ -227,7 +255,10 @@ jobs:
             echo
             echo "Trivy scanned \`nexus-ops-dashboard:ci\` for CRITICAL/HIGH."
             echo "Findings are artifacts — not silently suppressed. Secret/PII checks remain the hard fail gate."
+            echo "Hard gate: CVE-2026-107494 and CVE-2026-124709 must be absent after OpenSSL 3.5.10 remediation."
             echo "Paid GPU larger runners remain out of scope."
+            echo
+            echo "Disclosures: sustained four-hour reliability and full-stack DR remain **incomplete**; not production-ready."
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()

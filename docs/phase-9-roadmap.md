@@ -20,8 +20,8 @@ Related:
 | **9B** | Clean-machine deployment verification | Independent install proof + greenfield bootstrap |
 | **9C** | Native end-to-end business acceptance | Traceable OQ on greenfield deployed components |
 | **9D** | CI foundation | Honest automated gates on free runners |
-| **9E** | Isolated customer demo environment | Safe outsider access posture |
-| **9F** | Reliability, monitoring, DR hardening | Sustained ops evidence for chosen scope |
+| **9E** | Security & reliability qualification | Isolated Trivy/auth/soak/DR evidence (Approach C) |
+| **9F** | Customer showcase / monitoring hardening | Outsider access posture + sustained ops for chosen scope |
 | **9G** | Customer acceptance pack | IQ/OQ evidence kit a prospect can re-run |
 
 Note: Original draft ordered CI before the native harness. Execution authorized Phase **9C** as native E2E acceptance; CI is deferred to **9D**.
@@ -151,37 +151,35 @@ Full stack GPU eval in free runners; spending on GPU CI until budget approved; p
 
 ---
 
-## 9E — Isolated customer-accessible demo environment
+## 9E — Security and operational reliability qualification (Approach C)
 
 ### Objectives
 
-Provide a restricted outsider-reachable instance that cannot touch the personal deployment or send unauthorized external actions.
+Produce measurable security, 15-minute soak preflight, controlled failure recovery, and disposable disaster-recovery evidence against isolated `nexus-ops-9b-greenfield` without touching operational infrastructure.
 
 ### Milestones
 
-1. Choose hosting option from deployment-options doc (likely supervised local, or VPS + burst GPU).
-2. Provision isolated account/VM; fresh secrets.
-3. TLS reverse proxy + authentication + rate limits.
-4. Synthetic seed data + reset procedure.
-5. Enforce inactive external publishers; network egress allowlist.
-6. Operator runbook: invite, supervise, revoke, wipe.
-7. Cost controls / GPU auto-shutdown.
+1. Classify all Trivy HIGH findings (no silent suppressions).
+2. Runtime security exercises (dashboard auth/origin/throttle, DB privs, loopback binds).
+3. Controlled greenfield stop/start recovery timings.
+4. Greenfield backup → restore into disposable `nexus-ops-dr-*` resources only.
+5. 15-minute reliability preflight with abort thresholds; authorize 4h soak only when safe.
+6. Customer-exposure readiness doc distinguishing restricted showcase vs production blockers.
 
 ### Exit criteria
 
-- [ ] Customer can reach only intended surfaces over HTTPS
-- [ ] Personal stack remains unreachable from demo network path
-- [ ] Reset + backup drill evidence attached
-- [ ] Written scope of what demo proves vs does not prove
-- [ ] Owner-approved cost ceiling documented
+- [x] Trivy 53 HIGH rows / 13 unique CVEs classified (`eval/results/phase-9e-trivy-analysis.json`)
+- [x] Security runner evidence + findings matrix (runtime controls pass; OpenSSL HIGHs remain customer-exposure blockers)
+- [x] Failure-recovery timings recorded on greenfield
+- [x] Disposable DR postgres restore measured (~3 s integrity step)
+- [x] 15-minute preflight completed (900.11 s); **4h soak not authorized** (free RAM &lt; 4 GiB) → sustained reliability **incomplete**
+- [x] Docs: `docs/phase-9e-*.md`
+- [x] Phase **9E.1** OpenSSL remediation (`3.5.10`) — Trivy OpenSSL blockers cleared; soak still incomplete
+- [ ] Public publish / Phase 9F — **not started** (stop here)
 
 ### Exclusions
 
-Broad production launch; enabling Gmail send/modify; unpaid always-on GPU assumption.
-
-### Cost note
-
-Expect non-zero cost if AI interactivity is required (burst GPU tens of USD/demo-day or always-on hundreds USD/mo). Free PaaS rejected for full stack.
+Purchases; public exposure; Docker Desktop/WSL restarts; operational mutations; claiming production readiness; suppressing findings for a green security report.
 
 ---
 

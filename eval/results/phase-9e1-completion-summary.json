@@ -1,0 +1,38 @@
+{
+  "phase": "9E.1",
+  "kind": "completion_summary",
+  "ok": true,
+  "security_report_green": false,
+  "before_after": {
+    "high_rows": {"before": 53, "after": 47},
+    "unique_cves": {"before": 13, "after": 11},
+    "critical": {"before": 0, "after": 0},
+    "cleared_cves": ["CVE-2026-107494", "CVE-2026-124709"],
+    "openssl_deb": {"before": "3.5.9-1~deb13u1", "after": "3.5.10-1~deb13u1"}
+  },
+  "regression": {
+    "security_runner_ok": true,
+    "cases_failed": 0,
+    "node_contract_tests": {"pass": 9, "fail": 0},
+    "dashboard_healthz": "ready",
+    "ops_volumes_unchanged": true
+  },
+  "customer_exposure_blockers_remaining": [
+    "API rate limiting incomplete",
+    "HTTPS edge / restricted showcase not provisioned",
+    "four_hour_soak incomplete",
+    "full-stack disposable DR incomplete under RAM pressure",
+    "residual classified OS HIGH packages (not applicable blockers)"
+  ],
+  "four_hour_soak": {
+    "status": "incomplete",
+    "deferred": true,
+    "resources_required": [
+      "Host free RAM >= 4.0 GiB",
+      "Healthy foreign core containers during soak",
+      "py -3 scripts/run_phase_9e_reliability.py --hours 4"
+    ]
+  },
+  "recommended_next_action": "Authorize local publish of sanitized release update when ready; defer Phase 9F and four-hour soak until owner authorization and RAM headroom.",
+  "published": false
+}

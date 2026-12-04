@@ -1,0 +1,3225 @@
+{
+  "kind": "phase_9e_release_candidate",
+  "created_at": "2026-12-04T18:33:03.468953+00:00",
+  "source_commit": "b6b39bf4218dfc1bfa626aab4b28e0e4a2fb9e52",
+  "output": "release/phase-9d-candidate",
+  "file_count": 640,
+  "personal_mail_remaining_in_candidate": [],
+  "publication_pushed": false,
+  "github_hosted_verification_passed": false,
+  "includes_ci_workflows": true,
+  "includes_phase_9e_evidence": true,
+  "includes_phase_9e1_openssl_remediation": true,
+  "disclosures": {
+    "production_ready": false,
+    "sustained_reliability_qualification": "incomplete",
+    "full_stack_disaster_recovery_qualification": "incomplete",
+    "openssl_cves_cleared": [
+      "CVE-2026-107494",
+      "CVE-2026-124709"
+    ],
+    "residual_trivy_high_rows_documented": 47
+  },
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "72c7304f4c2f7b228b002ed33dfede31a4778e63e69a649d4d4bebf3a15711e4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": ".github/workflows/ci-acceptance-full.yml",
+      "sha256": "c547f1ee00ee1676eb18bd365ecf31024d0e9d4a3592b252894d0fca6f91f794",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": ".github/workflows/ci-linux-iq.yml",
+      "sha256": "b00a0d88263e90ebc285541ddbaedb802c77562a783c2ee1823b6fe711b2a1f5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": ".github/workflows/ci-verify.yml",
+      "sha256": "ea81b4f451042ec09a55b7e64050a980dfdf96df0906d0a48a6ba0faf0379978",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "698e1824f0e336d11f73c22e8f4d55f36746acfd5dba1c7d266e4eab3c038494",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "COPYRIGHT",
+      "sha256": "fc339843e7bb1c2ac5773f448d74503e54b14ab463f8f2a6e111dc6f53f21062",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "Dockerfile.espocrm",
+      "sha256": "e309639f3a030cdd6432d797406f3338b9f8bc01c876aaebbed95313255bdad1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "Dockerfile.n8n",
+      "sha256": "43b8dc45636c723be6f4e242343721c5c7c85fcdb3a9a71b0fea0a952ecd305f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "README.md",
+      "sha256": "9bcd84e3d02367790a8dd1973f06118d1caf99d1a379f9affaacad67db3eda6d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "ee145c30dc12e9ea813ebd5693c6f85ae251fbcfa7b5b4a303120bd16823ebce",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "compose.ci-iq.yaml",
+      "sha256": "316f84b7cc6e57a3564b354a405c4aafc083894a2c19efae733217c577202241",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "compose.greenfield-9b.cpu.yaml",
+      "sha256": "6c3171b39e34fa0f8e9d1b80149411b943ed22b7ba2692d43ac8543345d0ad04",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "compose.greenfield-9b.yaml",
+      "sha256": "e6026d3fb5f6d7a421367f1954b2d4bf2d9a17a3590c9d86d31ce79b572995d6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "1f81d65e8ab467335d400321266e380f9949ee6b3b31419a44dc9e05912bf7a9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "custom-nodes/nexusOpsDocumentGuard.node.js",
+      "sha256": "41c63c6243ef2ce80689648bd63665ef037956b64af8b2c634005029100944f2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "custom-nodes/nexusOpsTelegramPolling.node.js",
+      "sha256": "b458a9e930ebc533809d3c4baaccce4b4a681c07de756add9ff814375210bc2e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "custom-nodes/nexusOpsTesseract.node.js",
+      "sha256": "d8213cb1f447e080d32b54931dd6e1bb7186737a3ad75966de566df2bcbcd291",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/.dockerignore",
+      "sha256": "b6b38db989c4258d51039542af93042cef1d091b563100013611025ed4db8575",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/Dockerfile",
+      "sha256": "dbba858667b23ef747f1c03c107f6be877a5754b6fb0a87247f9e9426728d211",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/index.html",
+      "sha256": "c0972975dbf42431a9af62ebd1de9acb6e3d4d834b3bbb3b6d3c00470ccc1015",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/monitoring.py",
+      "sha256": "b82544fae8f82465346e8437ec729bde59c4ca7bc47c2c274804cd2ac963b0aa",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/package-lock.json",
+      "sha256": "6c287fd17ccf4084faa576ca4c18c5df2b825b7c407cffd68e453beae365e83b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/package.json",
+      "sha256": "ca90c0c6cf91e358c6d9790adb9739af7c352fa64979acdb760e0704566561d7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/requirements.txt",
+      "sha256": "1bb58e023ddd5901dd76985b9e01de22a87f9383523b743b0427b65ec8fb8bb8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/server.py",
+      "sha256": "7f805ac4322e74a16afb1874aa6c8185249c92d3629a7880b4b2c63dc997920b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/src/actions.tsx",
+      "sha256": "5cb59e0c3653a34502f674ade812e398896d30807a36d47083dc93357c0f274c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/src/main.tsx",
+      "sha256": "d6c04c6b1c9a5a80f67486ffa06b4ace3852b2989b2b65c5b8bcea1a8a146129",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/src/monitoring.tsx",
+      "sha256": "b80be8119461da1219f930e3df5d8639dbc289a3b873e74dd3ee747efefc4e87",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/src/style.css",
+      "sha256": "e37b04143b63be46f7906b910cb1a0098ab83e577f35bfd796e41df296aba2cf",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/src/ui.tsx",
+      "sha256": "7e048cfab6e716a07d3d7f1d0a570ae54fdfa2603df9c9021334afeeae0e61a5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/src/workspace.tsx",
+      "sha256": "56f51476595fba1f9e221ef8aa0b0ac8d1456d66b68557ec93f2ddc00c66f719",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/tsconfig.json",
+      "sha256": "ff887f6c66fff55465e24024e618099f2135297bd43ec3f291af0cb15beb3381",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/init-data.sh",
+      "sha256": "e24f6dd5940937bb6663498c857fd700d62ca3128829ef800d89f1c31c3b9cb3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/001_nexus_ops_phase_2_2.sql",
+      "sha256": "b3a64a21710329c7e451ff1ef51519862c897433b8f2aade8ff7aef809a49994",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/002_nexus_ops_phase_2_3b_classification.sql",
+      "sha256": "739eff5418fd77278494cac1999a379b46160415910b8cd8c38960a10f6925f0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/003_nexus_ops_phase_2_4_business_routing.sql",
+      "sha256": "233edd4dd5c834ec0eb2b0a31408890316f6878c4ed59c87488086329972739d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/004_nexus_ops_phase_3a_telegram.sql",
+      "sha256": "9640d46d43709b32e8b55b3bce58b49c582145476c40e55da73249a1212623a9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/005_nexus_ops_phase_3c_4_telegram_chat_authorization.sql",
+      "sha256": "c7e237895eac5c4b13688835c14bd8dee862a822bf39aeee3003f117780366af",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/006_nexus_ops_phase_3c_4_callback_size.sql",
+      "sha256": "b617bf1f36e85f0e63e1e80909d4bea23bb7fec2942b9134205c2fcfa74de8c4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/007_nexus_ops_phase_3c_4_callback_token_default.sql",
+      "sha256": "ac8467705f98d0eddebfc0f4e6ff123d81435c61cea48d0a10d44acda510ed4a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/008_nexus_ops_phase_3c_5_telegram_operational_events.sql",
+      "sha256": "103511d90c3a12d52f308d643db135f50de7ac384d6cd093c6468369f9deefb1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/009_nexus_ops_phase_3d_business_notifications.sql",
+      "sha256": "77ff91b0787117c578ad50c5fcb219e270d5cf0a9392545dd0be435852d89f11",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/010_nexus_ops_phase_3d_category_record_linkage.sql",
+      "sha256": "8cc823f6502d76a75e0ba054fa5bd7b7592f19f3f688292d843405f255598573",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/011_nexus_ops_phase_3d_resolver_qualification.sql",
+      "sha256": "9d695639bbb718f8aff0eb7d08bdace9df0e7c5cf01c2db5353a905a791f0cd4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/012_nexus_ops_phase_4a_invoice_processing.sql",
+      "sha256": "8ef4d90670e6e1d9e1c5241fb8ec6582b5dbac47fe88370a797fa18f7e42eacd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/013_nexus_ops_phase_4a_function_ambiguity_fix.sql",
+      "sha256": "4b24b368182f819250853b419b678ed9c528276f1248524fdc8617f627b87fad",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/014_nexus_ops_phase_4b_reconciliation.sql",
+      "sha256": "43a866aa2c965f4815621f054dc8933e65749f7c89130c40cc4fad0f8fec8357",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/015_nexus_ops_phase_4b_reconciliation_function_fix.sql",
+      "sha256": "158da2d600335447243be2c8f4798fff8856d7b1b3159131a88212fea4dad715",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/016_nexus_ops_phase_4b_reconciliation_loop_fix.sql",
+      "sha256": "b5413bdd976424cfb6f556ca68767cdf858a0852d2aaecbf93b236e4258fb68a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/017_nexus_ops_phase_4b_description_fallback.sql",
+      "sha256": "774ad26b0c918247a1a6d2976c3d104d0de56fb7baf07e201e47d558140c5083",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/018_nexus_ops_phase_4b_persist_item_identifier.sql",
+      "sha256": "446cdcde4b9c58207d5a2e85ec6e014fa75266124ffd1e47869d6f2daf74db6c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/019_nexus_ops_phase_4c_gmail_attachments.sql",
+      "sha256": "d1940cb0a4fa8a9a5d7e6a6a53c19ba1d48f916af9b1b8ff3b746daef1189fe4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/020_nexus_ops_phase_4c_invalid_attachment_result_fix.sql",
+      "sha256": "ab80361aa077b68160e9c596d9167ff8675e60231f87859b3b641d47efb4035c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/021_nexus_ops_phase_4c_allow_duplicate_attachment_audit.sql",
+      "sha256": "71ec1a1cc3ab56382fda836c7fcf37e1bee31cbbf4d0955a27e48c1e7259ffe2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/022_nexus_ops_phase_4c_attachment_hash_conflict.sql",
+      "sha256": "e73ac96f5216eca49d10c4384f7766b098d10c6540cf49bfe5c4d1de2b4d65b6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/023_nexus_ops_phase_4c_completion_qualification.sql",
+      "sha256": "41b62d8bb63648623b13144a506f55796ad36466f7229811fb7218853f61ed9c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/024_nexus_ops_phase_4c_resume_queued_attachment.sql",
+      "sha256": "70b2c56d1ceda6bb9f4f356875b745f5481b2cf7cf305c0dcef00d85b754e629",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/025_nexus_ops_phase_4d_selective_gmail_invoice_approval.sql",
+      "sha256": "d89bcb608f07f92c48830101783694688ef73fab8eea934b5e392330ef314aae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/026_nexus_ops_phase_4d_approval_function_qualification.sql",
+      "sha256": "1bf75dc63b6fa55cff0d249643dd8a9c1195ed1772bed93f555ac030503506cb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/027_nexus_ops_phase_4d_approval_return_qualification.sql",
+      "sha256": "68b10fe84c8d3871b1b731df479c1f87c6a7669a5b1b6629cb93ab38c102f613",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/028_nexus_ops_phase_4d_apply_invoice_decision_by_invoice.sql",
+      "sha256": "b325e40815efc06d51311d528ce87e77889e289cba73a32b5c5cdd4c4801b7e1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/029_nexus_ops_phase_4d_1_fixture_purchasing_seed.sql",
+      "sha256": "d18e25ad9f2cb0dc3955c1dccb90d18df2184ff612789dbdcf63ba597618980b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/030_nexus_ops_phase_4d_1_additional_fixture_pos.sql",
+      "sha256": "bf58f38f908efbde3765f90f8bdfd445b109044aeafcdce96786f9969ee944a3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/031_nexus_ops_phase_4e_1_attachment_routing_correction.sql",
+      "sha256": "3d8a5aadfd4493f4605188b323b53ede52567cce35fcb416a1c0ebf61185799e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/032_nexus_ops_phase_4e_3_routing_correction_function_fix.sql",
+      "sha256": "ad6085f8d53237d03c9dab00c6d80b98da63d134d673494a42a3095d45fb2624",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/033_nexus_ops_phase_5a_sales_lead_management.sql",
+      "sha256": "0985294cd9b85dae76aee0ff9b9655b246c5cccf04da2df81b63f1e9ea90b220",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/034_nexus_ops_phase_5a_qualification_optional_fields.sql",
+      "sha256": "74cd5ebdaaf01576365a49b2244ad0d8bba1441a9703902ae99c19db69a96a8e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/035_nexus_ops_phase_5a_qualify_conflict_fix.sql",
+      "sha256": "6b94b547ce3f96b51b7c397b2b2e5e66660997f0d1890b2b9eafbf05cce3b388",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/036_nexus_ops_phase_5b_3_crm_sync_reliability.sql",
+      "sha256": "a131d00e71e589662be36a6c587267dbc6361867c2fb908398b03c2708c6f801",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/037_nexus_ops_phase_5b_3_field_ownership_shape_fix.sql",
+      "sha256": "ac9c88c93e2cdb5e91bdc5d805344135ab224f3275162a03c609dd7a498d86f2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/038_nexus_ops_phase_5b_3_attempt_conflict_fix.sql",
+      "sha256": "7676b457fe0d8b76bbac02e11939e1394b87073aeeb6d8a69f102b212a7f39b1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/039_nexus_ops_phase_5b_3_scoped_crm_claim.sql",
+      "sha256": "c429fe8bbb6b1d02445e630bdcae87492bf70af2541caeacc27a79f14758335f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/040_nexus_ops_phase_5b_3_uncertain_create_guard.sql",
+      "sha256": "9bee43cac781b783120e483ef6fc4e4bec0290dcc8e24de067b93979965563bc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/041_nexus_ops_phase_5c_1_support.sql",
+      "sha256": "3ce0d44e6dab00b39fc6850a0deda76d2015ffdea4f956b83ab2415176f79812",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/042_nexus_ops_phase_5c_1_sla_late_events.sql",
+      "sha256": "d4a3b1debaeb5609a98a5fc99a1aeb823f2f53484f1fa9014c01b7df35c09b29",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/043_nexus_ops_phase_5c_2_support_escalation.sql",
+      "sha256": "b9fd9e7075137cc17124027ab1977d3915d61fdec5fb125b7216f161cc065d9c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/044_nexus_ops_phase_5c_2_support_case_sync.sql",
+      "sha256": "8323f7da416af52fd68f26dc78b516d6aec7340f541b85bacc5009fd58a10f40",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/045_nexus_ops_phase_5d_1_orchestration.sql",
+      "sha256": "75e9f41faaba345985cc8c6afee15af6eca1dd90d453528dd277c81a5d3290e7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/046_nexus_ops_phase_5d_4_gmail_lane_isolation.sql",
+      "sha256": "008051671e02266caf3b3607aede1dcc3af906adbdca749b7680481a8706576e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/047_nexus_ops_phase_6a_reporting.sql",
+      "sha256": "75fb743098434beba143592bb8a9aa60ec0c5a1cf5d8c6496ceef3c2cafa57f7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/048_nexus_ops_phase_6a_invoice_provenance.sql",
+      "sha256": "0fe2502febaa230605fe158c4b3fe2d6dc06d2a4f6226602244ea3239055c611",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/049_nexus_ops_phase_6b_workspace.sql",
+      "sha256": "4d66ee3f3fa4da00786a7cf6efdebef1a264a6c6ce03bc7cce9e785c8da8c266",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/050_nexus_ops_phase_6b_timelines.sql",
+      "sha256": "a0821c819084a73e12d4edd0b2441442135cb24b25d038798a41c810e34a234e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/051_nexus_ops_phase_6c_1_actions.sql",
+      "sha256": "597adb4baeeca522140f443dacb7c06e59aacbf53fb3f83cb5c833a12afe8769",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/052_nexus_ops_phase_6c_1_recovery_reporting.sql",
+      "sha256": "f6824957787d1f0f917d6c23453cb6328bcbdc7b436748b5e13693ce2aab0aa5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/053_nexus_ops_phase_6c_2_observability.sql",
+      "sha256": "907603921c398ea71de628ae0d5172fe3667d7fa25b44e3adad1c0cb3d782c2f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/054_nexus_ops_phase_6c_2_monitoring.sql",
+      "sha256": "f5b15106f8dcad3c899f0871b64f02392425206d99632728858b5acc7ef6757b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/055_nexus_ops_phase_6c_2_delivery_intervals.sql",
+      "sha256": "4a489f1ed8389edb8320786c0d8d125bc3c0d5483ad8906b5839a8065025f13b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/056_nexus_ops_phase_7a_retire_unscoped_claims.sql",
+      "sha256": "8b8ed58813962a93f1abf0b76705c566e713fb620528a363fa279ba283cfa7ad",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/057_nexus_ops_phase_7b_3a_untrusted_text_and_lease_reclaim.sql",
+      "sha256": "98bba5fb3b1cc9be91a1c6b69364d7b2981772bb16d73751d13dd9c7f2cef48a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/058_nexus_ops_phase_7b_3a_claim_inquiry_reclaim_qualify.sql",
+      "sha256": "c7cf2a513c1ba6427613e1003147722baf12553092f535f8d6a373c6be12b0a7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "database/migrations/059_nexus_ops_phase_7b_3c_1_invoice_trust_boundary.sql",
+      "sha256": "1802a1593fd24912caea9ba0be57c0036c4ca91921ceb609f9d9b92b0764bf97",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "d0027bbf1666079c3f51588c6bf076de9c5d65d7b1fe5d80be1fd3ca247d7608",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "19a08689a25c51c85f32c578518d294ef5a79ef56454fb0df5107bb5b7791551",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/assets/screenshots/approval-workspace.png",
+      "sha256": "c4f3f5a6e980d6a1ead3ea025050926378c0ab406ba20a6dc6c777c8660b131a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/assets/screenshots/customer-support.png",
+      "sha256": "ec59f53e4a8d30057c585161610a88fc25fe115733099fa0cf6d01f2194f3dc9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/assets/screenshots/email-intelligence.png",
+      "sha256": "7ba0b8981e66b222d4b30fbc4b5eb5bddfaeea752e5d7c23f49100eb806771c0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/assets/screenshots/finance-operations.png",
+      "sha256": "034cdabf742ede490e63e4ba7b3ae34a6ce5061f175ac0861b17e0d1de2c9cdb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/assets/screenshots/operational-monitoring.png",
+      "sha256": "88759a879e050aa8c2c0b6f56a284bd90443a15b578637aafaa7ee2d4f9f544d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/assets/screenshots/operations-overview.png",
+      "sha256": "a18640d8d943ea78d4f997f753ddbd569bb0e8d2de1d94cbabf783be871f4796",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/assets/screenshots/sales-operations.png",
+      "sha256": "75e8c0ed428f24d7f359672807d6bde01273f7c9f76fd76ed838fad3e0a24382",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/backup-and-recovery.md",
+      "sha256": "538effa9c8a1120ef2cd8c8bc2954499d9a65c592cab52af4b7e136e74197ccd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/configuration-reference.md",
+      "sha256": "e465059e4b449254a45c8b7cbaadef1fe5bdba49105475c57ba81eba73c65a82",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/deployment-guide.md",
+      "sha256": "6ec4111dd32970fac087a18076f7fcf2e86ae63b0ce4e00153864e0962f0d67b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/engineering-handover.md",
+      "sha256": "8d39b0065c2be85d72e77f146afe847951bff54422772b1dfdde7cdea6ff5319",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/engineering/README.md",
+      "sha256": "23ec826570d8149ede671674fe625b3764a17b27f60780bb049aaadda0eef6d1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/evaluation.md",
+      "sha256": "a28d48a4fad0cb000d509b04e4791407097f8c948abe10fc076f8592045ac773",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/incident-7b-3e-1-closure.md",
+      "sha256": "c4364ede76a07e27c08cc790d8a39366047bf5b10ed4df41d52cb8e909d4799f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/incident-7b-3e-1-operational-recovery.md",
+      "sha256": "e829b66e9c5cfdd0699c7144f305a6a91b01717e38a58165723247052e19dbd7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/incident-7b-3e-1-recovery-assessment.md",
+      "sha256": "8c757baa789727670e0075e49f739cd5a5883650c22cd59ef16ff7192b267eca",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/incident-7b-3e-1-recovery-rehearsal.md",
+      "sha256": "c1ecf1e889e07bf4eab556807606db93b50b00b6bb3d421289adf0f05d66c000",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/operator-manual.md",
+      "sha256": "115c82745e5db306c2e48ef0d3df47c516ab99da1bf496c24a43f361b040cc2e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-2.1-email-intake-validation.md",
+      "sha256": "fd2b9f9db4b427c41837b33ce931c156605c7ffaaf66e9088daada07c61dc86f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-2.2-database-preparation.md",
+      "sha256": "4555643b1066f24af726aa0af442f0c60fefc19afad11158b9ef45ca41d6da78",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-2.2-email-intake-persistence.md",
+      "sha256": "4f944dabc0b8b9a50a235dff0af83cb5e2f293e6c4a973fccd26c8a239e85c3b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-2.3a-local-ai-infrastructure.md",
+      "sha256": "21517cf2582aa08c4bfb988509db5b6d35005e8a4b40d399cc24460a7d5cf081",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-2.3b-intelligent-email-classification.md",
+      "sha256": "f6b1c007c99a33575943add4842cb63b2be3e508c04fef11d1e04ef3983512ce",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-2.4-intelligent-business-routing.md",
+      "sha256": "f5e1261466c0d332cef46e33635e9361a168bca22138f16a87567b735bc10cbe",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-2.5a-real-email-provider-integration-preparation.md",
+      "sha256": "769eefc31620f9060ac2a22b6d7d4a9b0a92d5f16069cbb1db133907da7aa5d1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-2.5b-gmail-integration.md",
+      "sha256": "a59ce38de6e6fb7dcbd45431ab457788a2c8743b44ccd287e01f7fbfabc7969e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-2.5c-live-gmail-integration.md",
+      "sha256": "746263c623d4d0438353be0875eb0eb22cc1bf6d250d848eb8044cb1b04dedff",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-3a-telegram-notifications-and-hitl-preparation.md",
+      "sha256": "5a1201e4f36bc69eec9c0d544ab9c1744961170b43d6c7b9dce104d04d750e88",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-3b-telegram-notifications-and-approval-engine.md",
+      "sha256": "45cd09136625146ee20d9a6b33af82333a7cb4b39fe4d2dad324f20b29f86141",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-3c-1-database-migration-reproducibility.md",
+      "sha256": "9082f446c3ead8fc910feed8ed4b56e655053b18a8ec78378550c12e093158d9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-3c-2-telegram-connectivity.md",
+      "sha256": "e68c76695822c5dc73d6bed61e3cce1f55433fb8ed2d9ab7cdd5c524e821ae43",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-3c-3-secure-telegram-polling-authentication.md",
+      "sha256": "bce23c8cdd19a896daebb409fe3c228760fe208d29d4e9c37f32292f2e5cd1a8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-3c-4-telegram-authorization-and-controlled-approval.md",
+      "sha256": "ad572d456bd65a7fe199efc942d6530e9d0663a6ab61776bcb689efb5a3dffa2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-3c-5-telegram-polling-reliability.md",
+      "sha256": "09ae78ad374dd446c03966127918fc28afa64e5158669e0b64ce4484a28413a3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-3c-6-live-telegram-reliability-verification.md",
+      "sha256": "2bac664d36152175c170ffc4dde4bfac57aaeef3c515684728c5ac2a8ff0d0bd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-3c-7-telegram-event-envelope-preservation.md",
+      "sha256": "1470401d0168bb40075d2ab3249f7b75f6846e1083e0fbe4c9dc025bcb8ec163",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-3d-end-to-end-business-notifications-and-approvals.md",
+      "sha256": "ff2b830f4aed998cec44fa84e96ac11ba54bd27662a032ee2af6def3d4a0608e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-3e-live-gmail-to-telegram-demonstration.md",
+      "sha256": "36c6c199dce9fe77da64df42eb35d8112559e91855a1704cfa5feddaa6573ce7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-4-completion-report.md",
+      "sha256": "c118529be0f682d0ff4765706321b56eb0f60dc124fcb043c5e3c2f2da5df9a8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-4a-1-execution-reliability.md",
+      "sha256": "5211f0c82cca434cf2b60c9c549d0edf2130f41aa3a5a3ae6716771db4a45c5f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-4a-invoice-processing-foundation.md",
+      "sha256": "3c7fadae969fead8ee8704088b207903ebf876ebcca82d967fa1de237712b9cb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-4b-invoice-reconciliation.md",
+      "sha256": "4fc12da2fad2f1578ddce8b65bc95e1dfdd8af90becef9ffc410341a568727a3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-4c-secure-gmail-attachment-integration.md",
+      "sha256": "69c638e157660b12caa2c447ea07606ac215304e67641c06e65c33d8377fd0dc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-4d-1-invoice-extraction-reliability.md",
+      "sha256": "69415019337bfbc193068d982937f92d6faeba5ee5145512480d74e5d65a68bd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-4d-selective-gmail-attachment-retrieval-and-invoice-approval.md",
+      "sha256": "2378611836a59031f7b902521b8b2816310bfb4fc541ae56900597aea80e3e5c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-4e-1-live-gmail-attachment-retrieval-correction.md",
+      "sha256": "3bcc074a3f857fe66328a3707d74b5047c6665f0f7487fc57efa4a2341234487",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-4e-3-routing-correction-and-live-recovery.md",
+      "sha256": "b1668623f9c9d0b62b832ffaf6abb3b43af882e21c98e1f18c9b0c1c18e10a69",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-4e-4-recovery-orchestration-and-notification.md",
+      "sha256": "85e6e178c29defeeb4833a34190d97f16ff6023ad5c43df6cf1b7471e77e167d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5-completion.md",
+      "sha256": "4be1e79545081ccf42f9e043fab4977d8944d91e2bf4e5f9bde13e56c135f9de",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5a-intelligent-sales-lead-management.md",
+      "sha256": "87f02e5070771a94bb6ddcabda046f59220471dd5f576c299202d2d852ecdbdf",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5b-1-self-hosted-espocrm.md",
+      "sha256": "b0e95c45cf0d800bf15f7ad6714727118436292c526588bcc1dd730959c19c28",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5b-2-espocrm-connectivity.md",
+      "sha256": "df5cfb5e1928e75e98f580af75bf1435046b322e547c3d91678705d87e67d884",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5b-3-crm-synchronization.md",
+      "sha256": "daff02a8d454fde64d7693924414e0bd5339eac587e8dfc516eb7c43d72becdf",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5c-1-support-sla.md",
+      "sha256": "745a94e96ec3c33f688f28e0350f8edd50bb6452bcbb29aff0610b683316f7dc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5c-2-case-synchronization.md",
+      "sha256": "2e8577bfe321b955af1322c83fd20ef5ad02e48483cf5100a1ea5fa403f55cb2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5c-2-support-rollout.md",
+      "sha256": "045693a104b39039b971e2e63b87b44baaddb845b0e5059ecbb1efdf4fc0aea2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5d-1-demonstration.md",
+      "sha256": "590c578e065b040917c10146d149a48f7c3bb41e345cae432335ec329df96328",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5d-1-orchestration.md",
+      "sha256": "9fd35e7c0444e37a0b5fa7522a2e760d2cba06873fac3e11084cc417871c39eb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5d-2-rehearsal.md",
+      "sha256": "1ef5f4989aaeb9f6ad33b859173c3393b6e343120203a1329aa9883c2c552549",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-5d-4-gmail-routing-and-sales-recovery.md",
+      "sha256": "7957482bb6b0314214f691720451b0f998692585c19a08371849884d3fa3b5e4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6-completion.md",
+      "sha256": "981c2e669c9ab0bee7da4b6b1939000097e282a4e01bc88e9694de98494dd025",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6a-operational-dashboard.md",
+      "sha256": "d7f17e37eaf8e2f503249c28549e333b8809caf99e42fb2242dbdb662c79a7d7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-business-workspace.md",
+      "sha256": "25677c66e4cce143d45ca38e87200eef3dc958a80a636159228e73ad963b003f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/desktop-audit.png",
+      "sha256": "8f4eece7578358d3a1b57dabe86d621e0daaedaee29c6fba83c92280829688e6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/desktop-finance.png",
+      "sha256": "bd6ad19135d814acc9a1228d27ce7f6c10d6eb0f45760623a5a1d7e4e1da22a1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/desktop-inbox.png",
+      "sha256": "2e7a4b60f7c90ae4083d0befa877674b6c5f09f0b42c01f72506d0895cd08f89",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/desktop-invoice-detail.png",
+      "sha256": "dbe7dc820fb2d82677cfcf07547ab96acb689c9aa15311f0b971f8409fe31327",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/desktop-monitoring.png",
+      "sha256": "6480f0bbb68fa4881c7ca8e7f3b33b17a00ad6f11788e8f00e3ec9bcd109c565",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/desktop-overview.png",
+      "sha256": "279339d200dcd29aa74ea1158060dcfddd2ab2549c9c91438ddde1fca4e0aaaa",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/desktop-review.png",
+      "sha256": "45711002040c3d3b1145397d40a97c146308386dcbd9137915fe4fb72d68956b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/desktop-sales.png",
+      "sha256": "b8393499ca2176a0658249bde9e85c84e82ab71518e0a6bae2e03054b30c0b90",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/desktop-support-detail.png",
+      "sha256": "18c2f36cb009c97eb2d7ab35e2f51f209002299b101287c5009bd18fbb532b45",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/desktop-support.png",
+      "sha256": "bcb8bc503c3b2453319a365982cb51847dbedc04f89ec61ea03de32efda90f45",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/mobile-audit.png",
+      "sha256": "6f314354c5fe34c4fc19b9f4fc35148579eb2f13f8cc1694fd06424f14df3a2d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/mobile-finance.png",
+      "sha256": "c8f2b0248d337558bacafaa709638fa9bcc2ae2782ee0eb954689574711769db",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/mobile-inbox.png",
+      "sha256": "63f0f1d35cc7bb627694318d463ed02817fcf78beecbfe46dbb9110137536410",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/mobile-monitoring.png",
+      "sha256": "66e7d00d8635787cf5edbf1468dcc191aeb881d4faa25d9be347f4bbf79ece61",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/mobile-overview.png",
+      "sha256": "0fd7e23f9e3f6d309cf4a39fea91ac130e61069a612168863edad7e66c4def02",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/mobile-review.png",
+      "sha256": "b4f409918c5423f47d55ea698d457eb18ceef659d1aaec1522d03e8e9c5c3666",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/mobile-sales.png",
+      "sha256": "eb43578f1c61523a2939b2a036d9499dae96a1eb52975a92418e731c5b40b98f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6b-screenshots/mobile-support.png",
+      "sha256": "e215613cdfdcf102bc5ba00660d35241a977747587606b500c17e06d780bcf0f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-1-operational-actions.md",
+      "sha256": "4ca70673add8744d8456603001aaae6fa42882fef2c1fa9114ae08abff83a3e0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-observability.md",
+      "sha256": "1b411adf5d17eb0aaba29c0aa0e5e81a23f3d01227bcb1f131f11dc19e81210d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-screenshots/desktop-executions.png",
+      "sha256": "eac97281ccd15e1fe80805155638fdb25abae25dc11782a7ad8b45aac97851e8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-screenshots/desktop-failures.png",
+      "sha256": "bcc3f82098361fdaf8181d691c6a2e884b43e79eb8cafe8983d40e29511651b1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-screenshots/desktop-health.png",
+      "sha256": "b8032226e2dcb7339b702ab8c8366d67687292e6a7355b18ef8d5393a4de6c07",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-screenshots/desktop-incidents.png",
+      "sha256": "994d1a8fcf413b00207a81b79e57358f1cbec17f93edccac9788d4c1bc178603",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-screenshots/desktop-performance.png",
+      "sha256": "6c84e4080000e12b989719b118eb78e2fbaa1aa0673ebf5a4d20d0db091f4f61",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-screenshots/desktop-records.png",
+      "sha256": "d529e19bdb9c6a470c557c8810eb4529c7ac2a231b0bf9bec942e06112e679cd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-screenshots/desktop-trace-detail.png",
+      "sha256": "bbfea070f588ba4cb3d55dcf378cfe8537a6a5d60b20c60bf51abe7cec272862",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-screenshots/desktop-traces.png",
+      "sha256": "31f982d04634d19d3440b80fc98d275154da372f316df4bb24d9d4fbed4587f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-screenshots/mobile-failures.png",
+      "sha256": "f5a6aa087157ea6806b8d293ab4aacdd5bf74849f8e224528c88fa3e66da7775",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-screenshots/mobile-health.png",
+      "sha256": "fe4c4087c713e63336163e56bc2add9cc0f970da3529156431180d7e352d635c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-6c-2-screenshots/mobile-performance.png",
+      "sha256": "0a1f8648b052c1d448e6a5aaa15c881b9c27be33130b7b773b84fb4b87fd3e87",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7a-1-operator-remediation.md",
+      "sha256": "0a166f4c8074d7a518c4550e7af2f426c27642de5ce29f989fee0c2e453cb716",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7a-backup-and-restore.md",
+      "sha256": "26f848bc4336677939cf3359ad7f6424242d467e553588b004d22532ab6625c5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7a-completion.md",
+      "sha256": "f16eaa642f3c66f8f8772a6027161515ec853b25cbfc9a099beca56a73db386e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7a-continuation.md",
+      "sha256": "7bf5319f206c67aae421c29d0bff48ea8ab6e5f297846cd1a13874439dd42446",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7a-release-audit.md",
+      "sha256": "925ec99463c6f31911e52216acf1e2be1cf172355fde4f3d93e2ba642305ecd8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-1-foundation.md",
+      "sha256": "e5fd36837f47f21fd73ec99204a23e54d893a12f2c5a29b55fef0db863e1eb00",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-2a-email-benchmark.md",
+      "sha256": "55b914039ca0db773132d4193ecbe011eabcc51c1cdd1c3f00150ac44dd780c5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-2b-invoice-benchmark.md",
+      "sha256": "b178302ebc951daae238fbd28ea82e764c204f4774629a0cdf0d7bd3da35ba62",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-2c-sales-support-benchmark.md",
+      "sha256": "f631c061a41c53350451609c85a30e3a43774da09f775e2c05ca45f5fb8aa771",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-2d-system-benchmark.md",
+      "sha256": "3d74ffefb92ea642ebc59ea210157e9e3db27876ef29b49262777d5975e8b01b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-3a-security-reliability-remediation.md",
+      "sha256": "0d9d05b4a14ffb718d5ba4593bcac12523a4a69a4a1c2fc265abee2f98f58ff1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-3b-email-optimization.md",
+      "sha256": "4e104b4e904d3bbc67ba6943cdd21725a0c487f2335aecf0607b17d13e591590",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-3c-1-invoice-safety-remediation.md",
+      "sha256": "ca65b513ff41e4992ca68a13bdc44f2d4a867c517beb9453ba4867d1c72c54e7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-3c-invoice-optimization.md",
+      "sha256": "4b6a3be92e5785c090f4a0d624857e7503a7abc36a35dd2f64fd040cfbc75426",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-3d-sales-support-optimization.md",
+      "sha256": "3873c0df9c39e6b4384fc576b984d6818e3adcf37dce8868c8fbcb8ae5bcd8b1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-3e-1-integration-closure.md",
+      "sha256": "5617cad06dde8b43ffcc87060789f18510afed402cd29fdd05f60a9afa21bed9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-3e-final-integration-signoff.md",
+      "sha256": "5cec4274e7c3b60a924373c3c18b048c5728798c02754a719354d5f26552edd5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-3e-integration-performance.md",
+      "sha256": "8d755b514da1ebf111e07ffc51f6d32e0f3fbe6f81e224e6188a8bf71c1f33df",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-3f-final-validation.md",
+      "sha256": "9951a3668245ddc096711f1f4c4c3c9802d8fdfe57ef3bd1b3b4842e58682d48",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-4-commercial-impact.md",
+      "sha256": "9db8546e42b26048441b22f5f97907943d54ff3dde0d739d1b6a485bcb50d545",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-4-manual-time-study.md",
+      "sha256": "d462c1d1db88ffd4c2d1ee347df10e9be2e752e2ed8cf98f149f2f5e7d0dd326",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-5-evidence-index.md",
+      "sha256": "e62303dbbf700ef582f118168f646ed541d42622b060e11b6b48437074ec7d1d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-5-executive-summary.md",
+      "sha256": "1e58f6d1642fdca43e4b7efa9cd9b90b576ab637d419a687951b594b46deb15a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-5-limitations-and-future-work.md",
+      "sha256": "88cd218fb4cb527ab8d6f016abd0fcf80071dd02eb40f96d3e7ea09fa4a26c74",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-evaluation-methodology.md",
+      "sha256": "a80555262e7a036ecf864675150b72fc9938523f72e81f2878c2776aa4fc5fcb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-final-evaluation.md",
+      "sha256": "852891dfa8c5b2ca9cf145a990f49b27885fcb605815c34cd24bfc9aa14fc2d3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7b-roadmap.md",
+      "sha256": "ac867856b44b10728edff494ab7f2f6caf58502cf6c25180318012494ac90ff1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-7c-deployment-signoff.md",
+      "sha256": "4b77ae33a3d05312c9da2681057871cf713c9aea1e393f5953fbdbe4ebfee88d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9-roadmap.md",
+      "sha256": "e9db51c5e3c9bbd9b19712e082facd36b91eadf18f83ea9d24fed709780f6320",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9a-acceptance-traceability-matrix.md",
+      "sha256": "918fc5728251c42ca494d036633db4debb54fb4f7da75d72536335f633a7cb7e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9a-customer-acceptance-gap-audit.md",
+      "sha256": "907f79490a2de2324169c40138d991b104f9aee026c1363af8115e34b8bc3b34",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9a-deployment-options.md",
+      "sha256": "fa3dabab0dcb8f03b18ae271782e7f298e86e71a251ef0d2cf0840421415e486",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9b-cpu-inference-feasibility.md",
+      "sha256": "85b6160b35ee237f83661323be814e2aeb74c2f0eaa2dfb2658bafe659f885d6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9b-greenfield-deployment.md",
+      "sha256": "3f9030139e50ec92f820fa664c9012332f19d84759cffb5c4edfa840dcc51964",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9b-installation-qualification.md",
+      "sha256": "a527c5ed80a6b614897769dd6ceca13a89b1ae6d176a968b2212b0340d799cf2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9c-end-to-end-acceptance.md",
+      "sha256": "f741a0251be4f7214ad3929e4139a4ec9633aac9d8907bea127b0a7361233996",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9d-ci-cd-verification.md",
+      "sha256": "59bdc3baf904e86a1846d1276014e74209e21317c5b46188fe6a9dcda9b326e5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9d-release-publication-plan.md",
+      "sha256": "4b679a6b4600609dd189be6c5437e164a0231263c48a0d488fc477cd709ec5a4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e-customer-exposure-readiness.md",
+      "sha256": "09152a74469e370de8f4b807c3cc82040ea6ff02099c98fb559a1906136e3b5e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e-disaster-recovery.md",
+      "sha256": "eebfa62b03686a26c2b092f3cbf471aa2ecb916c3fc5088f80c1821fa6ff19a5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e-release-publication-plan.md",
+      "sha256": "67ecdcc963533a6b3738436decdce1d896c2de0c06c43a511b3a256b823e0a55",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e-reliability-qualification.md",
+      "sha256": "985fa4660efb5e6b9e652a70e1bc59cb83621f011d20e52f91b4fbd879082997",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e-security-qualification.md",
+      "sha256": "b16fb1670d78db76f925348bba763b5af03e5091a31b5569b330cf6f4f2c905c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e1-release-update.md",
+      "sha256": "826c9097d0afb91c920ba47cabcfd58147f535a8f407312b187131a35cf1d3ac",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e1-security-remediation.md",
+      "sha256": "d743d5949c753ffcc9d296bdfa2a9a653eb5933692dc5a829a038e559169d6d7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/product/interface-presentation-review.md",
+      "sha256": "a1be02e414dafd49e7d29563e52f24c186a7ea9af4258440f964799c79cdac50",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/product/media/README.md",
+      "sha256": "067a5fa1ce1ef951874d4ca2c0dea0eb10a50ed51ae58b54979f56f91afdc2c8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/product/media/business-automation-workflow.svg",
+      "sha256": "1853724a50f86338a3afd686820ed47c729b0558a2e3108ecbbc2ba26e71e496",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/product/media/human-approval-trust-boundary.svg",
+      "sha256": "e990c5633748db329546dfcd780a36c8e571b1937cdb09a0d23f8129ce0ea877",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/product/media/nexus-ops-banner.svg",
+      "sha256": "01fe69522c75f056a7e5e40e2ee0e8d0d3c0e072ea39064fb18f943d6e392a27",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/product/media/system-architecture.svg",
+      "sha256": "2cebb604296804b2bb854a340a7f4671f2699964fe7bcf792d9cebd5779b03b6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/product/overview.md",
+      "sha256": "b8870c25c06dd092f3384732e0765dafbcfbbf96f411e19db2798fbb44d792dc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/product/publication-security-audit.json",
+      "sha256": "86bd98d790a095dba0316718fdf6915f8ebc4f1f1080f4e545534fff1971af81",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/product/publication-security.md",
+      "sha256": "556a37472f41d0b97279cb7b58bbd7e4196a26984039187b902085a13fdf5bcd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/product/screenshot-specification.md",
+      "sha256": "abf640df4b5d0def684a8f3e8643342fdf60510c71b0fd0c65a86379fa23357d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/product/walkthrough.md",
+      "sha256": "0edb96dadb4f737f8aa3e17f51e039cb90423c0784f412c51637f83398cb6695",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/security-deployment-checklist.md",
+      "sha256": "7847c482dfb0cc8e9145daf0a826d4c722a70e597457d168b96562f6ffb0d1b0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-04-phase-9b-greenfield-deployment.md",
+      "sha256": "8edeebe8288a764cf74801e1874aeee06d76000f713fa26f991b1c88f32dd485",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-04-phase-9d-ci-cd.md",
+      "sha256": "671c0c72abc80dc1828193705bd21247474aeb751c7987daaf0941a16634fa35",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-04-phase-9e-security-reliability.md",
+      "sha256": "b0f671618427a3ed046392c7ec15d582e7ee8759c38bbfea0fb316a85887e2de",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/superpowers/plans/2026-12-04-phase-9e1-security-remediation.md",
+      "sha256": "666fef8730a8be8d918c9be55db9792bac966fb2f38e7b6cc4c5cbb67a51db1b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/superpowers/specs/2026-12-04-phase-9b-greenfield-deployment-design.md",
+      "sha256": "b21448f85136f836b926f03c40f5f6b0a9cf953b2f4ead8fc794cd719fc3873b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/superpowers/specs/2026-12-04-phase-9d-ci-cd-design.md",
+      "sha256": "2dbe49c8afef644ab390de2a74a022ac03a2e61f673146fc54ed6b4b2f1a6d52",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/superpowers/specs/2026-12-04-phase-9e-security-reliability-design.md",
+      "sha256": "9e83337e074518ae20b3ef0473afd784be88e93fa4f7cc806811a24b72c957cf",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/troubleshooting-guide.md",
+      "sha256": "070301a374996d04a8bc1adf667c9532139be653626aa24f33856b39d0914dfd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/__init__.py",
+      "sha256": "96de25a147a71e482310b43a3671d3864c4a8645368e8f083893c48b51933e08",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/__init__.py",
+      "sha256": "fd29aa2d9986db29a4d1aa9d298c111c00997d0e5e00a54300ed9c4adaf3e698",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/calculator.py",
+      "sha256": "4fa64508d1fce814410eb92c52ad6ade0b3e7c317be1fd21d925860a597ae268",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/evidence/measured-evidence-7b3f.json",
+      "sha256": "ae462177b0b79af513c4d007b979e42baab362edfed5350715383065ef9fdb2f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/run_calculator.py",
+      "sha256": "e512f61ca354eb121f5f0821e916b24f1e4c480712fa053d68262d08c7f67bba",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/scenarios/conservative.illustrative.json",
+      "sha256": "85ff186e69b13d40876b467dfa58fa1f151a94408a669aca81298da13b2f08e8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/scenarios/moderate.illustrative.json",
+      "sha256": "79e1917bd667aa13d2399f30237518ceabcacda6ea38205db77cc7aa3184b2bf",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/scenarios/optimistic.illustrative.json",
+      "sha256": "0aef872dadc91769438f91791504c9b77d450eab3788379cdafc97d9aa8ebc9c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/scenarios/unmeasured.template.json",
+      "sha256": "55013572722e312becace79457cd021eb4e8cf3ef11e9b833527d2908152240e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/templates/manual-time-study-template.csv",
+      "sha256": "42c233001205f1869986b7a38a37b0cce84443184f2ff9b3ee4d8337ab35abef",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/datasets/commercial-assumptions.example.json",
+      "sha256": "5d24b03d03fa3eae879df71e76aa240204792158b77985c71027f5edb1534ce4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/invoice_trust_boundary.cjs",
+      "sha256": "c8da0f619b3bc7573967289c5b69750cc38c147d6fafc87b303ab8e93c03324e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/metrics.py",
+      "sha256": "ac0b5fe24697e68bbb91f6e3c4b7f740cd355eef1381e541ed6e72b880a08f77",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-7b-5-final-scorecard.json",
+      "sha256": "a130bf8fc69915acccf2d31b6d4c68b3f5c20c2b87181f018c05721e69bdac4d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9b-cpu-inference.json",
+      "sha256": "a8cfaa1ff67b728d79d3c66ec556ca978f8d0ca9436688f9e188a26912f1b92e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9b-installation-qualification.json",
+      "sha256": "8fe12d15830389acf96653715ea4d7df8f880d0c7cdb07d462d1cd0804136b76",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9b-native-smoke.json",
+      "sha256": "6b06fbb24ba444bef0a88c8d14116ca96f22fb6a40cc474497e081fb57d3837f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9b-operational-baseline-after.json",
+      "sha256": "c529d2ea7b01b6cee6cbc53a28667e3adb54d9e5f657858991294928b6d3eba3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9b-operational-baseline-before.json",
+      "sha256": "123518f99bcf747624699bfd9359601b557b7a0c22376a8c77fdc16e5aa403ad",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9b-release-candidate.json",
+      "sha256": "15f39f062df358f2d34e8b4ea3aba1cc96e75b4eddf50f5f061aacddbf512ddb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9b-workflow-bootstrap-prepare.json",
+      "sha256": "c256fbfb5cc1a2f0a9c9db5537662c0de14e1487ac21084d231323cd96496cb8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9b-workflow-bootstrap-verify.json",
+      "sha256": "b084083e868a564fa85973337ea5f5fa36a781c56b86b5cd1d6e1171101d1721",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9c-acceptance-junit.xml",
+      "sha256": "d4ec19712b3121fc3bec42a01a25255c4a331486c5afdf5c149cb33958c6e8cf",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9c-acceptance-report.html",
+      "sha256": "6bcca94a7a43d5b304c0bf6fbe1fe3dfd37b9ead4f89c67d97bf5fc8c6045c12",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9c-acceptance-results.json",
+      "sha256": "9c5413056d124a7fa16d65554f122d91a0613034e14994d59a61895ae8696f06",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9c-operational-baseline-after.json",
+      "sha256": "dd08e663601a64b6ebf4cb19829984573b6bd41aeb8f1c34d9eb636090d23638",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9c-operational-baseline-before.json",
+      "sha256": "dd08e663601a64b6ebf4cb19829984573b6bd41aeb8f1c34d9eb636090d23638",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9d-acceptance-ci.json",
+      "sha256": "425e51c13aa6710623e6f15bbb611782c51310a14a960ef830d0a834337892c5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9d-linux-iq.json",
+      "sha256": "e3a93e74f79478e2d79e2d181a3642e21e6ad49a7859fb26e49eafb2ac01f5bf",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9d-npm-audit.json",
+      "sha256": "8049079e07b36f6405dff61448fdc4a5dc7763139734c129ac13ba380f9edceb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9d-release-candidate.json",
+      "sha256": "2a66db7082b79454227403d5fb58865ff7857d653d8ccb65f74f500503236847",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9d-security-checks.json",
+      "sha256": "a03fbe44f7fee3d5f8fbd935c55c45049f7606e441d6b3b3a18dbd86f55277d1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9d-static-checks.json",
+      "sha256": "133cf5e92053f705d273a481920a19332603210c00161b58ab13db8d94937fbd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9d-trivy-dashboard.json",
+      "sha256": "711b929190a08c99a6611492efe96f308ea229b392e669a78c17682a75b74813",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9d-unit-checks.json",
+      "sha256": "11e6364208e1df13749554e2b900667ad173e27212bb6d3b9e548c834866c727",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9d-workflow-graph.json",
+      "sha256": "21a638a75d79fbdbebfc3697a994e749116bfc458427560b1571f82a6322e7f9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-abort-thresholds.json",
+      "sha256": "877a4e7885c499196acaa2bcc5052efd1c633df00c96b3005cdb39c941521653",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-completion-summary.json",
+      "sha256": "263063a7e401bd002ed1e5d059d148df77ba4d1907e157162a7a14e05c93614b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-disaster-recovery-junit.xml",
+      "sha256": "513ab43e73fe9f1c7e4ba9646db04ab58ba34f0152dd50627089a75c68406ca2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-disaster-recovery-report.html",
+      "sha256": "3959654606fb1474918889283533ec11d72225ed9bbb488cec954c118752c0ba",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-disaster-recovery.json",
+      "sha256": "c38fbf75d3d20b8d84689d3ba2b88d94ce6c0f0f1dd6b2e945db65b685af76d3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-failure-recovery-junit.xml",
+      "sha256": "ad0be6949030ee2c682202375da700f55ace8f71a48ba82437044a05b9769b13",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-failure-recovery-report.html",
+      "sha256": "bed4806cc7be46df4c3c9e16c0e67b19c7cea2cc4f0e60c1a87709f30b93f1ac",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-failure-recovery.json",
+      "sha256": "a6da1093b924c8331e69e3c150d8f5fd81d93da66484eaadbf1618bab379ae67",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-after.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-before.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-dr-after.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-dr-before.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-failure-after.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-failure-before.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-reliability-after.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-reliability-before.json",
+      "sha256": "e0084b7c89ae391c850200e94b2011c7e353a548239a253302b0c85494e7782d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-security-after.json",
+      "sha256": "18571f44890807254c698c1a9722ef8a6f6e22d0e72a0d45848af35bc25d1da0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-ops-baseline-security-before.json",
+      "sha256": "18571f44890807254c698c1a9722ef8a6f6e22d0e72a0d45848af35bc25d1da0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-release-candidate.json",
+      "sha256": "2a66db7082b79454227403d5fb58865ff7857d653d8ccb65f74f500503236847",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-reliability-junit.xml",
+      "sha256": "573944dd3cf3cbfdbec4f89ade0db0868d2cc0d886215bbf5e616df93627775e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-reliability-preflight.json",
+      "sha256": "0c2dade73a6547e6a5fbbd6d5fcc07ebc891858fb51f37319838902f4f71bdb3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-reliability-report.html",
+      "sha256": "5acd5319d809dfe331d6337f7f98c4d0785b1bd9cbbc79828b271b55efc39b65",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-reliability-results.json",
+      "sha256": "39de94949ec0490abc18906f18f67c85c056b2b205fc0759f57f7d0303c59d77",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-security-findings.json",
+      "sha256": "372c7c72bead6e4949b70e6ca3b2e2971359a38f00d4af063a3b734a83627d7c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-security-junit.xml",
+      "sha256": "798e063d11e324be8d89fb664b4951d9bdea34bf54c022d015c23546a803264e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-security-report.html",
+      "sha256": "74f98a69182dd7dfc416e21d1012ccab9c73e71328916aeddf26d674fbb06f0e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-security-results.json",
+      "sha256": "b5a8a377a17094f418eb6d8e7031cd14eb8db4a837f2abf8ad4bdc5a83bde1d2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e-trivy-analysis.json",
+      "sha256": "023e15479eb2e5a512715ca99a3472119c929616703c6670295800c4013ad9c3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e1-completion-summary.json",
+      "sha256": "645f342660e3303ce1d9a64bb01d157a9206c7d6c337e55e53c7139a84df0949",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e1-cve-verification.json",
+      "sha256": "b332a6afe8d02d95b3a6b62a90bdbd90d22a0af3fec4c4527e5d548c3d860f2c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e1-trivy-analysis.json",
+      "sha256": "284c00a48a0c27dc7385887e7a1aea517be7e0ecb590c849809793b1566019ae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9e1-trivy-dashboard.json",
+      "sha256": "4a070941bceaff66b94dcce9c08298e4bcc9ae3e21f52caf6d0df1d00b3b90de",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "lib/nexus_ops_email_routing.js",
+      "sha256": "8bf56e026395278baecac84653e5e01b81210d61a3adf7b9bb51322c5d7804cb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "lib/nexus_ops_untrusted_text.js",
+      "sha256": "10dd4fb19d587531e2357d55c93473b96bd06424fc50213641761b20f736b4e7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-7c-release-manifest.json",
+      "sha256": "deeaf4887488eba6ad41ca693b953570b2287bfd0ab4199b96b9c9dc3939d058",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/8Slynt5QWZyRplji.json",
+      "sha256": "712aec2f720dc1d34a5323a4ffb87307b7ce6c398a7ff56d2cab3beac6072354",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/BAo8zWQICmtRR0P3.json",
+      "sha256": "75afc9342b1823668bb7b01a902b3182340c7d8fbf251bc344b6f7dc6646d492",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/FCYxU2nBBba7BxZR.json",
+      "sha256": "70a1eb7eec1a7cb64b64f19fffbc5fef863ff474d83fe4bded92282e99f3275d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/Hej2pv2UknkRax4L.json",
+      "sha256": "db6cdeba9b885a5376af6d9061e79f81b32fb8d69ea3c7609625bfc75a3e0680",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/I724WXSqjLtgj8KI.json",
+      "sha256": "26547ec8ddc9adcf84db1653cf746ddc466463785516322ac3d4cf8b5fc1843d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/NxOpsPh52CaseSync.json",
+      "sha256": "0c71391a55feef3596e28dc2ab6a025cd5bd469083761b9608aed0bf478b62a6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/NxOpsPh5B3CrmSync.json",
+      "sha256": "7fd5ccad806844fd83f955a73993cdde28b0a52c8e6832fcbd2e0a9c325353d7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/NxOpsPh5C1Support.json",
+      "sha256": "482b14a88dbf34387566f07fed2db5ed6eb44402dc0ce6beffe8f14e66265022",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/NxOpsPh5C2SlaMon.json",
+      "sha256": "e3cd63ec5497f9a0bb0ba3e30588d2ea475b118b158ef004127d93b725994a24",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/NxOpsPh5D1CrmJob.json",
+      "sha256": "713a09f1eee1d958faba948b4a658b448a6924b532395f9424b23b41cf411831",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/NxOpsPh5D1CrmRun.json",
+      "sha256": "5e7d4ba0d1b356c0ad02bf1f6160b34da7d94608d43edd9e2b4d23f4cdd24604",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/NxOpsPh6C1Cb.json",
+      "sha256": "c89a8813463e475b6664cca8e4597ccc746203575221a96dd5f93fbd34080f30",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/NxOpsPh6C1Rec.json",
+      "sha256": "cc5d11a53c93ef406d8be7e87d72ccb645d166962b5d13e4b4b71ea13f64a4c1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/NxOpsPh6C2Mon.json",
+      "sha256": "dd5605b3746b0622ab5ea711d94c48fdce416e250c58233d1884a7721a09f280",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/NxOpsPh7ADoc.json",
+      "sha256": "7bb3af028c770f020e8f9d94693ce2175dd897f5aebbae179044629f7e2d8c9a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/Pk4eQueT4LwS4ce7.json",
+      "sha256": "9dd77863329cd73765fb997cc221104ef0870d41e2198f7073d894c6ddd26b02",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/RliG6pts2IH7Dmjq.json",
+      "sha256": "2570503d15bb3bd2491dbb31afc32dfef400457fef9e24746e8a6768340c81e2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/YXWPCtTCxg4HuJe1.json",
+      "sha256": "7afbe0b3c7fe6010638c52684cd464b24c205cafc39d5614e9d44c73920e2d7e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/d985mCyNw8uhthna.json",
+      "sha256": "02c9d69427752125802b04c4a78d10dc97ec5962ed2abbb45910da4a9fa4634a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/ewD5oN27OCwcmPAv.json",
+      "sha256": "995bb5975bc720ba1b2abfa687ac814c22ac7204c3c51a80abfa4c506a190f7b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/mQY0O3HhkFk2mtfG.json",
+      "sha256": "6ec95c5e5a9c33c867e78a7575021358271d6f6d5c915ae8cd635df8e1ed2dc0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/tntfnKg7zFTg6mH7.json",
+      "sha256": "eae89f2dc7d9d2484fbe6214e9c83a604c42a28dd44a2f392499238018dddbd3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-bootstrap/workflows/wLLm0dai2wxod7tN.json",
+      "sha256": "86320dda849ea2f4db931dcff7cbe6e264eb3cd3d35b8ed7eea8c78fd87a38cc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9b-workflow-inventory.json",
+      "sha256": "a5ca6026cf7644ca7f7cc8194261d63d6855d003b0d8a72524e0c30db51be1ed",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9c-acceptance/workflows/NxOpsPh9cEmail.json",
+      "sha256": "a04f3fc75601f01ba2f233d1340b7beb83a47ef6f92f45ed777f03831b0b3383",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9c-acceptance/workflows/NxOpsPh9cHitl.json",
+      "sha256": "fce2b40fca5b0d691335773724b7092151a139ba47a5c558c7e9fe1e881806f4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9c-acceptance/workflows/NxOpsPh9cInvoice.json",
+      "sha256": "fff302d7553d9dc7355512d95fba351f92403308600dd4c2fd85b70ddb967230",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/phase-9c-acceptance/workflows/NxOpsPh9cRecon.json",
+      "sha256": "f325eb61ee60b5d5f9113aa21f31788a139561d0667bb82b9d0c523b7f3eaa25",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/sanitized-exports/MANIFEST.json",
+      "sha256": "cfc55661f8e6fb99f2f88c15420761c8d00e585d524a66e7c83d07fa9786e064",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/sanitized-exports/docs/phase-5-completion.public.md",
+      "sha256": "4f2055404bb82efb85f0343166da44bb9a7018963c680f3fab0be5a89a6abb93",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/sanitized-exports/workflows/backups/phase-5c-2/business-router.published.export.json",
+      "sha256": "2ecce39d2e99dd2ea1f47dcf426fb2f1f0c669b3cc2697a898d1e9413ea08777",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/sanitized-exports/workflows/backups/phase-5c-2/email-intake.published.export.json",
+      "sha256": "86154afa4627f5765feb8bc8a91a7c5a5998d54f1e1bdf13c0fa18394d123031",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/sanitized-exports/workflows/nexus-ops-business-router-phase-5c-2.export.json",
+      "sha256": "e3d6d5e8f523b936b170fe8d63fb844f7034e439757eb4d7e990f985cf0518da",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/sanitized-exports/workflows/nexus-ops-email-intake-phase-5c-2.export.json",
+      "sha256": "749b8840c4f7c1cb06750ee6615df5cb05f2f6d6f35b42caa55e6559b777c55c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "release/sanitized-exports/workflows/nexus-ops-support-ticket-processing-phase-5c-2.export.json",
+      "sha256": "feb8c3d458501b4346440feda03d3c81b234b870efbf1f67b09e69162adfcd90",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "sample-data/.gitkeep",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/apply-nexus-ops-migrations-greenfield.sh",
+      "sha256": "02a53dd8f4dfd4922b4a2e621499ae1ce9712dee028fa6869b11c8829bbff242",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/apply-nexus-ops-migrations.ps1",
+      "sha256": "39c78cfd89c03438742a7ca4e4cf0e4e21796592c285859eb75df0e4ee4aa620",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/apply-nexus-ops-migrations.sh",
+      "sha256": "d5824c2855797000c5da0efbd3582e80b0a9f0d38a889f25735bcbf0b905e32d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/apply-rotated-db-logins.py",
+      "sha256": "a8f0ed8ff6eaaf30bf394e70f8365c99a23261b457e7c6a5264e16681dc0f7e7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/apply_email_7b3b_workflow.py",
+      "sha256": "700968e74bb972bb6d7ef1bfebf1e9f16aa50c388604747214632de9f28be8aa",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/apply_invoice_7b3c1_workflow.py",
+      "sha256": "0aedaa501be50a3a1405f221ef3abf0479aa7188c0d6b392da0b3b4fe6d2ad8b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/apply_invoice_7b3c_workflow.py",
+      "sha256": "5bebc86520dac08547d096662126d9dfae6fce23aa34c859ac8cc09f2cfacbb0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/apply_nexus_ops_migrations_greenfield.py",
+      "sha256": "d6f7d08433d92bb910189b0f10c82e594ee0ca65d7537fbec880079bff125604",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/apply_sales_support_7b3d_workflow.py",
+      "sha256": "93863e895ea81c862acc4fb8e77da8b4e9457c4f99d19a61c562879dfa41ec11",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/audit-git-secrets.py",
+      "sha256": "86ddef256f06b84e370ddabae2e462517c9289be69e8d8069701b1b18edc274f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/audit-phase-8a-publication.py",
+      "sha256": "70fbca68d0c8775e61572995f2aa4f000a16f763b855d4279b13df3dca638e1c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/backup_native_workflow.py",
+      "sha256": "11356537c9e73936635d69c743691689671ed0b806d935d8c3524399a31f7442",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/bootstrap-integration-7b3e.ps1",
+      "sha256": "40b1e977b44fb7ea09426193a90d5de1786a9dcaa85df0b8bbc69823ade95b89",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/bootstrap_n8n_workflows.py",
+      "sha256": "1e96920976495fcec2dcf3ce4ff3993ec7e37da7dd86f2ed0186a948ed7c8c74",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/capture-product-screenshots.cjs",
+      "sha256": "cd10e9af5990a2f03d90ac6641684d484a792cc8e3af8c4b1e0db7cfe34a81c8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/analyze_phase_9e1_trivy.py",
+      "sha256": "85e43dfc26631b1aee79de57c0fdfd1e35737e835495fc3bf2b82075be657539",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/analyze_phase_9e_trivy.py",
+      "sha256": "7f467860abba1305c5edef9c7c39cd1bd9d718b34f4740e361cbc9dae0473c79",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/init_ci_env.py",
+      "sha256": "8529ceef9a5612c88e3edacd476142fb0a70ec80e9b1ec1bdd149a86f4dc1704",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_acceptance_ci.py",
+      "sha256": "0420db0d02440fa110623a8f412fffe9503752867e706a5469580773d81fe59e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_linux_iq.py",
+      "sha256": "9e1aac2038877bf1bdb80d368c6fe3de49a8112d1e81f03e3d421d14177e861a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_phase_9e_disaster_recovery.py",
+      "sha256": "ffef49638dc734020166ccc2542478c2bedc42f75fee503c85f4ecd9afcaf38e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_phase_9e_failure_recovery.py",
+      "sha256": "6d4fa95053fefea34d3056ea7d9fe8e3827138196de80b73130f4fbed05d51b3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_phase_9e_reliability.py",
+      "sha256": "0d041529a7818df651fe4bf5cffe2b75e1510724a8539058a0937a3e957ca15e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_phase_9e_security.py",
+      "sha256": "ee00f33bfff8c50ef1209b9d92ad204c69458110b805cf9c910c36dbb72393a0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_security_checks.py",
+      "sha256": "d1b74cfa576d116285f229609e9a5e8055844a67928e60d3de8eb7e87423b9bc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_static_checks.py",
+      "sha256": "0c2fac37d71361843ec703b7678323d46f63805dff90f648543f7dcc8c4774ef",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/run_unit_checks.py",
+      "sha256": "6504107107f2a1b06859a3b4e1e8b25059218409fa4db109db824ef7790f3210",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/ci/validate_workflow_graph.py",
+      "sha256": "c303ae11c6a5dc91af43220d67f35e81f510202f1e5fe857be195979a3d6c2d7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/create_phase_4c_fixture.js",
+      "sha256": "c32359e245cf7f1443cb7d4eabc790fd12368361758aecfec22e6fc641ed52a7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/create_phase_4d_1_fixtures.js",
+      "sha256": "db74dc347ea8e7de35d3c44260bf0249afaa0507b19da7e1e65eec09521b7465",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/create_phase_4d_fixtures.js",
+      "sha256": "81778a28bbb57ba4fcd79eed5f83cf426e4cc382766691934987bd95fb82837a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/create_phase_4e_live_fixture.js",
+      "sha256": "0aa76f6fba594847c5a20cf987bc13add328e2720327fed6a688c00cbafd13b9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/docker_resource_guard.py",
+      "sha256": "64734173151cc7f818a488a8c2af04f454239fc8095f8c5fa35dbbe431aff020",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/espocrm-sync-db-password.php",
+      "sha256": "4094460841dce35eac98dfc51b6fe32b80b8259ba1ca588c972b36f2048cbd67",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/force_phase_9c_harness.py",
+      "sha256": "2ad8531ac50be9f8c7fa8f78b820ec37ab2537527eeb748239bdf93e559468dc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/incident_r2_rehearsal.py",
+      "sha256": "66c3fd9ae73007f5d5e7e6f22aa243e70222ef8e5812b5a6e18845cb5038dd4c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/incident_r3_dashboard_roles.ps1",
+      "sha256": "20c6a236ca345ef7a862883e9f070f1a9dca3c25db387b65e03bcbf9ab465bba",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/incident_r3_operational_restore.ps1",
+      "sha256": "220824cf8f2b25761320890af6bed1a554feddd171c31f060616e0bb353957cd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/init-dashboard-actions.ps1",
+      "sha256": "966066fb95613b4d0d2ffa8fe48a99bc730281131be485ca43d36233f576f453",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/init-dashboard.ps1",
+      "sha256": "a2b082beb25b27e4df18fae291597181e736098a6de45239d6a28fec6fabeddc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/init-dashboard.sh",
+      "sha256": "b458ddda1f2f7d6fed95f16db7e4f7c9b9ea9629367161abf38f336e0f73d0b0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/init-espocrm-secrets.ps1",
+      "sha256": "b86d9acfee7ded32320e4fae5dc736a06b7df48789ede91a1c40cba864f2b733",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/init-espocrm-secrets.sh",
+      "sha256": "c0fbf17bae1c58f212cf0d0a0056cf077d4de9ad15748f5eef779876558db5d8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/init-ollama.ps1",
+      "sha256": "5105da3353cb92e4df6a87bdcd502084f29eb12a1e158d12f6a4371c7e46a869",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/init-ollama.sh",
+      "sha256": "d661a6ed880217f18581a1a8c2a21a82ffe295650987c33469409a7a06abd337",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/init-secrets-greenfield.sh",
+      "sha256": "d220759604d965a5e8261c358a7fadff7ca579cb5097216ed39ddf2ba9591ac7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/init-secrets.ps1",
+      "sha256": "721bde5e1b2baf02e12cc0f5ecf3f214d00754d243f8281f12ad7f2e3a1c3d95",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/init-secrets.sh",
+      "sha256": "35029b5a70e50deb259663ad921845a0f711590a6e2eac5b26edc50a5d18cdc1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/init_secrets_greenfield.py",
+      "sha256": "f3fd0d33f53894b206e41e4527749ae93be54bbdebb7814de679d2d3bfae40e5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/integration-7b3e-espocrm-bootstrap.mjs",
+      "sha256": "4a20c3870e06a6fa90bea833aebb69a5e66a9a68a806a7ac9eb24b4efcdc9fab",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/package-public-release.py",
+      "sha256": "7bea03d7e4ac431b30fb83006679685efa62ad536f9c00d421fba33fae5793be",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/package_phase_9b_release.py",
+      "sha256": "485658d9dec3461f4d6b9b668c63c72076ed5415255dc6eab2172b43da369fc8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/package_phase_9d_release.py",
+      "sha256": "beb09f337fa883d453cc4e07bf10e35c9c47cb156f3dcafca959da0c5f833c8b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/patch_phase_9c_business_router_coerce.py",
+      "sha256": "5e50332b22fafaa95be6ad6e614cf318ff187b4ef4f86fdb702962d719dd7b55",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/phase_9e_common.py",
+      "sha256": "5e3c79ab79953ead526fe356ae7f9465315cf11f891f9a8734e2cfd3b3ea9d0c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/prepare-espocrm-admin-password.ps1",
+      "sha256": "8d9f66216f8cdbcd4e35bc1ab6787658139dcd859cabaf63ebed132d754b2666",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/prepare-sanitized-exports.py",
+      "sha256": "d94e9a1923aca68b54f66fd04584dc4827d4487e2ce9e53c4ea894c06022fcc5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/protect-local-environment.ps1",
+      "sha256": "3d96d88d3ce564a1578929db34df58a68054260d1bbd5a3c77aef525c20f2f1b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/protect-secret-path.ps1",
+      "sha256": "e15ddcac89f0e0c66b2b0ac026662ee0e792d3d1aee9baf363620165d80bf72d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/publish_phase_9c_greenfield_workflows.py",
+      "sha256": "9044b6d03d7f18b133e73599d8ff9e6035698a2f24212dde74b38a42ecadb0e3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/release-backup.py",
+      "sha256": "d1f8b0276f623c8ff24f5cdd3541553527dfee95b658abfd97a79c5037f12ce7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/rotate-local-credentials.ps1",
+      "sha256": "37f0954a78bcf8e7cd547a82ba06b4778a72d797f5ec9cbf30e395aedd347f5a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/rotate-nexus-ops-app-password.ps1",
+      "sha256": "29252e5cd6ca368cc4b481480775e7890ee5e5e5e53cf14c1619fb99cac66b9b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/rotate-nexus-ops-app-password.py",
+      "sha256": "95dceabee4d891c548554146b6c95658233af9c125f2323f28205064acd05f14",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-2.3b-benchmark.ps1",
+      "sha256": "e4681350613a01e769a314c25952d1c088eae0d61032971030bbedc4a0b5005a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-2a-email-benchmark.ps1",
+      "sha256": "9ba5c35f5d9c3046be6a096b4cc5a4a623c7f244146c9121a64c2aa5f4b9caae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-2b-invoice-benchmark.ps1",
+      "sha256": "2fb649c294a4fce74624c0a46888f8c1b7ff884f38bc3552e3fbd89f9f4f30d5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-2c-sales-support-benchmark.ps1",
+      "sha256": "1258f6b4a8faf853a61fec03adc5fa3906d56f5760638f7e8f14207c7595fbdb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-2d-system-benchmark.ps1",
+      "sha256": "6303122cdd0ce854eb1ab0e6d50b8da3cc57934cb5546924104f3878c10a431f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-3a-security-reliability.ps1",
+      "sha256": "fa10c8ec439d01ba63845e587452100fd31152346f466a87818fed0269a21fe9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-3b-email-optimization.ps1",
+      "sha256": "19bccc26e90b4a4b9a9a3f338de1fe04216fa95e4a9519d44f00ae75154ef3c2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-3c-1-invoice-safety.ps1",
+      "sha256": "795efc5be83ffa89bb2c4a4a9598e09e9195d27de91b8ce4874f61210f58467a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-3c-invoice-optimization.ps1",
+      "sha256": "6deb10fcd88c8e0474a05f51a8528aa274bf78e21bbb188d8576e4f5afe73c6f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-3d-sales-support-optimization.ps1",
+      "sha256": "ffa3325a3a2fa1e8ea400c7b683e1776bac695257df44446287a9945e8b67bfa",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-3e-1-integration-closure.ps1",
+      "sha256": "795b8fca8ddf4b90d9cb602bc38a2ef28fc40c4bcb62e2dca75ebbf02d22865b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-3e-integration.ps1",
+      "sha256": "b3b077f57c77978636e92b9d5c8ccff3134160c97c56ed568fcc4b7f2f405d54",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-7b-3f-final-validation.ps1",
+      "sha256": "7ef2c232ad4a2fff5bc1f03bafc1b7cd2b96b417f35a1295c5614f1704ce6a20",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run-phase-9b-iq.sh",
+      "sha256": "b0efdb9813bd085eec5f0d83a519c6455171f6d66c6ac0b9dd1c2bea222f7e50",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9b_iq.py",
+      "sha256": "deb301156a6415a0a84dc149c8fc94dc7712446f63766c4b10f47f996e4c61a0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9b_iq_resume.py",
+      "sha256": "03b1b83f2915ebf60af973f4d3ad326f6f2cbfa4664a946eba020338d02a95ab",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9c_acceptance.py",
+      "sha256": "2b12d268c6366edb5e062df399437e3eed897be80045587cc5884373d2686d41",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e.py",
+      "sha256": "8066992695fa9fb3044218b2116cea0e4e9e2ebbe97a865c4e6a5d0fe5ddfb8f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e_disaster_recovery.py",
+      "sha256": "f332bb28948236541decf3686d2db4fe7ebc7b1adcc81205d8091b5a39ccf275",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e_failure_recovery.py",
+      "sha256": "4537802820bf7acac900d5ad64b3de76bae5e0a914ca4411adbd879368b99a4a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e_reliability.py",
+      "sha256": "d5d798ff792878f91ffe6c434b58ddb4c992e41ee3acf13fcf9532cd0bdf04d3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e_security.py",
+      "sha256": "0b2704ffcfcd594be281310a3a504ce433751b074298f7aec69aa658b8304f4b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/run_phase_9e_soak.py",
+      "sha256": "591186bf020133101e1f4ebe503aa13f710274ce665e6867bdd25e6468bae8b1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/snapshot-monitor-workflows.ps1",
+      "sha256": "7bf8506a14af836152252577b93fb4df54c35247b12658c37d33fc9d7e101bb3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/sync-espocrm-admin-password.ps1",
+      "sha256": "89d77032685c749965af43f7b0df523a67e4f28d2d522be4cdb1678ef9d5143d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/sync_email_classification_export.py",
+      "sha256": "a9ec30ae4a7821c0b844efe7db6815230b911b4d83be8440870a291ad90d4d76",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/sync_n8n_workflow_nodes.py",
+      "sha256": "765f08e263535531c4974ac4d06c867f999f5f0b9f7af38b009e4f8875a37604",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/sync_sales_workflow_export.py",
+      "sha256": "2c7001082a7d31cf3742909410914cf34dde05c4173de3af1335ed1b3fbc850b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-migration-reproducibility.ps1",
+      "sha256": "fb79ad3128f79cb3f89e073e1dba7e15b5f42e611f71a0b82148aff0c490cbec",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-ollama.ps1",
+      "sha256": "66b50c82a72c60b5487595c2cbe0a96b3b39e8e0f2bd2ae2f0c86701f4a3378c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-ollama.sh",
+      "sha256": "7b8d71ca589796e565a5125d34164f908676664df9d2c30c92ed6c36acb68286",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-phase-3b-telegram.ps1",
+      "sha256": "663b05281c6f52ef4ab5a543be3cfbd2e8c3e7a3bab4643e6e0f4f1eb7d5de78",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-phase-3c-5-telegram.ps1",
+      "sha256": "eb6f61154a33613aac22b508f28b74184b30ec60e690f0e5668af86839db9bf5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-phase-3d-business.ps1",
+      "sha256": "0bf28302f81a99f0896c86875a253f5de1dfd89a218e674a3a759bbb5c1a31fd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-phase-7a.ps1",
+      "sha256": "2cc7f2d497506a881099fd84dc791619eca6aceade122a620f6192586a6aa4f6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-phase-7c-docs.py",
+      "sha256": "f26c5618730eabdc051a32992d417eddb32f44d8fc7f43e7c17c33e7a0814f64",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-presentation.py",
+      "sha256": "511cd0a94f179988fa479cc7dea8ec8303134cd4468dd703389432a239a9c077",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-public-release.py",
+      "sha256": "4ab7d220223194ebde018312106974c7f8b17ad85086963a7cab435c57f869c0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-restart-persistence.ps1",
+      "sha256": "15070745b595a5b0b266e9a77dde3278116fce8e378d12be2630d727ca8340da",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify-workflow-parity.py",
+      "sha256": "feeb6fa70ecf26b7c8f01327507101ef8077bb8776fbd51e9677c5ed98eef7be",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/.gitkeep",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/acceptance/phase-9c/seed_finance_backbone.sql",
+      "sha256": "4d894d704c6999d6593a236369e81848c2927d8584e7fbe0f3e8136f5eb29cc2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4a/digital-invoice.pdf",
+      "sha256": "ad010726e309a3907aed0a38387b19c5501c3ddac366511035c426bfb14d1f84",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4a/duplicate-invoice.pdf",
+      "sha256": "ad010726e309a3907aed0a38387b19c5501c3ddac366511035c426bfb14d1f84",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4a/incorrect-total.pdf",
+      "sha256": "cf07beff633f6cde02a98c0afc4f791fa9237330210e34043f8d5278fcdcab9b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4a/malformed.pdf",
+      "sha256": "772ad3ea1f583ad7d8b54af6ef33f6280f2a23752cbd329f43c6e84fd1296e17",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4a/missing-fields.pdf",
+      "sha256": "16828b9600498195c941655693ba795859f3f19d9dad1dfd56ff17e126b30950",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4a/native-digital-invoice.pdf",
+      "sha256": "74d621bca46092e3a7b01715a3af826f148e41e4e5734c8c6a2d78d271d27bef",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4a/native-incorrect-total.pdf",
+      "sha256": "443cd11a8a694fea09416f32192b1c9aed47fc0f3368d4e99cd81643741d178e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4a/scanned-invoice.pdf",
+      "sha256": "d3801f5afa481dd51932b0c081b92ccb9d454f2fa26955e7c6f31d7606367fd4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4c/unique-digital-invoice.pdf",
+      "sha256": "abaa1cd117c3066425da1e871a08e572ef5589e0f0f53d176df715ac6e303544",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d-1/manifest.json",
+      "sha256": "0c0a322800a0e1bcd0a77387e7ff71706655098894b981f78055b62f73486a5b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d-1/phase-4d1-discrepant-table.pdf",
+      "sha256": "da46e402e081b2c1ad321fe6b313d566642fdc8cabe6e03c64be7024f417cda8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d-1/phase-4d1-matched-multiline.pdf",
+      "sha256": "44bff2a811df897cc49fed456a7c6bc94520eb570858f3eb059336da35986649",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d-1/phase-4d1-matched-table.pdf",
+      "sha256": "b9c3c0df9889bf546d0a3d25c52e74f82339f1f086bd3315b364ccdb68f39d63",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d-1/phase-4d1-r2-discrepant-table.pdf",
+      "sha256": "661d146acfafcd04f83b2756b481ffead1840d92faa098a01325268c5333dc8e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d-1/phase-4d1-r2-matched-multiline.pdf",
+      "sha256": "a5e19956e243dbe0c073574ea7f26acf752636b47db605c918a7297184eddb78",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d-1/phase-4d1-r2-matched-table.pdf",
+      "sha256": "a901f0d38d07389094d0bdd2f5f92ba39192c2435eebab9330450545280cefb2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d-1/phase-4d1-r3-discrepant-table.pdf",
+      "sha256": "808e5b7f16ab22c40aba83fc167ff6c5e1a07ccdbb0df77fbcc831aa33a66781",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d-1/phase-4d1-r3-matched-multiline.pdf",
+      "sha256": "0d757dfe8a2fd5ef2bc82e617a61358ee179d69cdf8e9ee87982ff9575a2548e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d-1/phase-4d1-r3-matched-table.pdf",
+      "sha256": "0cd7da3c1303e44ef777bacc56acfd97dfc624a86d96997507b92e4d011f9517",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d/manifest.json",
+      "sha256": "3c0eb2dd9d16844ac10b44e70c45750a7aa9d305492cc835721ab772c6898c59",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d/phase-4d-discrepant-invoice.pdf",
+      "sha256": "c4929ec5d897ae785a797ab9fe0814a543639556b396346715bb8f64f889ea85",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d/phase-4d-matched-invoice.pdf",
+      "sha256": "6448b5e9d02eb51a575b4a7e4d42100a646d58ef7d668ca4122c6e8038222de9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d/phase-4d-matched-preview.png",
+      "sha256": "54c3a86f097a62faf79fc2e4f9ca19f54ce3928e247f267b90fa2b10f6f6af48",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4d/phase-4d-matched-retry-invoice.pdf",
+      "sha256": "8fcea2ef354a4563a50a1d7f89b92be7a308cd7465bf33f917a733f62112f207",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4e-live/manifest.json",
+      "sha256": "3b491384957cb417747fcfa5d217a1136fddf85db63019d5b5ffbf3bbd8e4199",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-4e-live/phase-4e-live-matched-invoice.pdf",
+      "sha256": "651182209f311526059b5e8300af0ce208351e5d2ac5e2dcd7f80183fe0e70bf",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/current-email.json",
+      "sha256": "ba7a2616781b6a88eafbdaad84e243967a7c34bf2f5c9a46e05ca599ff26b014",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/current-hitl.json",
+      "sha256": "7a95a496d8cdb63a1de9101412c04ffe3a8f335970f2a9ef22c74468f4070316",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/current-invoice.json",
+      "sha256": "6f7a3e2d1731377c7cb966adcc0ad18dccedce6d023c73545858f2f9867927f2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/current-recon.json",
+      "sha256": "114041898e0d8c0b57c3f8f2e70ad24ac116da8536326a466443dfc123ea8950",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/emails/duplicate.json",
+      "sha256": "daf1d3666495bc3f855cc67b935c16cf5c8b77f1979a1c6e0418f4f08e9dd5f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/emails/invalid-empty.json",
+      "sha256": "a3891c039b2641609b7cb7d3cf6ebd8050349d25941aca1701a0c45523432edb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/emails/prompt-injection.json",
+      "sha256": "ec4493532d48ac840e8eb8e01da348e6ff6212384240a14512a719073a3b34a1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/emails/sales-insufficient.json",
+      "sha256": "54e45090e932ee6a24607ca41467e0efa5d18a2ea637400d16b271b3bb6b459e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/emails/sales-malicious.json",
+      "sha256": "f69999315091f2c0449793263690759463d0215438c768207161ecad6ff213e6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/emails/sales-normal.json",
+      "sha256": "228cb0548c1510156bcd95ae31a57319d3f6aed538b313adb9a1e4cff226792b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/emails/support-normal.json",
+      "sha256": "a20aa727d9f9c0a5fecedf391dc8245e7bccadce239a9504105d59d2fd3597d9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/emails/uncertain.json",
+      "sha256": "3a6db1e26d26d33f27fec7d6b9e580213d128fd6bccb871eeeb98ef96499fa49",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/fixtures/phase-9c/scenarios.json",
+      "sha256": "73c5d9f68ce3a347f3dca4addb0a453585dde5c322394edc4cb51312235c4b21",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/generate-phase-4a-fixtures.mjs",
+      "sha256": "2f15e617a1fed9199550badd1d73f8b49a91b5d2f75e92f055b030c3fdd0f3d2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/invoke-dashboard-http.ps1",
+      "sha256": "43b393376332d01b77ea392228ea861324ac6ba5a6d47b99fcd31a5dbfe4f19e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-2.4-routing-cases.json",
+      "sha256": "32e772b9bc0705e3e29c5f128dec3fc361c38eac5e0e50671c7297ebcfd39cab",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-2.5a-gmail-adapter-cases.json",
+      "sha256": "ffc856fa3ab1e51203f26c318a707f5ab5c3b74c049602da53477ef98bfdbb30",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-3b-telegram-cases.json",
+      "sha256": "eaf91f944002e103f7e054ccff2d6cb730e5d5354ce1c1e4a0370916033b6de5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-3b-telegram-regression.sql",
+      "sha256": "c7d6c8c9adcdd802266330e8132aea2a79500a2771f05183a719e0d8466f1a79",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-3c-5-telegram-reliability.sql",
+      "sha256": "5b7eb95c3adcfdda3ac52469cce4f5bcd27524a8d7de203eb487bbaea70b27fe",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-3c-5-telegram-unit.mjs",
+      "sha256": "c4163d1d683e4932b6c63f481e15f55159a847b779ded1d448afca4dd30304d2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-3d-business-integration.sql",
+      "sha256": "7dc385ce3ef5ef89a28d1c833f04da6446580e64071b4b657c6ed760a6721022",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-4b-isolated-purchase-orders.sql",
+      "sha256": "642f3402f1ab2d84688f2c6d830f5fec313e4f4be4346c697951a7b1d5f56c94",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-4b-reconciliation-fixtures-v5.sql",
+      "sha256": "034d3f6d29897dc306853e93fb6d8a258687c5e16568db65d3d95c57b0a87d8e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-4b-reconciliation-fixtures-v7.sql",
+      "sha256": "c57490ee0d52468ece1dae3c799ba48e7c05e2571f1496c200c592fb0642547e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-4b-reconciliation-fixtures-v8.sql",
+      "sha256": "3f896129186b93b0cd02177c861a48433b49dce7c0b52d479cc6a4abab390b86",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-4b-reconciliation-fixtures.sql",
+      "sha256": "74e631429c55edbb2c4e78eeb6c6fc5dc070ca7b52c900fce47667a340e33c63",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-5b-3-crm-sync-regression.sql",
+      "sha256": "bd0702fcb6fc82b8cbe9614ed45d0f52a81c0756a53bd5bead66f9685efa5103",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-5c-1-support-regression.sql",
+      "sha256": "9d19ce332f1446e4bdc13d0cbf5913a04737e68279924ec88405ba263c386522",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-5c-2-support-case-regression.sql",
+      "sha256": "727246d0cf73256ab557e9527d4f7af0d066c2be633daa04117b954bdd05881e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-5c-2-support-escalation-regression.sql",
+      "sha256": "7959261d80e0e770bde3c3f04ec4719b6545399b59a29081577ed45112045f4c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-5d-1-orchestration-regression.sql",
+      "sha256": "5586fcec586f00e29f9858e26d0c73f6997e2e3aa11dd2ad992b7239c7cf9c2c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-5d-4-gmail-lane-regression.sql",
+      "sha256": "0988f69ac4c3c3f2630d6b9b89b45f1c1dbeab88765d8daa984b3c3e112d62f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-5d-4-gmail-routing.test.cjs",
+      "sha256": "752487befe7a675a6cc9675edc4ecf5ba1b5d6a8aa1e2b940c17cf88e4281c5b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6a-dashboard-privileges.py",
+      "sha256": "44728a181ad7cd9eda09b3b2fa5b8de0a3a7aa79abada79c797927ecd723ff7e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6a-dashboard-smoke.ps1",
+      "sha256": "a5e35aa9088d1dcef8a78d42b1038d41468690bbd1d59e1ab13a246af4f7c359",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6b-browser.mjs",
+      "sha256": "f48af2ae8a80a1a92902dd851ba375806b5fa37cf5822bc7042a4409db4b9108",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6b-workspace-smoke.ps1",
+      "sha256": "29e9abd34e3db3cf8df83fa016ba02251388302e2edb6cb6e62410f246cc946e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6c-1-actions.mjs",
+      "sha256": "6c3c52a58e1cfb1a915e63ba4b0a8485e234dd2a3341b9ff905bce22d06ebc18",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6c-1-browser.mjs",
+      "sha256": "6ea43d9f90efaa8658fd07afe54a146f62f64a66ff8e6112d747c74489e2635a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6c-1-fixtures.sql",
+      "sha256": "ddf41f730b52f1763d8fd58741a270f0ce1d2b03d78eec5ee75ac71ce578ba96",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6c-1-invariants.sql",
+      "sha256": "054aff507896cf4e6b7f323704897250becfdd8a9791faee3db63b5b4efd1c23",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6c-1-privileges.py",
+      "sha256": "e9b8d81cce956179353d8010bb0921cc901d81123fe3736518cb25550b247372",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6c-1-race.mjs",
+      "sha256": "70b99d29acb4f0d2960378b4425652a71fc8baaa5ae4e316c9ef31cd0bc05128",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6c-2-browser.mjs",
+      "sha256": "5989420d5eff5399c6e2ace7f6efc77f6b7f01201463b045560d56961f1be130",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6c-2-monitoring-regression.sql",
+      "sha256": "329b5beae5843f876c16139d491034e07f6c88b24dfce13bf3b755fad8ae42e3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6c-2-monitoring-smoke.ps1",
+      "sha256": "3a02e924fb1e0eb8d42ff00a2dfdfd487d50ca9267bc1587be683fee087198f0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-6c-2-probes.py",
+      "sha256": "2e4d3db1bb7a1eba64649e1e7ab6ce2f82b955d0dc1ff79879a6abd1255b55f4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7a-adapters.test.cjs",
+      "sha256": "af56243f11216ffdd4831068b28cde9b07d7d3d34ffa85fdc69d1636a8b2ee64",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7a-invariants.sql",
+      "sha256": "aa1110fb82878a7269c43b7a0e13f11a6d17c3dd6c7dac875706254ca7938dc2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7a-migration-atomic.ps1",
+      "sha256": "6b08ac7e82039763c2a8985d3f251e357cec05fa32652975b2bea2c6f91268f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7a-security.py",
+      "sha256": "178058a0ba789e33b5ac1fc7b8c4ee05c62f9dd2afc86f9f0799d79c9fcee940",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7b-3a-crm-lease-recovery.sql",
+      "sha256": "c9928cf03a2da809f6f2da3a12a95eceb6a03cd6cd1d5b6e29e84d8e822d3351",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7b-3a-untrusted-text.test.cjs",
+      "sha256": "34cc76312687f4fc046fb7a7b75b8f98485fcff1304e599096d97ef35d715d3d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7b-3b-email-routing.test.cjs",
+      "sha256": "734373d1de920f81b32f58288de0c9c8bd5e061f032bb84beeddf76df6685cef",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7b-3b-email-workflow.test.cjs",
+      "sha256": "49b63fbe1ac2717b6ef3024d4d457f55cd1a0c95507c63b63d5e061830cce3be",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7b-3c-1-invoice-trust.test.cjs",
+      "sha256": "ea6c2c98a9644c97f5c5648a02336bd53cd6a140e72030cfbb161c3a8452021c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7b-3c-invoice-workflow.test.cjs",
+      "sha256": "e05a067f925345f657b41fc30a2f9eaabf6a346fabfd3058c7d5a71bba315ee1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7b-3d-support-priority.test.cjs",
+      "sha256": "7cbb1b6bb054072acddde128425b076e8c0109a4bb8756c1b21b575850ce3e1a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7b-3e-support-lockout.test.cjs",
+      "sha256": "8ed7c16ec5c3856380e87db6394612613b33e855e02e58ac953733c0174d88e0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-7b-4-commercial-calculator.py",
+      "sha256": "e8cbf8cd45a4fdd9cb007ebbc0e698595a61cbfe3a26e477e72eb26375670c68",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-9b-greenfield-invariants.sql",
+      "sha256": "1170933de16fa5dc656dbe2316b52f95e90bdcfe710ea82525d3d63cd5c27c9d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/phase-9d-ci-invariants.sql",
+      "sha256": "b824fc91f09fb552f4aa7f628d642b4670db3ee3792398ccd4b8e017f70c7e87",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/report-phase-4b.sql",
+      "sha256": "5728f94b4592fa8c32b54cee5f7baf80923b64a27193a2f1d9b851df87cfe060",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/report-phase-4c.sql",
+      "sha256": "f5f06ed0e90ac54a7fa04eae7defe3a150db1521182db3764c6d9539695cda0d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "tests/test_docker_resource_guard.py",
+      "sha256": "de00e46e5243eae305ecf944b63fb7c177db303e6b25a513fdf698b85d5f37d6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/.gitkeep",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/README.md",
+      "sha256": "c326da941c64a8d4e7949f3f367750b17f89489a3ed8ad4a77cd2b5eccde9dcc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/backups/phase-5c-2/business-router.published.export.json",
+      "sha256": "2ecce39d2e99dd2ea1f47dcf426fb2f1f0c669b3cc2697a898d1e9413ea08777",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/backups/phase-5c-2/email-intake.published.export.json",
+      "sha256": "86154afa4627f5765feb8bc8a91a7c5a5998d54f1e1bdf13c0fa18394d123031",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/backups/phase-7b-3b/email-classification-phase-2.3b-v1.json",
+      "sha256": "aef4505e44076ddc2b8084336c1b8a8fe98c26e41e7554f12945f885965c33dc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/backups/phase-7b-3b/email-classification-phase-2.3b-v1.ts",
+      "sha256": "21b030909f2a42f44b7397ef04bbc0065edaaba0577a076f0c58ebfb619e3a42",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/backups/phase-7b-3c-1/invoice-processing-phase-4d-pre-trust.json",
+      "sha256": "89f012aacb2e14e237441efd0a8376adccfff2cd2297a1e00b13ffa7b6a08194",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/backups/phase-7b-3c/invoice-processing-phase-4d-v1.json",
+      "sha256": "ca16e3e7d5ee365af2bd5a9d21921e3fd722222e31cee2ae89151fcc4c20ecf0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/backups/phase-7b-3e-1/invoice-processing-native-pre-sync.json",
+      "sha256": "6344d30c2bdf7f911cf0b0b3f2671287bba1c4be7ece08e7d19ebc3b1624b82f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-business-router-phase-2.4.json",
+      "sha256": "624171561ff5ab0cf5005ebda08ac80cf8cce43b8b337984c01a3df59871d8c9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-business-router-phase-2.4.ts",
+      "sha256": "da45f31e4306d12b8e1f4f21a87bbdbac06afc6c5f71767d4b58a5b9ba851fe4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-business-router-phase-5a.export.json",
+      "sha256": "fe0a5b408a2eb5187ef687da3f918140aed8832419d9fcbf64aade8998e02cab",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-business-router-phase-5c-1.export.json",
+      "sha256": "937555a74e5871eb3d97b24b6cb7444e153ac8fb01a24a10e6d89d9f32049878",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-business-router-phase-5c-2.export.json",
+      "sha256": "e3d6d5e8f523b936b170fe8d63fb844f7034e439757eb4d7e990f985cf0518da",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-business-router-phase-5d-1.export.json",
+      "sha256": "cb5ec7fbae53af438cf319668194d6e1530eba5036bbe6f94e8253e2e9a1a6d4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-controlled-crm-background-phase-5d-1.export.json",
+      "sha256": "713a09f1eee1d958faba948b4a658b448a6924b532395f9424b23b41cf411831",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-crm-synchronization-phase-5b-3-regression.export.json",
+      "sha256": "f31c2a80aafdc9a85306f3582818274683dc98e7819f596d433383d36f12b861",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-crm-synchronization-phase-5b-3.export.json",
+      "sha256": "6855ef69fdecc28bf1048db2a142b8a9b0d496ac2d8584b9957913babfa06213",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-dashboard-scoped-recovery-phase-6c-1.export.json",
+      "sha256": "cc5d11a53c93ef406d8be7e87d72ccb645d166962b5d13e4b4b71ea13f64a4c1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-email-classification-phase-2.3b.json",
+      "sha256": "34fc89e300ae58fa5f06028edc85e105dfed643d429547b5f30d736a6d71c193",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-email-classification-phase-2.3b.ts",
+      "sha256": "4b1ad652071cab77dd209f95c865682824e2fc8da342a1199ae8ed7318889a33",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-email-intake-phase-2.1.json",
+      "sha256": "a81774c9d6b8da24af0e12f550d7d826edc38bca5dd5285b6592aae19af96cab",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-email-intake-phase-2.2.json",
+      "sha256": "8b1eeacd5c24dbda9150d693cb0c08a7ea34bfcf3cee26e54c9f140d232d7d96",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-email-intake-phase-2.3b.json",
+      "sha256": "e5744cef5875cfcbedd509e0b8cb756ab160e76de2999b3df49c7d2dda92bb74",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-email-intake-phase-2.4.json",
+      "sha256": "d21999c1ad246bd59039724f0a04baf432eb01d8082e6fc768465e32adddf748",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-email-intake-phase-5c-1.export.json",
+      "sha256": "183d5c7a04522a33766e6eb8d98bbca3ed3dff4820c3d591a9b5250d76e1201b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-email-intake-phase-5c-2.export.json",
+      "sha256": "749b8840c4f7c1cb06750ee6615df5cb05f2f6d6f35b42caa55e6559b777c55c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-email-intake-phase-5d-1.export.json",
+      "sha256": "d18b560147406fd1da007b9ea53dde0d4130955b95eb5a9d480f15e8bcfe4706",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-espocrm-case-access-phase-5c-2.export.json",
+      "sha256": "88c6cbf82d7e6ff17f0c77be13edab3396732d7c6de1a024c9fe873b4b45a4a7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-espocrm-connectivity-verification-phase-5b-2.export.json",
+      "sha256": "9e98eb8868fdd16361793d66b07939a5c44250786d98734f774b19620cc1e971",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-espocrm-connectivity-verification-phase-5b-2.ts",
+      "sha256": "86d5e7bca8c3c30cd50e8169dc6d754722d405f8d3ac283cfb118d7399e59beb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-attachment-intake-phase-4c.export.json",
+      "sha256": "5c51cbfaf2d3328c7bb46eb16c54742c2b2b6761ed6cfe0967baa594e8378d2d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-attachment-intake-phase-4c.ts",
+      "sha256": "18c1cc9ff49f4c4a20d7f4e446ec14f8c4bf98d4a7e97e7c4fcefa54242bc8f0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-attachment-intake-phase-4d.export.json",
+      "sha256": "6141824e29d24ac574d2051938a6679dc019a2974ca2d8f7e1798cf2f00b9578",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-attachment-phase-4c-synthetic-parent.export.json",
+      "sha256": "48a6613eff5ad644bc9a8c85aefb110a4ba78769849fd9e35c2397067b70263f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-attachment-phase-4c-synthetic-parent.ts",
+      "sha256": "c5ed557900275f871c6f011734238a746a7ee375cb2f7aaa7cd104665951d311",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-ingestion-phase-2.5a.json",
+      "sha256": "38a160cd0529d68173dbea020493cfb9b78379e551f681234f3e9d3e23454337",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-ingestion-phase-2.5a.ts",
+      "sha256": "b536708891bf3cfdb406d8e150f3d614bc8d6d81083ee1ff90a3ae0cd46babfc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-ingestion-phase-2.5b.json",
+      "sha256": "e9857db39fb62f445169543d16e34544c43ee8cb0a6d95897b21e59f518a72c5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-ingestion-phase-4c.export.json",
+      "sha256": "1f63911929532791098abcb686a67e309e926677f69895eb780343d1ea982e64",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-ingestion-phase-4c.ts",
+      "sha256": "693a685bbb35ac60c6166b3e40fe9bbb65d123605d0a73a329154332de73ee05",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-ingestion-phase-4d.export.json",
+      "sha256": "58c8668eb2ba05d44b9d2b7d31973f2d914ce15e86b1ff55cd0eb9c82e63fa65",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-ingestion-phase-5d-1.export.json",
+      "sha256": "cb00093dab8a2b39d475090abc6e8df0227f3f946e5dd48f21351a5fb0afe886",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-selective-attachment-retrieval-phase-4d.export.json",
+      "sha256": "3012fd4969c222e96f1a7d6013eaed7a5e9e0557c3a51842bbc57b3ded2d1bcd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-selective-attachment-retrieval-phase-4d.ts",
+      "sha256": "95747795e40e0aedad0f9665256a519ee93c60fee20675467dc782bf82c13481",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-selective-attachment-synthetic-parent-phase-4d.export.json",
+      "sha256": "19f56bdd61ea600984b07d503833a451bb4b33ce8e763d37e0d6e416ffc576d9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-gmail-selective-attachment-synthetic-parent-phase-4d.ts",
+      "sha256": "a08f5d13e4135cb2c5817281cac9e2c63d1c7a4a9d2e8a3286964e6ff7c9d1f6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-internal-monitoring-phase-6c-2.export.json",
+      "sha256": "dd5605b3746b0622ab5ea711d94c48fdce416e250c58233d1884a7721a09f280",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-invoice-approval-integration-phase-4d.export.json",
+      "sha256": "6d9fa6d04490f2f61f79ca6f0e5be5c51daa120375a829e37eb574ac27ff12ac",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-invoice-approval-integration-phase-4d.ts",
+      "sha256": "2056b0510513041868e11f1d5e02eedff0df479bfff11342bf4f3bdd853320e1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-invoice-processing-phase-4a.export.json",
+      "sha256": "f99fc109c53b43119109b7c10e20314fc64cdb5051dafd0f9ce121f239d0e36a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-invoice-processing-phase-4a.ts",
+      "sha256": "f7532d5a33ea538cf05967ad8e1b9b09af7eba8cf358d93a6b8535534b17e3e8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-invoice-processing-phase-4d.export.json",
+      "sha256": "57f63f7074ee4d579658b2e73d907efd7345fcab5b158e5fcb2393dcbbca951b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-invoice-reconciliation-phase-4b.export.json",
+      "sha256": "eae89f2dc7d9d2484fbe6214e9c83a604c42a28dd44a2f392499238018dddbd3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-invoice-reconciliation-phase-4b.ts",
+      "sha256": "7823de4901575f0423ebf9a05db4413bf08fa0d88d06732d378a5b5665b01035",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-persisted-crm-orchestration-phase-5d-1.export.json",
+      "sha256": "6c43ea2f84e93472755b9597c6a5fffe03d54cc4e6f6bd0c3be5d35cc25261c7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-phase-4d-approval-smoke-parent.export.json",
+      "sha256": "617ce4472c284fbdff53c87a56e72aab72767c7706224274f579d0a2445e6d72",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-phase-4d-approval-smoke-parent.ts",
+      "sha256": "7bbafbfb4dc9f1725d8c8d279bb3447f211d6490ab9b12341bc23943db05e18c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-phase-4e-2-controlled-recovery.ts",
+      "sha256": "c330fe10c524069f5ce2d4bae60d34cf0236c6315d4cdf0d8d4e084788976e36",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-phase-4e-4-aggregation-fixture-child.ts",
+      "sha256": "4cc9ab55e5e6da8633c7e66820065a88ee3b0817a4d6505a372c46da820666a5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-phase-4e-4-aggregation-regression.ts",
+      "sha256": "4be505a3c539c012f1d32ce7e641de684dbbce3f3453a0aee5fa9765014a6f94",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-phase-4e-4-ordering-regression.ts",
+      "sha256": "ae5126ea7e3661ad28f653121819992c0d0364383810f669d118387edf569732",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-phase-5a-sales-lead-native-regression.ts",
+      "sha256": "e3c31bbe0cd97057f53a98cfeddb88113bedd4bb63c5f21c2201ae7b6bdbc6c2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-phase-6c-1-synthetic-callback.export.json",
+      "sha256": "c89a8813463e475b6664cca8e4597ccc746203575221a96dd5f93fbd34080f30",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-phase-7a-document-verification.export.json",
+      "sha256": "7bb3af028c770f020e8f9d94693ce2175dd897f5aebbae179044629f7e2d8c9a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-sales-lead-processing-phase-5a.export.json",
+      "sha256": "ac50d122d090db4f39246fa0b5c8632317c3e9a505bfdf3fcf51930f03a9a71c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-sales-lead-processing-phase-5a.ts",
+      "sha256": "4a77e2e878ee697fd10b0a0a0c48f9985e8fe57f4e28cff8abd41e841390b1d4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-support-case-synchronization-phase-5c-2.export.json",
+      "sha256": "0c71391a55feef3596e28dc2ab6a025cd5bd469083761b9608aed0bf478b62a6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-support-concurrency-phase-5c-1-regression.export.json",
+      "sha256": "5ba8984f56f9d91b80ec048d0f2d00c529aa4531282518bc6a3459073a64daf3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-support-sla-monitor-phase-5c-2.export.json",
+      "sha256": "350ac6e5de535c2aa170a4979b0bc0bc7fc70a221c89ac6d0c492545c4e4a860",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-support-sla-monitor-phase-5d-1.export.json",
+      "sha256": "e3cd63ec5497f9a0bb0ba3e30588d2ea475b118b158ef004127d93b725994a24",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-support-sla-phase-5c-1.export.json",
+      "sha256": "1b26af10b66617a5484d4110fb306e625b09b73166b2500eb4a9b834dbb1313d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-support-ticket-phase-5c-1-regression.export.json",
+      "sha256": "e76926487c013830ff274ab7032ed67a0ef11bfde8bdd6c333352df34ed529d4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-support-ticket-processing-phase-5c-1.export.json",
+      "sha256": "60abd89049d1c546130137abd4c36ef93136b4772e7f0e394c08c4827c73b222",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-support-ticket-processing-phase-5c-2.export.json",
+      "sha256": "feb8c3d458501b4346440feda03d3c81b234b870efbf1f67b09e69162adfcd90",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-telegram-approval-processing-phase-3b.json",
+      "sha256": "ffdde781c221049625d8e82d0eccdbdc1d65439ddf8e360b5fdc2d93f28cd2ff",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-telegram-approval-processing-phase-3b.ts",
+      "sha256": "9f976de751dc697595be479bd1f23056dd1f41c74e3b4060b43fab4f469285b2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-telegram-notification-dispatch-phase-3b.json",
+      "sha256": "4690b7530a9706a4726035dd8c8f35184d356a2b7deb56a850a978bde91ba631",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-telegram-notification-dispatch-phase-3b.ts",
+      "sha256": "2708107a6f178c13f91209b7b6b026ec5c82f75dbd5088d964b478064771aee5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-telegram-notification-dispatch-phase-5d-1.export.json",
+      "sha256": "995bb5975bc720ba1b2abfa687ac814c22ac7204c3c51a80abfa4c506a190f7b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-telegram-update-polling-phase-3b.json",
+      "sha256": "b6631f1c46045e249a84d6b175130228134aec8c5fc5d442e8183f22900b5225",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "workflows/nexus-ops-telegram-update-polling-phase-3b.ts",
+      "sha256": "bb73a091650a63a6d23fec1b51cff66fb98b6e2aa94646ddbcf26af0a33e9966",
+      "personal_mail_hits": 0
+    }
+  ]
+}

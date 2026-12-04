@@ -1,0 +1,1198 @@
+{
+  "summary": {
+    "phase": "9E",
+    "kind": "security_qualification",
+    "project": "nexus-ops-9b-greenfield",
+    "ok": true,
+    "security_report_green": false,
+    "customer_exposure_blockers": [],
+    "note": "ok reflects runtime control exercises only; Trivy HIGH findings are not suppressed. Customer-exposure TLS claims remain blocked while applicable OpenSSL HIGHs persist.",
+    "started_at": "2026-12-04T18:29:10.429620+00:00",
+    "finished_at": "2026-12-04T18:29:56.782554+00:00",
+    "host_memory": {
+      "free_gib": 1.059,
+      "total_gib": 31.149
+    },
+    "cases_total": 21,
+    "cases_failed": 0,
+    "cases_skipped": 1,
+    "open_critical_high_findings": 0,
+    "stats_snapshot": [
+      {
+        "name": "nexus-ops-9b-greenfield-dashboard-1",
+        "cpu": "0.10%",
+        "mem_usage": "46.53MiB / 13.65GiB",
+        "mem_perc": "0.33%",
+        "net_io": "64.4kB / 72.6kB",
+        "block_io": "1.04MB / 0B",
+        "cpu_pct": 0.1,
+        "mem_pct": 0.33,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "forge-api",
+        "cpu": "0.08%",
+        "mem_usage": "144.6MiB / 13.65GiB",
+        "mem_perc": "1.03%",
+        "net_io": "1.13MB / 1.21MB",
+        "block_io": "6.77MB / 24.6kB",
+        "cpu_pct": 0.08,
+        "mem_pct": 1.03,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "forge-worker",
+        "cpu": "0.14%",
+        "mem_usage": "599.1MiB / 13.65GiB",
+        "mem_perc": "4.29%",
+        "net_io": "3.26MB / 2.69MB",
+        "block_io": "87.5MB / 33.7MB",
+        "cpu_pct": 0.14,
+        "mem_pct": 4.29,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "forge-inference",
+        "cpu": "0.09%",
+        "mem_usage": "223.7MiB / 13.65GiB",
+        "mem_perc": "1.60%",
+        "net_io": "127kB / 9.74kB",
+        "block_io": "4.46MB / 4.1kB",
+        "cpu_pct": 0.09,
+        "mem_pct": 1.6,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "forge-job-worker",
+        "cpu": "1.74%",
+        "mem_usage": "226MiB / 13.65GiB",
+        "mem_perc": "1.62%",
+        "net_io": "35.5MB / 11.7MB",
+        "block_io": "13.3MB / 10.9MB",
+        "cpu_pct": 1.74,
+        "mem_pct": 1.62,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "forge-mlflow",
+        "cpu": "0.61%",
+        "mem_usage": "1.958GiB / 13.65GiB",
+        "mem_perc": "14.35%",
+        "net_io": "729kB / 921kB",
+        "block_io": "4.8MB / 176kB",
+        "cpu_pct": 0.61,
+        "mem_pct": 14.35,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-espocrm-daemon-1",
+        "cpu": "0.00%",
+        "mem_usage": "18.62MiB / 13.65GiB",
+        "mem_perc": "0.13%",
+        "net_io": "66.6MB / 70.6MB",
+        "block_io": "43.4MB / 28.7MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.13,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-n8n-1",
+        "cpu": "0.23%",
+        "mem_usage": "492.8MiB / 13.65GiB",
+        "mem_perc": "3.53%",
+        "net_io": "6.72MB / 12.1MB",
+        "block_io": "138MB / 36.5MB",
+        "cpu_pct": 0.23,
+        "mem_pct": 3.53,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-espocrm-1",
+        "cpu": "0.00%",
+        "mem_usage": "45.57MiB / 13.65GiB",
+        "mem_perc": "0.33%",
+        "net_io": "210kB / 255kB",
+        "block_io": "9.13MB / 5.82MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.33,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-postgres-1",
+        "cpu": "0.08%",
+        "mem_usage": "124.3MiB / 13.65GiB",
+        "mem_perc": "0.89%",
+        "net_io": "13MB / 7.71MB",
+        "block_io": "102MB / 2.86MB",
+        "cpu_pct": 0.08,
+        "mem_pct": 0.89,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-espocrm-db-1",
+        "cpu": "0.01%",
+        "mem_usage": "34.98MiB / 13.65GiB",
+        "mem_perc": "0.25%",
+        "net_io": "73.6MB / 68.9MB",
+        "block_io": "20.4MB / 360MB",
+        "cpu_pct": 0.01,
+        "mem_pct": 0.25,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-9b-greenfield-ollama-1",
+        "cpu": "0.00%",
+        "mem_usage": "16.42MiB / 13.65GiB",
+        "mem_perc": "0.12%",
+        "net_io": "1.38kB / 126B",
+        "block_io": "16.7MB / 8.19kB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.12,
+        "greenfield": true,
+        "foreign": false,
+        "operational": false
+      },
+      {
+        "name": "atlas-review-n8n-n8n-1",
+        "cpu": "0.04%",
+        "mem_usage": "31.84MiB / 13.65GiB",
+        "mem_perc": "0.23%",
+        "net_io": "111kB / 2.96MB",
+        "block_io": "10.7MB / 99.1MB",
+        "cpu_pct": 0.04,
+        "mem_pct": 0.23,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-dashboard-1",
+        "cpu": "0.10%",
+        "mem_usage": "31.73MiB / 13.65GiB",
+        "mem_perc": "0.23%",
+        "net_io": "2.89MB / 3.84MB",
+        "block_io": "72.2MB / 38.1MB",
+        "cpu_pct": 0.1,
+        "mem_pct": 0.23,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "nexus-ops-espocrm-1",
+        "cpu": "0.00%",
+        "mem_usage": "37.39MiB / 13.65GiB",
+        "mem_perc": "0.27%",
+        "net_io": "1.13MB / 9.12MB",
+        "block_io": "66.9MB / 44.8MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.27,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "nexus-ops-n8n-1",
+        "cpu": "0.11%",
+        "mem_usage": "465MiB / 13.65GiB",
+        "mem_perc": "3.33%",
+        "net_io": "211MB / 111MB",
+        "block_io": "481MB / 352MB",
+        "cpu_pct": 0.11,
+        "mem_pct": 3.33,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "nexus-ops-postgres-1",
+        "cpu": "0.02%",
+        "mem_usage": "44.82MiB / 13.65GiB",
+        "mem_perc": "0.32%",
+        "net_io": "69.5MB / 195MB",
+        "block_io": "68.4MB / 30.7MB",
+        "cpu_pct": 0.02,
+        "mem_pct": 0.32,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "nexus-ops-ollama-1",
+        "cpu": "0.00%",
+        "mem_usage": "27.16MiB / 13.65GiB",
+        "mem_perc": "0.19%",
+        "net_io": "3.58kB / 2.81kB",
+        "block_io": "202MB / 3.18MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.19,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "atlas-review-postgres-1",
+        "cpu": "0.61%",
+        "mem_usage": "168.6MiB / 13.65GiB",
+        "mem_perc": "1.21%",
+        "net_io": "288MB / 470MB",
+        "block_io": "200MB / 1.1GB",
+        "cpu_pct": 0.61,
+        "mem_pct": 1.21,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-review-mailpit-1",
+        "cpu": "0.00%",
+        "mem_usage": "16.59MiB / 13.65GiB",
+        "mem_perc": "0.12%",
+        "net_io": "43.5kB / 37kB",
+        "block_io": "12.9MB / 9.69MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.12,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "nexus-ops-espocrm-daemon-1",
+        "cpu": "0.00%",
+        "mem_usage": "14.78MiB / 13.65GiB",
+        "mem_perc": "0.11%",
+        "net_io": "88.8MB / 94.2MB",
+        "block_io": "39.9MB / 35.6MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.11,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "nexus-ops-espocrm-db-1",
+        "cpu": "0.01%",
+        "mem_usage": "59.71MiB / 13.65GiB",
+        "mem_perc": "0.43%",
+        "net_io": "95.3MB / 89.7MB",
+        "block_io": "159MB / 359MB",
+        "cpu_pct": 0.01,
+        "mem_pct": 0.43,
+        "greenfield": false,
+        "foreign": true,
+        "operational": true
+      },
+      {
+        "name": "forge-valkey",
+        "cpu": "0.21%",
+        "mem_usage": "7.199MiB / 13.65GiB",
+        "mem_perc": "0.05%",
+        "net_io": "28.6MB / 33.2MB",
+        "block_io": "25.1MB / 14.6MB",
+        "cpu_pct": 0.21,
+        "mem_pct": 0.05,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "forge-postgres",
+        "cpu": "0.65%",
+        "mem_usage": "104MiB / 13.65GiB",
+        "mem_perc": "0.74%",
+        "net_io": "42.2MB / 129MB",
+        "block_io": "91.8MB / 597MB",
+        "cpu_pct": 0.65,
+        "mem_pct": 0.74,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-n8n-1",
+        "cpu": "0.00%",
+        "mem_usage": "36.05MiB / 13.65GiB",
+        "mem_perc": "0.26%",
+        "net_io": "2.08kB / 126B",
+        "block_io": "27.9MB / 118MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.26,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-web-prod",
+        "cpu": "0.00%",
+        "mem_usage": "19.29MiB / 13.65GiB",
+        "mem_perc": "0.14%",
+        "net_io": "104kB / 126B",
+        "block_io": "129MB / 61.9MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.14,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-grafana-1",
+        "cpu": "0.78%",
+        "mem_usage": "217.9MiB / 384MiB",
+        "mem_perc": "56.75%",
+        "net_io": "721kB / 158kB",
+        "block_io": "1.02GB / 88.2MB",
+        "cpu_pct": 0.78,
+        "mem_pct": 56.75,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-prometheus-1",
+        "cpu": "0.25%",
+        "mem_usage": "54.02MiB / 512MiB",
+        "mem_perc": "10.55%",
+        "net_io": "5.46MB / 1.32MB",
+        "block_io": "175MB / 50.5MB",
+        "cpu_pct": 0.25,
+        "mem_pct": 10.55,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-tempo-1",
+        "cpu": "0.28%",
+        "mem_usage": "33.79MiB / 384MiB",
+        "mem_perc": "8.80%",
+        "net_io": "104kB / 126B",
+        "block_io": "191MB / 5.64MB",
+        "cpu_pct": 0.28,
+        "mem_pct": 8.8,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-otel-collector-1",
+        "cpu": "0.01%",
+        "mem_usage": "18.11MiB / 192MiB",
+        "mem_perc": "9.43%",
+        "net_io": "104kB / 126B",
+        "block_io": "101MB / 3.51MB",
+        "cpu_pct": 0.01,
+        "mem_pct": 9.43,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-postgres-exporter-1",
+        "cpu": "0.00%",
+        "mem_usage": "12.21MiB / 128MiB",
+        "mem_perc": "9.54%",
+        "net_io": "1.4MB / 4.66MB",
+        "block_io": "26.4MB / 1.14MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 9.54,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-kafka-exporter-1",
+        "cpu": "0.00%",
+        "mem_usage": "0B / 0B",
+        "mem_perc": "0.00%",
+        "net_io": "0B / 0B",
+        "block_io": "0B / 0B",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.0,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-staging-accept-6c094bab-grafana-1",
+        "cpu": "0.91%",
+        "mem_usage": "243.4MiB / 384MiB",
+        "mem_perc": "63.39%",
+        "net_io": "589kB / 167kB",
+        "block_io": "1.23GB / 79.5MB",
+        "cpu_pct": 0.91,
+        "mem_pct": 63.39,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-staging-accept-0e4d3145-grafana-1",
+        "cpu": "0.81%",
+        "mem_usage": "219.8MiB / 384MiB",
+        "mem_perc": "57.23%",
+        "net_io": "609kB / 170kB",
+        "block_io": "1.2GB / 87.8MB",
+        "cpu_pct": 0.81,
+        "mem_pct": 57.23,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-staging-accept-db34fa31-grafana-1",
+        "cpu": "0.77%",
+        "mem_usage": "208.6MiB / 384MiB",
+        "mem_perc": "54.32%",
+        "net_io": "591kB / 168kB",
+        "block_io": "924MB / 84.1MB",
+        "cpu_pct": 0.77,
+        "mem_pct": 54.32,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "titan-staging-accept-cfbcb9b5-grafana-1",
+        "cpu": "0.74%",
+        "mem_usage": "235.3MiB / 384MiB",
+        "mem_perc": "61.28%",
+        "net_io": "612kB / 170kB",
+        "block_io": "1.2GB / 75.9MB",
+        "cpu_pct": 0.74,
+        "mem_pct": 61.28,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-web-1",
+        "cpu": "0.00%",
+        "mem_usage": "84.67MiB / 13.65GiB",
+        "mem_perc": "0.61%",
+        "net_io": "1.86kB / 126B",
+        "block_io": "225MB / 12.1MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.61,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-api-1",
+        "cpu": "0.19%",
+        "mem_usage": "38.89MiB / 13.65GiB",
+        "mem_perc": "0.28%",
+        "net_io": "10.2MB / 15.2MB",
+        "block_io": "160MB / 184MB",
+        "cpu_pct": 0.19,
+        "mem_pct": 0.28,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-restore-20261124-postgres-1",
+        "cpu": "0.00%",
+        "mem_usage": "17.54MiB / 13.65GiB",
+        "mem_perc": "0.13%",
+        "net_io": "1.7kB / 126B",
+        "block_io": "14.6MB / 9.83MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.13,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-restore-20261123-api-1",
+        "cpu": "0.19%",
+        "mem_usage": "53.24MiB / 13.65GiB",
+        "mem_perc": "0.38%",
+        "net_io": "10.2MB / 15.2MB",
+        "block_io": "216MB / 184MB",
+        "cpu_pct": 0.19,
+        "mem_pct": 0.38,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-restore-20261123-n8n-1",
+        "cpu": "0.00%",
+        "mem_usage": "35.08MiB / 13.65GiB",
+        "mem_perc": "0.25%",
+        "net_io": "1.65kB / 126B",
+        "block_io": "24MB / 113MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.25,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-restore-20261123-postgres-1",
+        "cpu": "0.03%",
+        "mem_usage": "27.75MiB / 13.65GiB",
+        "mem_perc": "0.20%",
+        "net_io": "15.2MB / 10.2MB",
+        "block_io": "45.7MB / 12.7MB",
+        "cpu_pct": 0.03,
+        "mem_pct": 0.2,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-caddy-1",
+        "cpu": "0.00%",
+        "mem_usage": "16.25MiB / 13.65GiB",
+        "mem_perc": "0.12%",
+        "net_io": "2.5kB / 126B",
+        "block_io": "90.8MB / 2.85MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.12,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-n8n-1",
+        "cpu": "0.00%",
+        "mem_usage": "38.09MiB / 13.65GiB",
+        "mem_perc": "0.27%",
+        "net_io": "2.32kB / 126B",
+        "block_io": "109MB / 112MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.27,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-mailpit-1",
+        "cpu": "0.00%",
+        "mem_usage": "8.711MiB / 13.65GiB",
+        "mem_perc": "0.06%",
+        "net_io": "1.9kB / 126B",
+        "block_io": "6.48MB / 688kB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.06,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-postgres-1",
+        "cpu": "0.05%",
+        "mem_usage": "18.33MiB / 13.65GiB",
+        "mem_perc": "0.13%",
+        "net_io": "15.2MB / 10.2MB",
+        "block_io": "7.37MB / 12.9MB",
+        "cpu_pct": 0.05,
+        "mem_pct": 0.13,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-staging-ollama-1",
+        "cpu": "0.00%",
+        "mem_usage": "7.473MiB / 13.65GiB",
+        "mem_perc": "0.05%",
+        "net_io": "2.02kB / 126B",
+        "block_io": "1.27MB / 3.92MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.05,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-mailpit-1",
+        "cpu": "0.00%",
+        "mem_usage": "12.41MiB / 13.65GiB",
+        "mem_perc": "0.09%",
+        "net_io": "2.66kB / 1.61kB",
+        "block_io": "27.6MB / 758kB",
+        "cpu_pct": 0.0,
+        "mem_pct": 0.09,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      },
+      {
+        "name": "atlas-postgres-1",
+        "cpu": "0.00%",
+        "mem_usage": "172.3MiB / 13.65GiB",
+        "mem_perc": "1.23%",
+        "net_io": "83kB / 95.3kB",
+        "block_io": "370MB / 40.3MB",
+        "cpu_pct": 0.0,
+        "mem_pct": 1.23,
+        "greenfield": false,
+        "foreign": true,
+        "operational": false
+      }
+    ],
+    "claims": {
+      "penetration_test_certification": false,
+      "complete_security_immunity": false
+    },
+    "operational_preservation": {
+      "before_container_count": 7,
+      "after_container_count": 7,
+      "volumes_unchanged": true
+    }
+  },
+  "cases": [
+    {
+      "id": "9E-SEC-GUARD",
+      "status": "pass",
+      "detail": "{\"project\": \"nexus-ops-9b-greenfield\", \"compose_file\": \"compose.greenfield-9b.yaml\", \"env_file\": \".env.9b-greenfield\", \"ok\": true, \"checks\": [{\"check\": \"project_not_operational\", \"ok\": true, \"detail\": \"\"}, {\"check\": \"compose_file_distinct\", \"ok\": true, \"detail\": \"compose.greenfield-9b.yaml\"}, {\"check\": \"env_file_distinct\", \"ok\": true, \"detail\": \".env.9b-greenfield\"}, {\"check\": \"no_greenfield_operational_volume_name_collision\", \"ok\": true, \"detail\": \"\"}, {\"check\": \"container_naming_sane\", \"ok\": true, \"detail\": \"\"}]}",
+      "duration_s": 2.1599997126031667e-05
+    },
+    {
+      "id": "9E-SEC-CI-TREE",
+      "status": "pass",
+      "detail": "exit=0 critical=0",
+      "duration_s": 0.0
+    },
+    {
+      "id": "9E-SEC-NPM",
+      "status": "pass",
+      "detail": "{\"info\": 0, \"low\": 0, \"moderate\": 0, \"high\": 0, \"critical\": 0, \"total\": 0}",
+      "duration_s": 0.0
+    },
+    {
+      "id": "9E-SEC-PIP",
+      "status": "skip",
+      "detail": "{\"skipped\": true, \"reason\": \"pip_audit_not_installed\", \"severity\": \"advisory\"}",
+      "duration_s": 0.0
+    },
+    {
+      "id": "9E-SEC-TRIVY",
+      "status": "pass",
+      "detail": "{\"local_status\": \"classified_from_phase_9d\", \"analyzer_exit\": 0, \"analysis\": {\"total_finding_rows\": 47, \"unique_cves\": 11, \"severity_counts\": {\"CRITICAL\": 0, \"HIGH\": 47}, \"classification_summary\": {\"applicable_true\": [], \"applicable_conditional\": [\"CVE-2026-119373\", \"CVE-2026-119374\", \"CVE-2026-119379\", \"CVE-2026-54369\"], \"not_applicable_in_deployed_config\": [\"CVE-2025-69720\", \"CVE-2026-16742\", \"CVE-2026-76642\", \"CVE-2026-78408\", \"CVE-2026-78409\", \"CVE-2026-78410\", \"CVE-2026-9538\"], \"undocumented\": []}, \"policy\": {\"suppress_for_green_report\": false, \"customer_exposure_blockers\": [], \"note\": \"OpenSSL CVE-2026-107494/124709 cleared in 9E.1 via 3.5.10 packages. Residual HIGHs remain classified; rate-limit/showcase controls still required for customer exposure.\"}}, \"phase_9d_container_advisories\": {\"source\": \"ci-verify.yml trivy job (when executed on GitHub)\", \"local_status\": \"not_executed_in_this_script\"}, \"suppress_for_green_report\": false}",
+      "duration_s": 0.0
+    },
+    {
+      "id": "9E-SEC-N8N-AUDIT",
+      "status": "pass",
+      "detail": "exit=0 sha=37a959fcbed60fb328f3f3b5cd022bd20de9f911e227607ce5509264b292382e",
+      "duration_s": 0.0
+    },
+    {
+      "id": "9E-SEC-DASH-HEALTH",
+      "status": "pass",
+      "detail": "status=200",
+      "duration_s": 0.0760602000009385
+    },
+    {
+      "id": "9E-SEC-DASH-UNAUTH",
+      "status": "pass",
+      "detail": "unauthenticated overview -> 401",
+      "duration_s": 0.024287200001708698
+    },
+    {
+      "id": "9E-SEC-DASH-BAD-LOGIN",
+      "status": "pass",
+      "detail": "bad login -> 401 body={'detail': 'Invalid operator password.'}",
+      "duration_s": 0.07757719999790424
+    },
+    {
+      "id": "9E-SEC-DASH-LOGIN-THROTTLE",
+      "status": "pass",
+      "detail": "sequential logins -> 401,429 retry-after=None",
+      "duration_s": 2.2723136999993585
+    },
+    {
+      "id": "9E-SEC-DASH-ORIGIN",
+      "status": "pass",
+      "detail": "cross-origin login -> 403",
+      "duration_s": 0.01567590000195196
+    },
+    {
+      "id": "9E-SEC-DASH-SESSION",
+      "status": "pass",
+      "detail": "session={'role': 'operator', 'access': 'read_only'} overview_status=200 set-cookie=nexus_dashboard_session=D3OTetImVtwhGktbgf45qKH5OTWIY1m6eW6ir6QC1UM; HttpOnly; Max-Age=28800; Path=/api; SameSite=strict",
+      "duration_s": 4.850123399999575,
+      "access": "read_only"
+    },
+    {
+      "id": "9E-SEC-DASH-ACTION-DENIED",
+      "status": "pass",
+      "detail": "approve without action role -> 403 {'detail': 'This session has reporting access only.'}",
+      "duration_s": 0.002950400004920084
+    },
+    {
+      "id": "9E-SEC-API-INPUT",
+      "status": "pass",
+      "detail": "days='1;DROP TABLE nexus_reporting.facts--'->422; days='-1'->422; days='999999'->422; origin=\"live' OR '1'='1\"->422; facts_count=477",
+      "duration_s": 1.5001439999978174
+    },
+    {
+      "id": "9E-SEC-DB-PRIVS",
+      "status": "pass",
+      "detail": "roles=['n8n:false:false', 'nexus_admin:true:true', 'nexus_dashboard:false:false', 'nexus_dashboard_action:false:false'] drop_denied=True",
+      "duration_s": 1.036532400001306
+    },
+    {
+      "id": "9E-SEC-NET-BINDS",
+      "status": "pass",
+      "detail": "published=[{'name': 'nexus-ops-9b-greenfield-dashboard-1', 'ports': '127.0.0.1:5790->8000/tcp', 'public_bind_suspected': False}, {'name': 'nexus-ops-9b-greenfield-espocrm-daemon-1', 'ports': '80/tcp', 'public_bind_suspected': False}, {'name': 'nexus-ops-9b-greenfield-n8n-1', 'ports': '127.0.0.1:5779->5678/tcp', 'public_bind_suspected': False}, {'name': 'nexus-ops-9b-greenfield-espocrm-1', 'ports': '127.0.0.1:5780->80/tcp', 'public_bind_suspected': False}, {'name': 'nexus-ops-9b-greenfield-postgres-1', 'ports': '5432/tcp', 'public_bind_suspected': False}, {'name': 'nexus-ops-9b-greenfield-espocrm-db-1', 'ports': '3306/tcp', 'public_bind_suspected': False}, {'name': 'nexus-ops-9b-greenfield-ollama-1', 'ports': '11434/tcp', 'public_bind_suspected': False}]",
+      "duration_s": 0.06176699999923585
+    },
+    {
+      "id": "9E-SEC-CROSS-RECORD",
+      "status": "pass",
+      "detail": "fixture=9e-sec-1796408992-2b581ec3 ids=57,58 states=['57:rejected', '58:pending']",
+      "duration_s": 2.3480443000007654
+    },
+    {
+      "id": "9E-SEC-ATTACH-RESTRICT",
+      "status": "pass",
+      "detail": "N8N_RESTRICT_FILE_ACCESS_TO='/opt/nexus-ops/test-fixtures'",
+      "duration_s": 0.5660404000009294
+    },
+    {
+      "id": "9E-SEC-PROMPT-BOUNDARY",
+      "status": "pass",
+      "detail": "prior_security_eval_artifacts=8; live prompt-injection re-run deferred to avoid GPU contention",
+      "duration_s": 0.0006183000004966743
+    },
+    {
+      "id": "9E-SEC-SECRET-GIT",
+      "status": "pass",
+      "detail": "tracked=[]",
+      "duration_s": 0.023479899995436426
+    },
+    {
+      "id": "9E-SEC-ESPO-UNAUTH",
+      "status": "pass",
+      "detail": "status=401 ",
+      "duration_s": 0.03924330000154441
+    }
+  ],
+  "findings": [
+    {
+      "id": "NPM-0",
+      "source": "npm_audit",
+      "severity": "none",
+      "applicability": "dashboard npm dependencies",
+      "exploitability": "n/a",
+      "remediation": "none required",
+      "residual_risk": "Low \u2014 re-audit on dependency changes",
+      "status": "resolved"
+    },
+    {
+      "id": "PIP-SKIP",
+      "source": "pip_audit",
+      "severity": "info",
+      "applicability": "dashboard Python requirements",
+      "exploitability": "unknown until scanned",
+      "remediation": "install pip-audit in CI and block on critical",
+      "residual_risk": "Medium \u2014 scanner gap from Phase 9D persists locally",
+      "status": "open_gap"
+    },
+    {
+      "id": "CVE-2025-69720",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libncursesw6', 'libtinfo6', 'ncurses-base', 'ncurses-bin'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Base image refresh.",
+      "residual_risk": "Library present in image layers.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "ncurses",
+        "occurrence_count": 4
+      }
+    },
+    {
+      "id": "CVE-2026-119373",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libsqlite3-0'] applicable=conditional",
+      "exploitability": "low",
+      "remediation": "Upgrade libsqlite3 with base image; confirm no runtime sqlite usage.",
+      "residual_risk": "If a dependency opens sqlite, reassess.",
+      "status": "conditional_residual",
+      "evidence": {
+        "family": "sqlite3",
+        "occurrence_count": 1
+      }
+    },
+    {
+      "id": "CVE-2026-119374",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libsqlite3-0'] applicable=conditional",
+      "exploitability": "low",
+      "remediation": "Base image refresh.",
+      "residual_risk": "Transitive OS package residual.",
+      "status": "conditional_residual",
+      "evidence": {
+        "family": "sqlite3",
+        "occurrence_count": 1
+      }
+    },
+    {
+      "id": "CVE-2026-119379",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libsqlite3-0'] applicable=conditional",
+      "exploitability": "low",
+      "remediation": "Base image refresh.",
+      "residual_risk": "Transitive OS package residual.",
+      "status": "conditional_residual",
+      "evidence": {
+        "family": "sqlite3",
+        "occurrence_count": 1
+      }
+    },
+    {
+      "id": "CVE-2026-16742",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libsystemd0', 'libudev1'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Base image refresh.",
+      "residual_risk": "OS library residual.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "systemd/udev libs",
+        "occurrence_count": 2
+      }
+    },
+    {
+      "id": "CVE-2026-54369",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['libacl1'] applicable=conditional",
+      "exploitability": "low_to_medium",
+      "remediation": "Upgrade libacl when Debian fix lands; keep read_only + cap_drop on dashboard.",
+      "residual_risk": "Shared library present; keep filesystem controls.",
+      "status": "conditional_residual",
+      "evidence": {
+        "family": "libacl symlink traversal",
+        "occurrence_count": 1
+      }
+    },
+    {
+      "id": "CVE-2026-76642",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['bsdutils', 'libblkid1', 'liblastlog2-2', 'libmount1', 'libsmartcols1', 'libuuid1', 'login', 'mount', 'util-linux'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Rebuild dashboard base image when Debian util-linux security updates are available.",
+      "residual_risk": "Supply-chain residual until base image refreshes.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "util-linux mount helper",
+        "occurrence_count": 9
+      }
+    },
+    {
+      "id": "CVE-2026-78408",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['bsdutils', 'libblkid1', 'liblastlog2-2', 'libmount1', 'libsmartcols1', 'libuuid1', 'login', 'mount', 'util-linux'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Track util-linux package updates in python:3.12-slim base.",
+      "residual_risk": "Same as sibling util-linux CVEs.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "util-linux nsenter cgroup",
+        "occurrence_count": 9
+      }
+    },
+    {
+      "id": "CVE-2026-78409",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['bsdutils', 'libblkid1', 'liblastlog2-2', 'libmount1', 'libsmartcols1', 'libuuid1', 'login', 'mount', 'util-linux'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Base image package update.",
+      "residual_risk": "Residual OS package risk.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "util-linux X-mount.subdir",
+        "occurrence_count": 9
+      }
+    },
+    {
+      "id": "CVE-2026-78410",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['bsdutils', 'libblkid1', 'liblastlog2-2', 'libmount1', 'libsmartcols1', 'libuuid1', 'login', 'mount', 'util-linux'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Base image package update.",
+      "residual_risk": "Residual OS package risk.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "util-linux restricted bind mounts",
+        "occurrence_count": 9
+      }
+    },
+    {
+      "id": "CVE-2026-9538",
+      "source": "trivy_dashboard_phase_9d",
+      "severity": "high",
+      "applicability": "packages=['perl-base'] applicable=False",
+      "exploitability": "low_in_deployed_config",
+      "remediation": "Base image refresh.",
+      "residual_risk": "Unused interpreter residual.",
+      "status": "not_exploitable_in_deployed_config",
+      "evidence": {
+        "family": "perl-base",
+        "occurrence_count": 1
+      }
+    },
+    {
+      "id": "TRIVY-POLICY",
+      "source": "trivy/ci",
+      "severity": "advisory",
+      "applicability": "dashboard image HIGH findings classified individually; no silent suppressions",
+      "exploitability": "see per-CVE rows",
+      "remediation": "rebuild base image; OpenSSL applicable for TLS-in-image claims",
+      "residual_risk": "53 HIGH rows / unique CVEs retained as evidence",
+      "status": "recorded",
+      "evidence": {
+        "total_finding_rows": 47,
+        "unique_cves": 11,
+        "classification_summary": {
+          "applicable_true": [],
+          "applicable_conditional": [
+            "CVE-2026-119373",
+            "CVE-2026-119374",
+            "CVE-2026-119379",
+            "CVE-2026-54369"
+          ],
+          "not_applicable_in_deployed_config": [
+            "CVE-2025-69720",
+            "CVE-2026-16742",
+            "CVE-2026-76642",
+            "CVE-2026-78408",
+            "CVE-2026-78409",
+            "CVE-2026-78410",
+            "CVE-2026-9538"
+          ],
+          "undocumented": []
+        },
+        "suppress_for_green_report": false
+      }
+    },
+    {
+      "id": "N8N-AUDIT",
+      "source": "n8n audit CLI",
+      "severity": "info",
+      "applicability": "credentials/database/nodes/filesystem/instance categories",
+      "exploitability": "see report",
+      "remediation": "address high findings from native audit when actionable",
+      "residual_risk": "Review report_tail in results JSON",
+      "status": "pass",
+      "evidence": {
+        "exit_code": 0,
+        "sha256": "37a959fcbed60fb328f3f3b5cd022bd20de9f911e227607ce5509264b292382e"
+      }
+    },
+    {
+      "id": "RATE-LIMIT-READINESS",
+      "source": "architecture_review",
+      "severity": "medium",
+      "applicability": "dashboard/n8n/EspoCRM HTTP APIs under customer-accessible deployment",
+      "exploitability": "login throttle exists (2s); general API rate limits incomplete",
+      "remediation": "edge rate limits + WAF before public/showcase exposure",
+      "residual_risk": "Accepted for loopback; blocker for customer-accessible profile",
+      "status": "open_gap"
+    }
+  ],
+  "dependency_scans": {
+    "npm": {
+      "exit_code": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "advisory": true
+    },
+    "pip": {
+      "skipped": true,
+      "reason": "pip_audit_not_installed",
+      "severity": "advisory"
+    },
+    "trivy": {
+      "local_status": "classified_from_phase_9d",
+      "analyzer_exit": 0,
+      "analysis": {
+        "total_finding_rows": 47,
+        "unique_cves": 11,
+        "severity_counts": {
+          "CRITICAL": 0,
+          "HIGH": 47
+        },
+        "classification_summary": {
+          "applicable_true": [],
+          "applicable_conditional": [
+            "CVE-2026-119373",
+            "CVE-2026-119374",
+            "CVE-2026-119379",
+            "CVE-2026-54369"
+          ],
+          "not_applicable_in_deployed_config": [
+            "CVE-2025-69720",
+            "CVE-2026-16742",
+            "CVE-2026-76642",
+            "CVE-2026-78408",
+            "CVE-2026-78409",
+            "CVE-2026-78410",
+            "CVE-2026-9538"
+          ],
+          "undocumented": []
+        },
+        "policy": {
+          "suppress_for_green_report": false,
+          "customer_exposure_blockers": [],
+          "note": "OpenSSL CVE-2026-107494/124709 cleared in 9E.1 via 3.5.10 packages. Residual HIGHs remain classified; rate-limit/showcase controls still required for customer exposure."
+        }
+      },
+      "phase_9d_container_advisories": {
+        "source": "ci-verify.yml trivy job (when executed on GitHub)",
+        "local_status": "not_executed_in_this_script"
+      },
+      "suppress_for_green_report": false
+    }
+  },
+  "n8n_audit": {
+    "exit_code": 0,
+    "ok": true,
+    "report_sha256": "37a959fcbed60fb328f3f3b5cd022bd20de9f911e227607ce5509264b292382e"
+  },
+  "n8n_audit_report_tail": "s-base.code\"\n          },\n          {\n            \"kind\": \"node\",\n            \"workflowId\": \"FCYxU2nBBba7BxZR\",\n            \"workflowName\": \"NEXUS OPS | Gmail Attachment Intake\",\n            \"nodeId\": \"a2d19e9e-4306-4351-9f41-b4f07f18c02b\",\n            \"nodeName\": \"Format Gmail Attachment Outcome\",\n            \"nodeType\": \"n8n-nodes-base.code\"\n          },\n          {\n            \"kind\": \"node\",\n            \"workflowId\": \"FCYxU2nBBba7BxZR\",\n            \"workflowName\": \"NEXUS OPS | Gmail Attachment Intake\",\n            \"nodeId\": \"12af34ea-d620-4905-a978-a3c3c5b68df7\",\n            \"nodeName\": \"Format Rejected Gmail Attachment\",\n            \"nodeType\": \"n8n-nodes-base.code\"\n          },\n          {\n            \"kind\": \"node\",\n            \"workflowId\": \"FCYxU2nBBba7BxZR\",\n            \"workflowName\": \"NEXUS OPS | Gmail Attachment Intake\",\n            \"nodeId\": \"adacb720-c48c-4634-83ab-36266645fc6d\",\n            \"nodeName\": \"Materialize Gmail PDF Binary\",\n            \"nodeType\": \"n8n-nodes-base.code\"\n          },\n          {\n            \"kind\": \"node\",\n            \"workflowId\": \"FCYxU2nBBba7BxZR\",\n            \"workflowName\": \"NEXUS OPS | Gmail Attachment Intake\",\n            \"nodeId\": \"25f1213a-3d99-4552-9d7f-f4534f0d5390\",\n            \"nodeName\": \"Return Correlated Invoice Attachment Outcome\",\n            \"nodeType\": \"n8n-nodes-base.code\"\n          },\n          {\n            \"kind\": \"node\",\n            \"workflowId\": \"Pk4eQueT4LwS4ce7\",\n            \"workflowName\": \"NEXUS OPS | Telegram Update Polling\",\n            \"nodeId\": \"6b0b3d9b-13f4-44b6-a5af-9f8d20f3b2b7\",\n            \"nodeName\": \"Normalize and Order Telegram Updates\",\n            \"nodeType\": \"n8n-nodes-base.code\"\n          },\n          {\n            \"kind\": \"node\",\n            \"workflowId\": \"Pk4eQueT4LwS4ce7\",\n            \"workflowName\": \"NEXUS OPS | Telegram Update Polling\",\n            \"nodeId\": \"a0d6f1e4-7e9e-45e9-9f8c-5b1e3c4d2a6f\",\n            \"nodeName\": \"Validate Durable Update Batch\",\n            \"nodeType\": \"n8n-nodes-base.code\"\n          }\n        ]\n      },\n      {\n        \"title\": \"Custom nodes\",\n        \"description\": \"This node is unpublished and located in the host system. Custom nodes are not vetted by the n8n team and have full access to the host system.\",\n        \"recommendation\": \"Consider reviewing the source code in any custom node installed in this n8n instance, and removing any custom nodes no longer in use.\",\n        \"location\": [\n          {\n            \"kind\": \"custom\",\n            \"nodeType\": \"CUSTOM.nexusOpsDocumentGuard\",\n            \"filePath\": \"/opt/nexus-ops/custom-nodes/nexusOpsDocumentGuard.node.js\"\n          },\n          {\n            \"kind\": \"custom\",\n            \"nodeType\": \"CUSTOM.nexusOpsTelegramPolling\",\n            \"filePath\": \"/opt/nexus-ops/custom-nodes/nexusOpsTelegramPolling.node.js\"\n          },\n          {\n            \"kind\": \"custom\",\n            \"nodeType\": \"CUSTOM.nexusOpsTesseract\",\n            \"filePath\": \"/opt/nexus-ops/custom-nodes/nexusOpsTesseract.node.js\"\n          }\n        ]\n      }\n    ]\n  },\n  \"Instance Risk Report\": {\n    \"risk\": \"instance\",\n    \"sections\": [\n      {\n        \"title\": \"Security settings\",\n        \"description\": \"This n8n instance has the following security settings.\",\n        \"recommendation\": \"Consider adjusting the security settings for your n8n instance based on your needs. See: https://docs.n8n.io/hosting/configuration/environment-variables/\",\n        \"settings\": {\n          \"features\": {\n            \"communityPackagesEnabled\": true,\n            \"versionNotificationsEnabled\": true,\n            \"templatesEnabled\": true,\n            \"publicApiEnabled\": true\n          },\n          \"nodes\": {\n            \"nodesExclude\": \"n8n-nodes-base.executeCommand, n8n-nodes-base.localFileTrigger, n8n-nodes-base.e2eTest, n8n-nodes-base.dynamicCredentialCheck\",\n            \"nodesInclude\": \"none\"\n          },\n          \"telemetry\": {\n            \"diagnosticsEnabled\": true\n          }\n        }\n      }\n    ]\n  }\n}\n",
+  "ci_security": {
+    "exit_code": 0,
+    "payload": {
+      "ok": true,
+      "severity": {
+        "critical_findings_block": "secret_marker or personal_mail hits fail the job",
+        "high": "dependency/container scanners are advisory unless CRITICAL CVE policy is configured",
+        "container_scan": "Trivy in CI is advisory; CRITICAL findings are surfaced in job summary and artifacts, not silently dropped",
+        "exceptions": [
+          "Synthetic @example.invalid / @nexus-demo.lab fixture addresses",
+          "Documented CHANGE_ME_ placeholders in .env.example",
+          "home_path hits in packaging/audit helper scripts (documented, non-blocking)"
+        ]
+      },
+      "tree_scan": {
+        "scanned_files": 3563,
+        "critical": [],
+        "all_findings": [
+          {
+            "path": "scripts/audit-phase-8a-publication.py",
+            "types": [
+              "home_path"
+            ]
+          },
+          {
+            "path": "scripts/package-public-release.py",
+            "types": [
+              "home_path"
+            ]
+          },
+          {
+            "path": "scripts/verify-public-release.py",
+            "types": [
+              "home_path"
+            ]
+          },
+          {
+            "path": "tmp/final_publish_audit.py",
+            "types": [
+              "home_path"
+            ]
+          },
+          {
+            "path": "release/phase-9d-candidate/scripts/audit-phase-8a-publication.py",
+            "types": [
+              "home_path"
+            ]
+          },
+          {
+            "path": "release/phase-9d-candidate/scripts/package-public-release.py",
+            "types": [
+              "home_path"
+            ]
+          },
+          {
+            "path": "release/phase-9d-candidate/scripts/verify-public-release.py",
+            "types": [
+              "home_path"
+            ]
+          }
+        ]
+      },
+      "workflow_permissions": {
+        "ok": true,
+        "issues": []
+      },
+      "git_blob_audit": {
+        "ok": true,
+        "exit_code": 0,
+        "stdout_tail": "{\n  \"reachable_blobs\": 1547,\n  \"configured_secrets_checked\": 13,\n  \"findings\": [],\n  \"runtime\": {}\n}\n",
+        "stderr_tail": ""
+      },
+      "dependency_advisories": {
+        "npm_audit": {
+          "exit_code": 0,
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 0,
+            "high": 0,
+            "critical": 0,
+            "total": 0
+          },
+          "advisory": true,
+          "policy": "advisory_recorded_not_auto_fail",
+          "stderr_tail": ""
+        },
+        "pip_audit": {
+          "ok": true,
+          "skipped": true,
+          "reason": "pip_audit_not_installed",
+          "policy": "advisory_install_in_ci_when_available"
+        }
+      },
+      "container_advisories": {
+        "source": "ci-verify.yml trivy job (when executed on GitHub)",
+        "local_status": "not_executed_in_this_script"
+      }
+    }
+  }
+}

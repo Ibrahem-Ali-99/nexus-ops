@@ -1,0 +1,352 @@
+{
+  "host_memory": {
+    "free_gib": 3.929,
+    "total_gib": 31.149
+  },
+  "foreign": {
+    "monitored_count": 109,
+    "degraded": [
+      {
+        "name": "forge-artifact-init-1",
+        "status": "Exited (0) 12 minutes ago",
+        "degraded": true
+      },
+      {
+        "name": "atlas-review-ollama",
+        "status": "Exited (255) 8 hours ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-api-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-lake-init-1",
+        "status": "Exited (0) 8 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-dagster-daemon-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-migrate-1",
+        "status": "Exited (0) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-kafka-exporter-1",
+        "status": "Restarting (255) 47 seconds ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-ingestion-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-kafka-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-postgres-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-minio-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-clickhouse-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-release-full-3-lake-init-1",
+        "status": "Exited (0) 8 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-release-full-2-lake-init-1",
+        "status": "Exited (0) 8 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-release-full-lake-init-1",
+        "status": "Exited (128) 8 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-oidc-fixture-f0a74659-keycloak",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-94e38004-ingress-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-94e38004-web-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-94e38004-api-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-94e38004-migrate-1",
+        "status": "Exited (0) 8 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-94e38004-postgres-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-94e38004-kafka-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-oidc-fixture-0219df69-keycloak",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-b4db76c0-ingress-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-b4db76c0-web-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-b4db76c0-api-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-b4db76c0-migrate-1",
+        "status": "Exited (0) 8 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-b4db76c0-postgres-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-b4db76c0-kafka-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-oidc-fixture-20461a0d-keycloak",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-2c0136e8-ingress-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-2c0136e8-web-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-2c0136e8-api-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-2c0136e8-migrate-1",
+        "status": "Exited (0) 9 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-2c0136e8-postgres-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-2c0136e8-kafka-1",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-oidc-fixture-8b405510-keycloak",
+        "status": "Exited (255) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "atlas-api-1",
+        "status": "Exited (137) 8 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-6c094bab-lake-init-1",
+        "status": "Exited (0) 9 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-6c094bab-prometheus-1",
+        "status": "Exited (127) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-0e4d3145-prometheus-1",
+        "status": "Exited (127) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-db34fa31-prometheus-1",
+        "status": "Exited (127) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-staging-accept-cfbcb9b5-prometheus-1",
+        "status": "Exited (127) 7 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-full-ci-local-lake-init-1",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-gpu-bench-repeat",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-gpu-bench-large",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "atlas-staging-embedding-model-1",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-gpu-bench-run2",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-gpu-bench-run",
+        "status": "Exited (2) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-clone-lake-init-1",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-clone-api-1",
+        "status": "Exited (255) 10 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-clone-migrate-1",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-clone-ingestion-1",
+        "status": "Exited (255) 10 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-clone-clickhouse-1",
+        "status": "Exited (255) 10 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-clone-postgres-1",
+        "status": "Exited (255) 10 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-clone-minio-1",
+        "status": "Exited (255) 10 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-clone-kafka-1",
+        "status": "Exited (255) 10 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-sparkkill-api-1",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-sparkkill-ingestion-1",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-sparkkill-migrate-1",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-sparkkill-postgres-1",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-sparkkill-minio-1",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-sparkkill-clickhouse-1",
+        "status": "Exited (137) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-sparkkill-kafka-1",
+        "status": "Exited (143) 11 days ago",
+        "degraded": true
+      },
+      {
+        "name": "titan-e2e-lake-init-1",
+        "status": "Exited (0) 11 days ago",
+        "degraded": true
+      }
+    ],
+    "resource_hot": [],
+    "ok": false,
+    "thresholds": {
+      "cpu_abort_pct": 90.0,
+      "mem_abort_pct": 95.0,
+      "degrade_samples": 2,
+      "four_hour_min_free_gib": 4.0,
+      "preflight_min_free_gib": 1.0
+    }
+  },
+  "block_four_hour": true,
+  "abort_preflight": true,
+  "reasons": [
+    "free_ram_below_four_hour_floor:3.93GiB",
+    "foreign_degraded:forge-artifact-init-1,atlas-review-ollama,titan-api-1,titan-lake-init-1,titan-dagster-daemon-1,titan-migrate-1,titan-kafka-exporter-1,titan-ingestion-1"
+  ],
+  "captured_at": "2026-12-04T16:57:37.195614+00:00"
+}

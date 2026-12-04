@@ -1,0 +1,200 @@
+{
+  "summary": {
+    "phase": "9E",
+    "kind": "failure_recovery",
+    "ok": true,
+    "duration_s": 36.74,
+    "finished_at": "2026-12-04T17:10:31.332089+00:00",
+    "constraints": [
+      "No Docker Desktop restart",
+      "No host crash",
+      "No operational mutation"
+    ]
+  },
+  "cases": [
+    {
+      "id": "database_temporary_unavailability",
+      "status": "pass",
+      "detail": "recovered_in_s=0.1",
+      "duration_s": 4.630764722824097
+    },
+    {
+      "id": "ollama_unavailability",
+      "status": "pass",
+      "detail": "recovered_in_s=0.0",
+      "duration_s": 4.426244258880615
+    },
+    {
+      "id": "espocrm_unavailability",
+      "status": "pass",
+      "detail": "recovered_in_s=2.1",
+      "duration_s": 8.429455995559692
+    },
+    {
+      "id": "dashboard_interruption",
+      "status": "pass",
+      "detail": "recovered_in_s=2.1",
+      "duration_s": 7.580353736877441
+    },
+    {
+      "id": "notification_delivery_failure_simulated",
+      "status": "pass",
+      "detail": "Telegram/Gmail publishers remain inactive on greenfield; failure mode is non-delivery by configuration.",
+      "duration_s": 0.0
+    },
+    {
+      "id": "queue_depth_observation",
+      "status": "pass",
+      "detail": "121\n",
+      "duration_s": 0.5341968536376953
+    },
+    {
+      "id": "interrupted_workflow_runtime_n8n_restart",
+      "status": "pass",
+      "detail": "recovered_in_s=4.1",
+      "duration_s": 9.89110016822815
+    },
+    {
+      "id": "ops_volumes_preserved",
+      "status": "pass",
+      "detail": "operational volumes compared before/after",
+      "duration_s": 0.0
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "database_temporary_unavailability",
+      "status": "pass",
+      "ok": true,
+      "recovery_s": 0.0897972583770752,
+      "duration_s": 4.630764722824097,
+      "detail": "recovered_in_s=0.1",
+      "durable_state_note": "Greenfield volumes retained; no -v; operational stack untouched."
+    },
+    {
+      "id": "ollama_unavailability",
+      "status": "pass",
+      "ok": true,
+      "recovery_s": 0.0030663013458251953,
+      "duration_s": 4.426244258880615,
+      "detail": "recovered_in_s=0.0",
+      "durable_state_note": "Greenfield volumes retained; no -v; operational stack untouched."
+    },
+    {
+      "id": "espocrm_unavailability",
+      "status": "pass",
+      "ok": true,
+      "recovery_s": 2.0746982097625732,
+      "duration_s": 8.429455995559692,
+      "detail": "recovered_in_s=2.1",
+      "durable_state_note": "Greenfield volumes retained; no -v; operational stack untouched."
+    },
+    {
+      "id": "dashboard_interruption",
+      "status": "pass",
+      "ok": true,
+      "recovery_s": 2.0688931941986084,
+      "duration_s": 7.580353736877441,
+      "detail": "recovered_in_s=2.1",
+      "durable_state_note": "Greenfield volumes retained; no -v; operational stack untouched."
+    },
+    {
+      "id": "notification_delivery_failure_simulated",
+      "status": "pass",
+      "ok": true,
+      "recovery_s": 0.0,
+      "duration_s": 0.0,
+      "detail": "Telegram/Gmail publishers remain inactive on greenfield; failure mode is non-delivery by configuration.",
+      "durable_state_note": "No outbound channel activated.",
+      "classification": "controlled_substitute"
+    },
+    {
+      "id": "queue_depth_observation",
+      "status": "pass",
+      "ok": true,
+      "recovery_s": null,
+      "duration_s": 0.5341968536376953,
+      "detail": "121\n",
+      "durable_state_note": "Observed durable email count; no artificial flood against ops."
+    },
+    {
+      "id": "interrupted_workflow_runtime_n8n_restart",
+      "status": "pass",
+      "ok": true,
+      "recovery_s": 4.05878758430481,
+      "duration_s": 9.89110016822815,
+      "detail": "recovered_in_s=4.1",
+      "durable_state_note": "Greenfield volumes retained; no -v; operational stack untouched."
+    }
+  ],
+  "preflight": {
+    "ok": true,
+    "isolation": {
+      "project": "nexus-ops-9b-greenfield",
+      "compose_file": "compose.greenfield-9b.yaml",
+      "env_file": ".env.9b-greenfield",
+      "ok": true,
+      "checks": [
+        {
+          "check": "project_not_operational",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "compose_file_distinct",
+          "ok": true,
+          "detail": "compose.greenfield-9b.yaml"
+        },
+        {
+          "check": "env_file_distinct",
+          "ok": true,
+          "detail": ".env.9b-greenfield"
+        },
+        {
+          "check": "no_greenfield_operational_volume_name_collision",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "container_naming_sane",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    "operational_baseline": {
+      "kind": "operational_baseline",
+      "mode": "read_only",
+      "compose_project": "nexus-ops",
+      "containers": [
+        "nexus-ops-dashboard-1\tUp 5 hours (healthy)\t127.0.0.1:5690->8000/tcp",
+        "nexus-ops-espocrm-1\tUp 5 hours (healthy)\t127.0.0.1:5680->80/tcp",
+        "nexus-ops-n8n-1\tUp 5 hours (healthy)\t127.0.0.1:5679->5678/tcp",
+        "nexus-ops-postgres-1\tUp 5 hours (healthy)\t5432/tcp",
+        "nexus-ops-ollama-1\tUp 5 hours (healthy)\t11434/tcp",
+        "nexus-ops-espocrm-daemon-1\tUp 5 hours (healthy)\t80/tcp",
+        "nexus-ops-espocrm-db-1\tUp 5 hours (healthy)\t3306/tcp"
+      ],
+      "volumes": [
+        "nexus-ops-espocrm-custom",
+        "nexus-ops-espocrm-custom-client",
+        "nexus-ops-espocrm-data",
+        "nexus-ops-espocrm-db-data",
+        "nexus-ops-n8n-data",
+        "nexus-ops-ollama-models",
+        "nexus-ops-postgres-data"
+      ],
+      "networks": [
+        "nexus-ops-9d-ci_default",
+        "nexus-ops-espocrm-frontend",
+        "nexus-ops-espocrm-internal",
+        "nexus-ops_default"
+      ]
+    },
+    "host_memory": {
+      "free_gib": 2.895,
+      "total_gib": 31.149
+    },
+    "captured_at": "2026-12-04T17:09:54.587053+00:00"
+  }
+}

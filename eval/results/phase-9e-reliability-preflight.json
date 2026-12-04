@@ -1,0 +1,53 @@
+{
+  "thresholds": {
+    "cpu_abort_pct": 90.0,
+    "mem_abort_pct": 95.0,
+    "degrade_samples": 2,
+    "four_hour_min_free_gib": 4.0,
+    "preflight_min_free_gib": 1.0
+  },
+  "preflight_seconds": 900,
+  "gates_before_preflight": {
+    "host_memory": {
+      "free_gib": 2.687,
+      "total_gib": 31.149
+    },
+    "foreign": {
+      "monitored_count": 42,
+      "degraded": [],
+      "degraded_noncritical": [
+        {
+          "name": "titan-kafka-exporter-1",
+          "status": "Restarting (255) 59 seconds ago",
+          "degraded": true
+        }
+      ],
+      "resource_hot": [],
+      "ok": true,
+      "thresholds": {
+        "cpu_abort_pct": 90.0,
+        "mem_abort_pct": 95.0,
+        "degrade_samples": 2,
+        "four_hour_min_free_gib": 4.0,
+        "preflight_min_free_gib": 1.0
+      },
+      "policy": "running_containers_only; oneshot init/migrate/bench ignored; exporter/grafana/prometheus sidecars non-aborting"
+    },
+    "block_four_hour": true,
+    "abort_preflight": false,
+    "reasons": [
+      "free_ram_below_four_hour_floor:2.69GiB"
+    ],
+    "captured_at": "2026-12-04T17:11:05.969072+00:00"
+  },
+  "policy": {
+    "four_hour_requires_clean_preflight": true,
+    "abort_on_foreign_degradation": true,
+    "monitored": [
+      "nexus-ops (operational)",
+      "atlas-*",
+      "titan-*",
+      "forge-*"
+    ]
+  }
+}
