@@ -1,0 +1,190 @@
+{
+  "phase": "9B",
+  "kind": "installation_qualification",
+  "classification": "isolated_greenfield_verification",
+  "independent_clean_host_qualification": false,
+  "mode": "resume_existing_greenfield_stack",
+  "started_at": "2026-12-04T14:31:15.690209+00:00",
+  "project": "nexus-ops-9b-greenfield",
+  "git_head": "c692daaf0bda958d4e8025f63c2fa99f48a450b3",
+  "prior_steps_retained": [
+    "baseline_before_resume",
+    "health_postgres",
+    "health_n8n",
+    "health_ollama",
+    "health_espocrm-db",
+    "health_espocrm",
+    "migrations",
+    "dashboard_init",
+    "health_dashboard",
+    "workflow_verify",
+    "model",
+    "greenfield_invariants",
+    "http_n8n",
+    "http_dashboard",
+    "http_espocrm",
+    "native_smoke",
+    "cpu_feasibility",
+    "baseline_after"
+  ],
+  "steps": {
+    "baseline_before_resume": {
+      "kind": "operational_baseline",
+      "mode": "read_only",
+      "compose_project": "nexus-ops",
+      "containers": [
+        "nexus-ops-dashboard-1\tUp 2 hours (healthy)\t127.0.0.1:5690->8000/tcp",
+        "nexus-ops-espocrm-1\tUp 2 hours (healthy)\t127.0.0.1:5680->80/tcp",
+        "nexus-ops-n8n-1\tUp 2 hours (healthy)\t127.0.0.1:5679->5678/tcp",
+        "nexus-ops-postgres-1\tUp 2 hours (healthy)\t5432/tcp",
+        "nexus-ops-ollama-1\tUp 2 hours (healthy)\t11434/tcp",
+        "nexus-ops-espocrm-daemon-1\tUp 2 hours (healthy)\t80/tcp",
+        "nexus-ops-espocrm-db-1\tUp 2 hours (healthy)\t3306/tcp"
+      ],
+      "volumes": [
+        "nexus-ops-espocrm-custom",
+        "nexus-ops-espocrm-custom-client",
+        "nexus-ops-espocrm-data",
+        "nexus-ops-espocrm-db-data",
+        "nexus-ops-n8n-data",
+        "nexus-ops-ollama-models",
+        "nexus-ops-postgres-data"
+      ],
+      "networks": [
+        "nexus-ops-espocrm-frontend",
+        "nexus-ops-espocrm-internal",
+        "nexus-ops_default"
+      ],
+      "captured_at": "2026-12-04T14:31:15.986726+00:00"
+    },
+    "health_postgres": "healthy",
+    "health_n8n": "healthy",
+    "health_ollama": "healthy",
+    "health_espocrm-db": "healthy",
+    "health_espocrm": "healthy",
+    "migrations": {
+      "exit_code": 0,
+      "stdout": "skip 001_nexus_ops_phase_2_2.sql (applied)\nskip 002_nexus_ops_phase_2_3b_classification.sql (applied)\nskip 003_nexus_ops_phase_2_4_business_routing.sql (applied)\nskip 004_nexus_ops_phase_3a_telegram.sql (applied)\nskip 005_nexus_ops_phase_3c_4_telegram_chat_authorization.sql (applied)\nskip 006_nexus_ops_phase_3c_4_callback_size.sql (applied)\nskip 007_nexus_ops_phase_3c_4_callback_token_default.sql (applied)\nskip 008_nexus_ops_phase_3c_5_telegram_operational_events.sql (applied)\nskip 009_nexus_ops_phase_3d_business_notifications.sql (applied)\nskip 010_nexus_ops_phase_3d_category_record_linkage.sql (applied)\nskip 011_nexus_ops_phase_3d_resolver_qualification.sql (applied)\nskip 012_nexus_ops_phase_4a_invoice_processing.sql (applied)\nskip 013_nexus_ops_phase_4a_function_ambiguity_fix.sql (applied)\nskip 014_nexus_ops_phase_4b_reconciliation.sql (applied)\nskip 015_nexus_ops_phase_4b_reconciliation_function_fix.sql (applied)\nskip 016_nexus_ops_phase_4b_reconciliation_loop_fix.sql (applied)\nskip 017_nexus_ops_phase_4b_description_fallback.sql (applied)\nskip 018_nexus_ops_phase_4b_persist_item_identifier.sql (applied)\nskip 019_nexus_ops_phase_4c_gmail_attachments.sql (applied)\nskip 020_nexus_ops_phase_4c_invalid_attachment_result_fix.sql (applied)\nskip 021_nexus_ops_phase_4c_allow_duplicate_attachment_audit.sql (applied)\nskip 022_nexus_ops_phase_4c_attachment_hash_conflict.sql (applied)\nskip 023_nexus_ops_phase_4c_completion_qualification.sql (applied)\nskip 024_nexus_ops_phase_4c_resume_queued_attachment.sql (applied)\nskip 025_nexus_ops_phase_4d_selective_gmail_invoice_approval.sql (applied)\nskip 026_nexus_ops_phase_4d_approval_function_qualification.sql (applied)\nskip 027_nexus_ops_phase_4d_approval_return_qualification.sql (applied)\nskip 028_nexus_ops_phase_4d_apply_invoice_decision_by_invoice.sql (applied)\nskip 029_nexus_ops_phase_4d_1_fixture_purchasing_seed.sql (applied)\nskip 030_nexus_ops_phase_4d_1_additional_fixture_pos.sql (applied)\nskip 031_nexus_ops_phase_4e_1_attachment_routing_correction.sql (applied)\nskip 032_nexus_ops_phase_4e_3_routing_correction_function_fix.sql (applied)\nskip 033_nexus_ops_phase_5a_sales_lead_management.sql (applied)\nskip 034_nexus_ops_phase_5a_qualification_optional_fields.sql (applied)\nskip 035_nexus_ops_phase_5a_qualify_conflict_fix.sql (applied)\nskip 036_nexus_ops_phase_5b_3_crm_sync_reliability.sql (applied)\nskip 037_nexus_ops_phase_5b_3_field_ownership_shape_fix.sql (applied)\nskip 038_nexus_ops_phase_5b_3_attempt_conflict_fix.sql (applied)\nskip 039_nexus_ops_phase_5b_3_scoped_crm_claim.sql (applied)\nskip 040_nexus_ops_phase_5b_3_uncertain_create_guard.sql (applied)\nskip 041_nexus_ops_phase_5c_1_support.sql (applied)\nskip 042_nexus_ops_phase_5c_1_sla_late_events.sql (applied)\nskip 043_nexus_ops_phase_5c_2_support_escalation.sql (applied)\nskip 044_nexus_ops_phase_5c_2_support_case_sync.sql (applied)\nskip 045_nexus_ops_phase_5d_1_orchestration.sql (applied)\nskip 046_nexus_ops_phase_5d_4_gmail_lane_isolation.sql (applied)\nskip 047_nexus_ops_phase_6a_reporting.sql (applied)\nskip 048_nexus_ops_phase_6a_invoice_provenance.sql (applied)\nskip 049_nexus_ops_phase_6b_workspace.sql (applied)\nskip 050_nexus_ops_phase_6b_timelines.sql (applied)\nskip 051_nexus_ops_phase_6c_1_actions.sql (applied)\nskip 052_nexus_ops_phase_6c_1_recovery_reporting.sql (applied)\nskip 053_nexus_ops_phase_6c_2_observability.sql (applied)\nskip 054_nexus_ops_phase_6c_2_monitoring.sql (applied)\nskip 055_nexus_ops_phase_6c_2_delivery_intervals.sql (applied)\nskip 056_nexus_ops_phase_7a_retire_unscoped_claims.sql (applied)\nskip 057_nexus_ops_phase_7b_3a_untrusted_text_and_lease_reclaim.sql (applied)\nskip 058_nexus_ops_phase_7b_3a_claim_inquiry_reclaim_qualify.sql (applied)\nskip 059_nexus_ops_phase_7b_3c_1_invoice_trust_boundary.sql (applied)\ngreenfield migrations complete tip=59 applied=0 skipped=59 project=nexus-ops-9b-greenfield\n",
+      "stderr": "",
+      "tip": "59"
+    },
+    "dashboard_init": {
+      "operator_password_file": "D:\\NEXUS OPS\\.dashboard-local-9b\\operator-password.txt",
+      "runtime": "D:\\NEXUS OPS\\.dashboard-local-9b\\runtime"
+    },
+    "health_dashboard": "healthy",
+    "workflow_verify": {
+      "kind": "phase_9b_workflow_bootstrap_verify",
+      "required": 23,
+      "present": 23,
+      "missing": [],
+      "unexpected_active_inactive_set": [],
+      "unresolved_execute_refs": [],
+      "all_imported_inactive": true,
+      "ok": true,
+      "verify_exit": 0
+    },
+    "model": {
+      "model": "qwen3:8b",
+      "pulled": false,
+      "method": "already_present",
+      "elapsed_seconds": 1.48,
+      "list": "NAME        ID              SIZE      MODIFIED     \nqwen3:8b    500a1f067a9f    5.2 GB    17 hours ago    \n",
+      "show_excerpt": "# Modelfile generated by \"ollama show\"\n# To build a new Modelfile based on this, replace FROM with:\n# FROM qwen3:8b\n\nFROM /root/.ollama/models/blobs/sha256-a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f\nTEMPLATE \"\"\"\n{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}\n{{- if and $.IsThinkSet (eq $i $lastUserIdx) }}\n   {{- if $.Think -}}\n      {{- \" \"}}/think\n   {{- else -}}\n      {{- \" \"}}/no_think\n   {{- end -}}\n{{- end }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}\n{{- else if .ToolCalls }}<tool_call>\n{{ range .ToolCalls }}{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n{{ end }}</tool_call>\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n{{ if and $.IsThinkSet (not $.Think) -}}\n<think>\n\n</think>\n\n{{ end -}}\n{{ end }}\n{{- end }}\"\"\"\nPARAMETER repeat_penalty 1\nPARAMETER sto",
+      "expected_digest": "sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "digest_id_observed": true
+    },
+    "greenfield_invariants": {
+      "ok": true,
+      "stdout": "BEGIN\nDO\nROLLBACK\n",
+      "stderr": ""
+    },
+    "http_n8n": {
+      "url": "http://127.0.0.1:5779/healthz",
+      "status": 200,
+      "ok": true,
+      "body_excerpt": "{\"status\":\"ok\"}"
+    },
+    "http_dashboard": {
+      "url": "http://127.0.0.1:5790/healthz",
+      "status": 200,
+      "ok": true,
+      "body_excerpt": "{\"status\":\"ready\"}"
+    },
+    "http_espocrm": {
+      "url": "http://127.0.0.1:5780/",
+      "status": 200,
+      "ok": true,
+      "body_excerpt": "<!doctype html>\r\n<html>\r\n    <head>\r\n        <title>EspoCRM</title>\r\n        <script type=\"application/json\" data-name=\"loader-params\">{\"basePath\":\"\",\"cacheTimestamp\":1796391633,\"internalModuleList\":[\"crm\"],\"transpiledModuleList\":[\"crm\"],\"libsConfig\":{\"jquery\":{\"exposeAs\":\"$\"},\"backbone\":{\"exportsTo\":\"window\",\"exportsAs\":\"Backbone\"},\"bullbone\":{\"exposeAs\":\"Bull\"},\"handlebars\":{\"exposeAs\":\"Handlebars\"},\"underscore\":{\"exposeAs\":\"_\"},\"marked\":[],\"dompurify\":{\"exposeAs\":\"DOMPurify\"},\"js-base64\":{\"ex"
+    },
+    "native_smoke": {
+      "workflow_id": "NxOpsPh7ADoc",
+      "method": "compose run --entrypoint n8n execute (greenfield only temporarily stopped)",
+      "exit_code": 0,
+      "stdout_tail": "\",\n                        \"text\": \"Tax: 54.00\\nDiscounts: 4.00\\nTotal amount: 350.00\",\n                        \"page_count\": 1,\n                        \"error_code\": null,\n                        \"language\": \"eng\",\n                        \"dpi\": 220\n                      }\n                    },\n                    \"binary\": {\n                      \"data\": {\n                        \"mimeType\": \"application/pdf\",\n                        \"fileType\": \"pdf\",\n                        \"fileExtension\": \"pdf\",\n                        \"data\": \"filesystem-v2\",\n                        \"directory\": \"/opt/nexus-ops/test-fixtures/phase-4a\",\n                        \"fileName\": \"scanned-invoice.pdf\",\n                        \"id\": \"filesystem-v2:workflows/NxOpsPh7ADoc/executions/1/binary_data/906f6e03-f7f9-4809-a8a3-6b74eed996cc\",\n                        \"fileSize\": \"126 kB\",\n                        \"bytes\": 126119\n                      }\n                    },\n                    \"pairedItem\": {\n                      \"item\": 0\n                    }\n                  }\n                ]\n              ]\n            }\n          }\n        ],\n        \"Assert Sanitized Release Evidence\": [\n          {\n            \"startTime\": 1796395049595,\n            \"executionIndex\": 4,\n            \"source\": [\n              {\n                \"previousNode\": \"Run Bounded OCR\",\n                \"previousNodeOutput\": 0,\n                \"previousNodeRun\": 0\n              }\n            ],\n            \"hints\": [],\n            \"executionTime\": 26,\n            \"executionStatus\": \"success\",\n            \"data\": {\n              \"main\": [\n                [\n                  {\n                    \"json\": {\n                      \"integrity\": \"valid\",\n                      \"guard_pages\": 1,\n                      \"ocr_pages\": 1,\n                      \"ocr\": \"succeeded\",\n                      \"text_present\": true\n                    },\n                    \"pairedItem\": {\n                      \"item\": 0\n                    }\n                  }\n                ]\n              ]\n            }\n          }\n        ]\n      },\n      \"lastNodeExecuted\": \"Assert Sanitized Release Evidence\"\n    },\n    \"executionData\": {\n      \"contextData\": {},\n      \"nodeExecutionStack\": [],\n      \"metadata\": {},\n      \"waitingExecution\": {},\n      \"waitingExecutionSource\": {},\n      \"runtimeData\": {\n        \"version\": 1,\n        \"establishedAt\": 1796395048614,\n        \"source\": \"cli\",\n        \"triggerNode\": {\n          \"name\": \"Manual Release Document Check\",\n          \"type\": \"n8n-nodes-base.manualTrigger\"\n        }\n      }\n    },\n    \"binaryDataAccess\": [\n      \"filesystem-v2:workflows/NxOpsPh7ADoc/executions/1/binary_data/906f6e03-f7f9-4809-a8a3-6b74eed996cc\"\n    ],\n    \"resumeToken\": \"0cf4f038f6c880b852ffe54b31a7f5091cb44d2028ebfb7df73aeeb7ba3abf83\"\n  },\n  \"mode\": \"cli\",\n  \"startedAt\": \"2026-12-04T14:37:28.612Z\",\n  \"stoppedAt\": \"2026-12-04T14:37:29.622Z\",\n  \"storedAt\": \"db\",\n  \"status\": \"success\",\n  \"finished\": true\n}\n",
+      "stderr_tail": " Container nexus-ops-9b-greenfield-n8n-run-be12847ff184 Creating \n Container nexus-ops-9b-greenfield-n8n-run-be12847ff184 Created \n",
+      "ok": true,
+      "n8n_health_after": "healthy"
+    },
+    "cpu_feasibility": {
+      "model": "qwen3:8b",
+      "mode": "cpu_one_off_container",
+      "total_probe_seconds": 170.87,
+      "first_generate": {
+        "seconds": 18.82,
+        "exit_code": 0,
+        "stdout_tail": "s me to reply with exactly \"OK\". Let me make sure I understand the request correctly. They specified that the response should be exactly \"OK\" without any additional text. I need to check if there are any hidden instructions or if they want a different kind of response. Since the query is straightforward, I should just output \"OK\" as instructed. No need for any extra explanations or formatting. Let me confirm once more to avoid any mistakes. Yep, the answer is simply \"OK\".\n...done thinking.\n\nOK\n\n",
+        "timed_out": false
+      },
+      "warm_generate": {
+        "seconds": 150.6,
+        "exit_code": 0,
+        "stdout_tail": "eems redundant. \n\nAlternatively, maybe \"accounting\" since invoices are part of accounting. \n\nBut I think the best answer here is \"expense\" or \"supplies.\" Wait, the user might be looking for a classification in a specific context, like a company's expense categories. If so, \"office supplies\" is the category, but the user wants one word. So \"supplies\" would be the answer. \n\nYes, I think that's it. The invoice is for office supplies, so the classification is \"supplies.\"\n...done thinking.\n\nExpense\n\n",
+        "timed_out": false
+      },
+      "docker_stats": "5.776GiB / 13.65GiB\t42.31%",
+      "practical": false,
+      "note": "Same qwen3:8b weights; no smaller model substitution. 180s generate timeout."
+    },
+    "baseline_after": {
+      "kind": "operational_baseline",
+      "mode": "read_only",
+      "compose_project": "nexus-ops",
+      "containers": [
+        "nexus-ops-dashboard-1\tUp 3 hours (healthy)\t127.0.0.1:5690->8000/tcp",
+        "nexus-ops-espocrm-1\tUp 3 hours (healthy)\t127.0.0.1:5680->80/tcp",
+        "nexus-ops-n8n-1\tUp 3 hours (healthy)\t127.0.0.1:5679->5678/tcp",
+        "nexus-ops-postgres-1\tUp 3 hours (healthy)\t5432/tcp",
+        "nexus-ops-ollama-1\tUp 3 hours (healthy)\t11434/tcp",
+        "nexus-ops-espocrm-daemon-1\tUp 3 hours (healthy)\t80/tcp",
+        "nexus-ops-espocrm-db-1\tUp 3 hours (healthy)\t3306/tcp"
+      ],
+      "volumes": [
+        "nexus-ops-espocrm-custom",
+        "nexus-ops-espocrm-custom-client",
+        "nexus-ops-espocrm-data",
+        "nexus-ops-espocrm-db-data",
+        "nexus-ops-n8n-data",
+        "nexus-ops-ollama-models",
+        "nexus-ops-postgres-data"
+      ],
+      "networks": [
+        "nexus-ops-espocrm-frontend",
+        "nexus-ops-espocrm-internal",
+        "nexus-ops_default"
+      ],
+      "captured_at": "2026-12-04T14:35:15.409331+00:00"
+    }
+  },
+  "manual_steps": [
+    "Resumed against running greenfield containers",
+    "Resumed against running greenfield containers"
+  ],
+  "ok": true,
+  "operational_volumes_unchanged": true,
+  "duration_seconds": 239.73,
+  "finished_at": "2026-12-04T14:35:15.409724+00:00",
+  "native_smoke_note": "CLI execute requires temporary stop of greenfield n8n main process; operational n8n untouched.",
+  "model_seed_note": "Greenfield ollama volume seeded by read-only copy from operational nexus-ops-ollama-models after pull stalled; digest id 500a1f067a9f confirmed; operational volume not modified.",
+  "linux_script_exercise": "WSL bash unavailable on host (execvpe /bin/bash failed). Linux-first scripts shipped; portable Python IQ path exercised on Windows Docker."
+}

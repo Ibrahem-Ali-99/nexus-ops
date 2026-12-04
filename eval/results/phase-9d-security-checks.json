@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "severity": {
+    "critical_findings_block": "secret_marker or personal_mail hits fail the job",
+    "high": "dependency/container scanners are advisory unless CRITICAL CVE policy is configured",
+    "container_scan": "Trivy in CI is advisory; CRITICAL findings are surfaced in job summary and artifacts, not silently dropped",
+    "exceptions": [
+      "Synthetic @example.invalid / @nexus-demo.lab fixture addresses",
+      "Documented CHANGE_ME_ placeholders in .env.example",
+      "home_path hits in packaging/audit helper scripts (documented, non-blocking)"
+    ]
+  },
+  "tree_scan": {
+    "scanned_files": 3471,
+    "critical": [],
+    "all_findings": [
+      {
+        "path": "scripts/audit-phase-8a-publication.py",
+        "types": [
+          "home_path"
+        ]
+      },
+      {
+        "path": "scripts/package-public-release.py",
+        "types": [
+          "home_path"
+        ]
+      },
+      {
+        "path": "scripts/verify-public-release.py",
+        "types": [
+          "home_path"
+        ]
+      },
+      {
+        "path": "tmp/final_publish_audit.py",
+        "types": [
+          "home_path"
+        ]
+      },
+      {
+        "path": "release/phase-9d-candidate/scripts/audit-phase-8a-publication.py",
+        "types": [
+          "home_path"
+        ]
+      },
+      {
+        "path": "release/phase-9d-candidate/scripts/package-public-release.py",
+        "types": [
+          "home_path"
+        ]
+      },
+      {
+        "path": "release/phase-9d-candidate/scripts/verify-public-release.py",
+        "types": [
+          "home_path"
+        ]
+      }
+    ]
+  },
+  "workflow_permissions": {
+    "ok": true,
+    "issues": []
+  },
+  "git_blob_audit": {
+    "ok": true,
+    "exit_code": 0,
+    "stdout_tail": "{\n  \"reachable_blobs\": 1477,\n  \"configured_secrets_checked\": 13,\n  \"findings\": [],\n  \"runtime\": {}\n}\n",
+    "stderr_tail": ""
+  },
+  "dependency_advisories": {
+    "npm_audit": {
+      "exit_code": 0,
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "advisory": true,
+      "policy": "advisory_recorded_not_auto_fail",
+      "stderr_tail": ""
+    },
+    "pip_audit": {
+      "ok": true,
+      "skipped": true,
+      "reason": "pip_audit_not_installed",
+      "policy": "advisory_install_in_ci_when_available"
+    }
+  },
+  "container_advisories": {
+    "source": "ci-verify.yml trivy job (when executed on GitHub)",
+    "local_status": "not_executed_in_this_script"
+  }
+}

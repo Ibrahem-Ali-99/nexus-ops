@@ -1,0 +1,277 @@
+name: CI Verify
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+# Least privilege: read contents; write only for job summaries/artifacts.
+permissions:
+  contents: read
+  actions: read
+  checks: write
+  pull-requests: read
+
+concurrency:
+  group: ci-verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Static validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Docker Compose plugin check
+        run: docker compose version
+      - name: Run static checks
+        run: python scripts/ci/run_static_checks.py
+      - name: Upload static results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-9d-static-checks
+          path: eval/results/phase-9d-static-checks.json
+
+  unit:
+    name: Unit and contract tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run unit checks
+        run: python scripts/ci/run_unit_checks.py
+      - name: Upload unit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-9d-unit-checks
+          path: eval/results/phase-9d-unit-checks.json
+
+  workflow-graph:
+    name: Workflow schema and dependency validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate workflow graph
+        run: python scripts/ci/validate_workflow_graph.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-9d-workflow-graph
+          path: eval/results/phase-9d-workflow-graph.json
+
+  dashboard:
+    name: Dashboard build and automated checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install, typecheck/build, and backend compile
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          # package.json build runs `tsc --noEmit && vite build` (automated TypeScript check)
+          npm run build
+          python -m py_compile server.py monitoring.py
+      - name: Advisory npm audit (recorded, non-blocking)
+        continue-on-error: true
+        run: |
+          mkdir -p ../eval/results
+          npm audit --json > ../eval/results/phase-9d-npm-audit.json || true
+          {
+            echo "## Dashboard npm audit (advisory)"
+            echo
+            echo "Findings are recorded as artifacts. Secret/PII policy remains the hard fail gate."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-9d-npm-audit
+          path: eval/results/phase-9d-npm-audit.json
+          if-no-files-found: ignore
+
+  security:
+    name: Secret and packaging security checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Optional pip-audit install
+        run: python -m pip install --quiet pip-audit || true
+      - name: Run security checks
+        run: python scripts/ci/run_security_checks.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-9d-security-checks
+          path: eval/results/phase-9d-security-checks.json
+
+  packaging:
+    name: Release packaging and sanitization
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build sanitized release candidate
+        run: python scripts/package_phase_9d_release.py
+      - name: Assert packaging result
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          p = Path("eval/results/phase-9d-release-candidate.json")
+          d = json.loads(p.read_text())
+          assert d.get("ok") is True, d
+          assert d.get("personal_mail_remaining_in_candidate") == [], d
+          print("packaging ok files=", d.get("file_count"))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-9d-release-candidate-manifest
+          path: |
+            eval/results/phase-9d-release-candidate.json
+            release/phase-9d-candidate/PHASE-9D-MANIFEST.json
+
+  docker-build:
+    name: Docker image build verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Build n8n image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.n8n
+          push: false
+          load: true
+          tags: nexus-ops-n8n:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Build EspoCRM image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.espocrm
+          push: false
+          load: true
+          tags: nexus-ops-espocrm:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Build dashboard image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./dashboard
+          file: dashboard/Dockerfile
+          push: false
+          load: true
+          tags: nexus-ops-dashboard:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Prepare Trivy output path
+        run: mkdir -p eval/results
+      - name: Advisory Trivy image scan (recorded, non-blocking)
+        continue-on-error: true
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: nexus-ops-dashboard:ci
+          format: json
+          output: eval/results/phase-9d-trivy-dashboard.json
+          severity: CRITICAL,HIGH
+          exit-code: "0"
+      - name: Surface Trivy summary
+        if: always()
+        run: |
+          {
+            echo "## Container vulnerability scan (advisory)"
+            echo
+            echo "Trivy scanned \`nexus-ops-dashboard:ci\` for CRITICAL/HIGH."
+            echo "Findings are artifacts — not silently suppressed. Secret/PII checks remain the hard fail gate."
+            echo "Paid GPU larger runners remain out of scope."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-9d-trivy-dashboard
+          path: eval/results/phase-9d-trivy-dashboard.json
+          if-no-files-found: ignore
+
+  acceptance-historical:
+    name: Acceptance historical evidence (not GitHub-hosted execution)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publish historical Phase 9C artifact summary
+        run: python scripts/ci/run_acceptance_ci.py --mode historical
+      - name: Job summary
+        run: |
+          {
+            echo "## Phase 9C acceptance provenance"
+            echo
+            echo "The committed \`eval/results/phase-9c-acceptance-results.json\` is **local greenfield historical evidence**."
+            echo "It is **not** a GitHub-hosted reproduction unless a \`full\` acceptance job has succeeded on GitHub."
+            echo
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("eval/results/phase-9c-acceptance-results.json")
+          if p.is_file():
+              d = json.loads(p.read_text())
+              s = d.get("summary", {})
+              print(f"- Correlation: `{d.get('correlation_id')}`")
+              print(f"- Total/passed/failed: {s.get('total')}/{s.get('passed')}/{s.get('failed')}")
+              print(f"- Full acceptance flag in artifact: {s.get('full_acceptance')}")
+          PY
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase-9c-acceptance-historical
+          path: |
+            eval/results/phase-9c-acceptance-results.json
+            eval/results/phase-9c-acceptance-junit.xml
+            eval/results/phase-9c-acceptance-report.html
+            eval/results/phase-9d-acceptance-ci.json

@@ -1,0 +1,69 @@
+name: CI Linux Installation Qualification
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "compose.ci-iq.yaml"
+      - "compose.greenfield-9b.yaml"
+      - "database/**"
+      - "scripts/**"
+      - "release/phase-9b-bootstrap/**"
+      - "Dockerfile.*"
+      - ".github/workflows/ci-linux-iq.yml"
+  pull_request:
+    paths:
+      - "compose.ci-iq.yaml"
+      - "database/**"
+      - "scripts/ci/**"
+      - "scripts/apply_nexus_ops_migrations_greenfield.py"
+      - "scripts/bootstrap_n8n_workflows.py"
+      - "Dockerfile.*"
+      - ".github/workflows/ci-linux-iq.yml"
+
+permissions:
+  contents: read
+  actions: read
+  checks: write
+
+concurrency:
+  group: ci-linux-iq-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-iq:
+    name: Clean Linux IQ (no reference model pull)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Resource note
+        run: |
+          {
+            echo "## Runner resources (GitHub-hosted)"
+            echo
+            echo "- Public \`ubuntu-latest\`: 4 vCPU / 16 GB RAM / 14 GB SSD (official GitHub docs)"
+            echo "- Standard public runners: free and unlimited; job hard limit 6 hours (this job capped at 120 minutes)"
+            echo "- Standard runners have **no NVIDIA GPU**; paid larger/GPU runners are out of scope"
+            echo "- Ollama / \`qwen3:8b\` pull: **excluded** (Class C / local reference hardware)"
+            echo "- Warm CPU inference previously measured ~151s and is not treated as interactive-capable"
+            echo "- Full IQ covers packaging, Postgres, migrations, invariants, bootstrap, n8n, EspoCRM, dashboard"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Free disk space for image builds
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true
+          df -h
+      - name: Run disposable Linux IQ (full; no --quick)
+        run: python scripts/ci/run_linux_iq.py
+      - name: Upload IQ results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-9d-linux-iq
+          path: |
+            eval/results/phase-9d-linux-iq.json
+            eval/results/phase-9d-release-candidate.json

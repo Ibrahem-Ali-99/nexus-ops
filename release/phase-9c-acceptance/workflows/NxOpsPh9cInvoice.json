@@ -1,0 +1,64 @@
+{
+  "id": "NxOpsPh9cInvoice",
+  "name": "NEXUS OPS | Phase 9C Invoice Fixture Feed",
+  "active": false,
+  "nodes": [
+    {
+      "id": "9c-inv-manual",
+      "name": "Manual Acceptance Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-520, 0],
+      "parameters": {}
+    },
+    {
+      "id": "9c-inv-set",
+      "name": "Invoice Fixture",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-300, 0],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"source\": \"phase9c-invoice\",\n  \"source_document_id\": \"phase9c-placeholder\",\n  \"file_name\": \"invoice.pdf\",\n  \"mime_type\": \"application/pdf\",\n  \"received_at\": \"2026-12-04T12:00:00Z\",\n  \"pdf_base64\": \"\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "9c-inv-exec",
+      "name": "Run Invoice Processing",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [-60, 0],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mQY0O3HhkFk2mtfG"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "source": "={{ $json.source }}",
+            "source_document_id": "={{ $json.source_document_id }}",
+            "file_name": "={{ $json.file_name }}",
+            "mime_type": "={{ $json.mime_type }}",
+            "received_at": "={{ $json.received_at }}",
+            "pdf_base64": "={{ $json.pdf_base64 }}"
+          }
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Manual Acceptance Trigger": {
+      "main": [[{ "node": "Invoice Fixture", "type": "main", "index": 0 }]]
+    },
+    "Invoice Fixture": {
+      "main": [[{ "node": "Run Invoice Processing", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "phase": "9C", "role": "acceptance_harness" }
+}

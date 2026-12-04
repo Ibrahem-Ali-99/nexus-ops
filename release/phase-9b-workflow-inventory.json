@@ -1,0 +1,51 @@
+{
+  "schema_version": "9b.1",
+  "phase": "9B",
+  "kind": "required_workflow_inventory",
+  "description": "Canonical 23-workflow set for greenfield bootstrap. Parity target matches verify-workflow-parity inactive+active operational set. Prefer latest phase export per id; sanitize personal mailboxes at import time.",
+  "inactive_by_default": [
+    "8Slynt5QWZyRplji",
+    "ewD5oN27OCwcmPAv",
+    "Pk4eQueT4LwS4ce7",
+    "NxOpsPh5D1CrmJob",
+    "NxOpsPh5C2SlaMon",
+    "NxOpsPh6C1Rec",
+    "NxOpsPh6C1Cb",
+    "NxOpsPh6C2Mon",
+    "NxOpsPh7ADoc"
+  ],
+  "active_candidates_remain_inactive_until_operator_action": true,
+  "external_publishers": [
+    "8Slynt5QWZyRplji",
+    "ewD5oN27OCwcmPAv",
+    "Pk4eQueT4LwS4ce7",
+    "NxOpsPh5D1CrmJob",
+    "NxOpsPh5C2SlaMon",
+    "NxOpsPh6C2Mon"
+  ],
+  "workflows": [
+    {"id": "d985mCyNw8uhthna", "name": "NEXUS OPS | Email Classification", "export": "workflows/nexus-ops-email-classification-phase-2.3b.json", "role": "core"},
+    {"id": "I724WXSqjLtgj8KI", "name": "NEXUS OPS | Email Intake", "export": "release/sanitized-exports/workflows/nexus-ops-email-intake-phase-5c-2.export.json", "role": "core"},
+    {"id": "Hej2pv2UknkRax4L", "name": "NEXUS OPS | Business Router", "export": "release/sanitized-exports/workflows/nexus-ops-business-router-phase-5c-2.export.json", "role": "core"},
+    {"id": "wLLm0dai2wxod7tN", "name": "NEXUS OPS | Sales Lead Processing", "export": "workflows/nexus-ops-sales-lead-processing-phase-5a.export.json", "role": "core"},
+    {"id": "NxOpsPh5C1Support", "name": "NEXUS OPS | Support Ticket Processing", "export": "release/sanitized-exports/workflows/nexus-ops-support-ticket-processing-phase-5c-2.export.json", "role": "core"},
+    {"id": "NxOpsPh5B3CrmSync", "name": "NEXUS OPS | CRM Synchronization", "export": "workflows/nexus-ops-crm-synchronization-phase-5b-3.export.json", "role": "core"},
+    {"id": "NxOpsPh52CaseSync", "name": "NEXUS OPS | Support Case Synchronization", "export": "workflows/nexus-ops-support-case-synchronization-phase-5c-2.export.json", "role": "core"},
+    {"id": "NxOpsPh5D1CrmRun", "name": "NEXUS OPS | Persisted CRM Orchestration", "export": "workflows/nexus-ops-persisted-crm-orchestration-phase-5d-1.export.json", "role": "core"},
+    {"id": "mQY0O3HhkFk2mtfG", "name": "NEXUS OPS | Invoice Processing", "export": "workflows/nexus-ops-invoice-processing-phase-4d.export.json", "role": "core"},
+    {"id": "tntfnKg7zFTg6mH7", "name": "NEXUS OPS | Invoice Reconciliation", "export": "workflows/nexus-ops-invoice-reconciliation-phase-4b.export.json", "role": "core", "note": "Exported for Phase 9B from operational graph; no prior repo export existed."},
+    {"id": "RliG6pts2IH7Dmjq", "name": "NEXUS OPS | Invoice Approval Integration", "export": "workflows/nexus-ops-invoice-approval-integration-phase-4d.export.json", "role": "core"},
+    {"id": "FCYxU2nBBba7BxZR", "name": "NEXUS OPS | Gmail Attachment Intake", "export": "workflows/nexus-ops-gmail-attachment-intake-phase-4d.export.json", "role": "core"},
+    {"id": "BAo8zWQICmtRR0P3", "name": "NEXUS OPS | Gmail Selective Attachment Retrieval", "export": "workflows/nexus-ops-gmail-selective-attachment-retrieval-phase-4d.export.json", "role": "core"},
+    {"id": "YXWPCtTCxg4HuJe1", "name": "NEXUS OPS | Telegram Approval Processing", "export": "workflows/nexus-ops-telegram-approval-processing-phase-3b.json", "role": "core"},
+    {"id": "8Slynt5QWZyRplji", "name": "NEXUS OPS | Gmail Ingestion", "export": "workflows/nexus-ops-gmail-ingestion-phase-5d-1.export.json", "role": "external_publisher", "must_remain_inactive": true},
+    {"id": "ewD5oN27OCwcmPAv", "name": "NEXUS OPS | Telegram Notification Dispatch", "export": "workflows/nexus-ops-telegram-notification-dispatch-phase-5d-1.export.json", "role": "external_publisher", "must_remain_inactive": true},
+    {"id": "Pk4eQueT4LwS4ce7", "name": "NEXUS OPS | Telegram Update Polling", "export": "workflows/nexus-ops-telegram-update-polling-phase-3b.json", "role": "external_publisher", "must_remain_inactive": true},
+    {"id": "NxOpsPh5D1CrmJob", "name": "NEXUS OPS | Controlled CRM Background Recovery", "export": "workflows/nexus-ops-controlled-crm-background-phase-5d-1.export.json", "role": "external_publisher", "must_remain_inactive": true},
+    {"id": "NxOpsPh5C2SlaMon", "name": "NEXUS OPS | Support SLA Monitoring", "export": "workflows/nexus-ops-support-sla-monitor-phase-5d-1.export.json", "role": "external_publisher", "must_remain_inactive": true},
+    {"id": "NxOpsPh6C1Rec", "name": "NEXUS OPS | Dashboard Scoped Recovery", "export": "workflows/nexus-ops-dashboard-scoped-recovery-phase-6c-1.export.json", "role": "ops_helper", "must_remain_inactive": true},
+    {"id": "NxOpsPh6C1Cb", "name": "NEXUS OPS | Phase 6C.1 Synthetic Callback Resolver", "export": "workflows/nexus-ops-phase-6c-1-synthetic-callback.export.json", "role": "ops_helper", "must_remain_inactive": true},
+    {"id": "NxOpsPh6C2Mon", "name": "NEXUS OPS | Internal Monitoring Evaluation", "export": "workflows/nexus-ops-internal-monitoring-phase-6c-2.export.json", "role": "external_publisher", "must_remain_inactive": true},
+    {"id": "NxOpsPh7ADoc", "name": "NEXUS OPS | Phase 7A Synthetic Document Verification", "export": "workflows/nexus-ops-phase-7a-document-verification.export.json", "role": "ops_helper", "must_remain_inactive": true}
+  ]
+}

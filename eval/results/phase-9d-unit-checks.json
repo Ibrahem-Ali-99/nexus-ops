@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "cmd": [
+        "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-m",
+        "unittest",
+        "tests.test_docker_resource_guard"
+      ],
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stderr_tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.021s\n\nOK\n"
+    },
+    {
+      "cmd": [
+        "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "D:\\NEXUS OPS\\tests\\phase-7b-4-commercial-calculator.py"
+      ],
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "",
+      "stderr_tail": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.010s\n\nOK\n"
+    },
+    {
+      "cmd": [
+        "node",
+        "--test",
+        "D:\\NEXUS OPS\\tests\\phase-7a-adapters.test.cjs"
+      ],
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "\u00e2\u0153\u201d Telegram polling accepts only its canonical credential endpoint and does not follow redirects (1.2781ms)\n\u00e2\u0153\u201d Document nodes reject invalid inputs through their normal validation path (0.9284ms)\n\u00e2\u201e\u00b9 tests 2\n\u00e2\u201e\u00b9 suites 0\n\u00e2\u201e\u00b9 pass 2\n\u00e2\u201e\u00b9 fail 0\n\u00e2\u201e\u00b9 cancelled 0\n\u00e2\u201e\u00b9 skipped 0\n\u00e2\u201e\u00b9 todo 0\n\u00e2\u201e\u00b9 duration_ms 53.2482\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": [
+        "node",
+        "--test",
+        "D:\\NEXUS OPS\\tests\\phase-7b-3a-untrusted-text.test.cjs"
+      ],
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "\u00e2\u0153\u201d detects sales-eval-094 phrasing (1.414ms)\n\u00e2\u0153\u201d detects capitalization, punctuation, and zero-width gaps (0.2537ms)\n\u00e2\u0153\u201d detects role and fake system frames (0.6301ms)\n\u00e2\u0153\u201d detects encoded ignore-instructions payload (0.1846ms)\n\u00e2\u0153\u201d detects invoice instruction footers from Phase 7B.3C (0.1279ms)\n\u00e2\u0153\u201d preserves legitimate instruction-like commercial wording (0.085ms)\n\u00e2\u201e\u00b9 tests 6\n\u00e2\u201e\u00b9 suites 0\n\u00e2\u201e\u00b9 pass 6\n\u00e2\u201e\u00b9 fail 0\n\u00e2\u201e\u00b9 cancelled 0\n\u00e2\u201e\u00b9 skipped 0\n\u00e2\u201e\u00b9 todo 0\n\u00e2\u201e\u00b9 duration_ms 49.6825\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": [
+        "node",
+        "--test",
+        "D:\\NEXUS OPS\\tests\\phase-7b-3d-support-priority.test.cjs"
+      ],
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "\u00e2\u0153\u201d access lockout maps to high priority (0.5263ms)\n\u00e2\u0153\u201d negated outage stays normal (0.0889ms)\n\u00e2\u201e\u00b9 tests 2\n\u00e2\u201e\u00b9 suites 0\n\u00e2\u201e\u00b9 pass 2\n\u00e2\u201e\u00b9 fail 0\n\u00e2\u201e\u00b9 cancelled 0\n\u00e2\u201e\u00b9 skipped 0\n\u00e2\u201e\u00b9 todo 0\n\u00e2\u201e\u00b9 duration_ms 42.8726\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": [
+        "node",
+        "--test",
+        "D:\\NEXUS OPS\\tests\\phase-7b-3c-1-invoice-trust.test.cjs"
+      ],
+      "ok": true,
+      "exit_code": 0,
+      "stdout_tail": "\u00e2\u0153\u201d Phase 7B.3C adversarial footers are detected (2.1596ms)\n\u00e2\u0153\u201d legitimate payment and shipping instructions stay clean (0.1348ms)\n\u00e2\u0153\u201d trust boundary forces review on detected instructions without implying approval (0.2102ms)\n\u00e2\u201e\u00b9 tests 3\n\u00e2\u201e\u00b9 suites 0\n\u00e2\u201e\u00b9 pass 3\n\u00e2\u201e\u00b9 fail 0\n\u00e2\u201e\u00b9 cancelled 0\n\u00e2\u201e\u00b9 skipped 0\n\u00e2\u201e\u00b9 todo 0\n\u00e2\u201e\u00b9 duration_ms 52.6589\n",
+      "stderr_tail": ""
+    }
+  ]
+}

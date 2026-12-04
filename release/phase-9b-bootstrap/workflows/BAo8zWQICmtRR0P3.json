@@ -1,0 +1,935 @@
+{
+  "id": "BAo8zWQICmtRR0P3",
+  "name": "NEXUS OPS | Gmail Selective Attachment Retrieval",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "description": "Dormant selective Gmail part retrieval with exact test-label gating, size/signature validation, and guarded invoice handoff.",
+  "nodes": [
+    {
+      "id": "731e6c98-f424-4b5f-a5ee-b287bffb0f5d",
+      "name": "Receive Gmail Attachment Retrieval Request",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1680,
+        0
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "gmail_message_id",
+              "type": "string"
+            },
+            {
+              "name": "gmail_thread_id",
+              "type": "string"
+            },
+            {
+              "name": "label_name",
+              "type": "string"
+            },
+            {
+              "name": "label_id",
+              "type": "string"
+            },
+            {
+              "name": "mock_mode",
+              "type": "boolean"
+            },
+            {
+              "name": "mock_message",
+              "type": "string"
+            },
+            {
+              "name": "correlation_id",
+              "type": "string"
+            },
+            {
+              "name": "received_at",
+              "type": "string"
+            },
+            {
+              "name": "max_bytes",
+              "type": "string"
+            },
+            {
+              "name": "max_attachments",
+              "type": "string"
+            },
+            {
+              "name": "pdf_base64",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c0551086-15f3-4136-8a8e-fc063ce2e132",
+      "name": "Normalize Selective Gmail Retrieval Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1440,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const input = $json || {};\nconst labelName = String(input.label_name || '').trim();\nconst messageId = String(input.gmail_message_id || '').trim();\nconst parsedMock = (() => { try { return typeof input.mock_message === 'string' ? JSON.parse(input.mock_message || '{}') : (input.mock_message || {}); } catch (_) { return {}; } })();\nreturn { json: { schema_version: '4E.1', gmail_message_id: messageId, gmail_thread_id: String(input.gmail_thread_id || ''), label_name: labelName, label_id: String(input.label_id || ''), label_allowed: labelName === 'NEXUS_OPS_TEST', mock_mode: input.mock_mode === true, mock_message: parsedMock, pdf_base64: String(input.pdf_base64 || ''), correlation_id: String(input.correlation_id || ('gmail:' + messageId)), received_at: String(input.received_at || new Date().toISOString()), max_bytes: Math.max(1, Number(input.max_bytes || 10485760)), max_attachments: Math.max(1, Math.min(10, Number(input.max_attachments || 10))) } };"
+      }
+    },
+    {
+      "id": "eca4df89-af4b-4b5c-b124-1391309a4acd",
+      "name": "Require Exact NEXUS_OPS_TEST Label",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -1260,
+        -220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.label_allowed }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "name": "filter.operator.true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "67dc0fa1-2f47-4839-9def-3b0055919ebe",
+      "name": "Route Mocked or Gmail Metadata",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -1200,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Normalize Selective Gmail Retrieval Request').item.json.mock_mode }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "name": "filter.operator.true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "19334f01-7ef0-4816-a467-ecb60fb7f739",
+      "name": "Extract Eligible Nested PDF Parts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -640,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const source = $('Normalize Selective Gmail Retrieval Request').item.json || {};\nif (!source.label_allowed) return [{ json: { should_retrieve: false, retrieval_action: 'rejected_label', retrieval_status: 'rejected', gmail_message_id: source.gmail_message_id, gmail_thread_id: source.gmail_thread_id, label_name: source.label_name, correlation_id: source.correlation_id } }];\nconst response = $input.first()?.json || {};\nconst apiError = response && typeof response === 'object' && (response.error || Number(response.statusCode || response.code) >= 400);\nif (apiError) return [{ json: { should_retrieve: false, retrieval_action: 'retrieval_failed', retrieval_status: 'failed', gmail_message_id: source.gmail_message_id, gmail_thread_id: source.gmail_thread_id, label_name: source.label_name, correlation_id: source.correlation_id, metadata: { reason: 'gmail_metadata_request_failed', provider_error: String(response.error?.status || response.error?.code || response.statusCode || response.code || 'provider_error').slice(0, 120) } } }];\nconst message = source.mock_mode ? (source.mock_message || {}) : (response.body || response);\nif (!source.mock_mode && message.id !== source.gmail_message_id) return [{ json: {\n  should_retrieve: false, retrieval_action: 'retrieval_failed', retrieval_status: 'failed',\n  gmail_message_id: source.gmail_message_id, gmail_thread_id: source.gmail_thread_id,\n  label_name: source.label_name, correlation_id: source.correlation_id,\n  metadata: { reason: 'gmail_metadata_message_mismatch' },\n} }];\nif (!source.mock_mode && (!Array.isArray(message.labelIds) || !message.labelIds.includes('Label_8285720738234938675'))) return [{ json: {\n  should_retrieve: false, retrieval_action: 'rejected_label', retrieval_status: 'rejected',\n  gmail_message_id: source.gmail_message_id, gmail_thread_id: source.gmail_thread_id,\n  label_name: source.label_name, correlation_id: source.correlation_id,\n  metadata: { reason: 'gmail_test_label_missing_on_message' },\n} }];\nif (!message || typeof message !== 'object' || !message.payload || typeof message.payload !== 'object') return [{ json: { should_retrieve: false, retrieval_action: 'retrieval_failed', retrieval_status: 'failed', gmail_message_id: source.gmail_message_id, gmail_thread_id: source.gmail_thread_id, label_name: source.label_name, correlation_id: source.correlation_id, metadata: { reason: 'gmail_metadata_missing_payload', attachment_discovery: 'unknown' } } }];\nconst parts = [];\nconst visit = (part, path) => { if (!part || typeof part !== 'object') return; const body = part.body && typeof part.body === 'object' ? part.body : {}; const name = String(part.filename || '').trim(); const mime = String(part.mimeType || '').trim().toLowerCase(); if (name || mime === 'application/pdf' || body.attachmentId || body.data) parts.push({ part, path }); if (Array.isArray(part.parts)) part.parts.forEach((child, index) => visit(child, path + '.' + index)); };\nvisit(message.payload || message, '0');\nconst output = []; let accepted = 0;\nfor (const entry of parts) {\n  const part = entry.part; const body = part.body && typeof part.body === 'object' ? part.body : {};\n  const name = String(part.filename || ''); const mime = String(part.mimeType || '').toLowerCase(); const declared = Number.isFinite(Number(body.size)) ? Number(body.size) : null;\n  const isPdf = mime === 'application/pdf' && /\\.pdf$/i.test(name);\n  const inline = typeof body.data === 'string' && body.data.length > 0;\n  const remoteId = String(body.attachmentId || (inline ? 'inline:' + entry.path + ':' + name : '')).trim();\n  if (!isPdf || accepted >= source.max_attachments) { output.push({ json: { should_retrieve: false, retrieval_action: 'skipped_unrelated', retrieval_status: 'skipped', gmail_message_id: source.gmail_message_id, gmail_thread_id: source.gmail_thread_id, label_name: source.label_name, provider_attachment_id: remoteId || null, file_name: name.slice(0, 512), claimed_mime_type: mime, declared_size_bytes: declared, correlation_id: source.correlation_id + ':part:' + entry.path, metadata: { reason: !isPdf ? 'not_pdf' : 'message_attachment_limit' } } }); continue; }\n  if (declared !== null && declared > source.max_bytes) { output.push({ json: { should_retrieve: false, retrieval_action: 'rejected_declared_size', retrieval_status: 'rejected', gmail_message_id: source.gmail_message_id, gmail_thread_id: source.gmail_thread_id, label_name: source.label_name, provider_attachment_id: remoteId || null, file_name: name.slice(0, 512), claimed_mime_type: mime, declared_size_bytes: declared, correlation_id: source.correlation_id + ':part:' + entry.path, metadata: { max_bytes: source.max_bytes } } }); continue; }\n  accepted += 1; output.push({ json: { should_retrieve: true, retrieval_action: inline ? 'inline_used' : 'candidate_accepted', retrieval_status: 'accepted', gmail_message_id: source.gmail_message_id, gmail_thread_id: source.gmail_thread_id, label_name: source.label_name, provider_attachment_id: remoteId, file_name: name.slice(0, 512), claimed_mime_type: mime, declared_size_bytes: declared, inline_data: inline ? body.data : null, mock_attachment_data: inline ? null : (source.mock_mode ? String(body.data || '') : null), correlation_id: source.correlation_id + ':part:' + entry.path, metadata: { part_path: entry.path, nested: entry.path.includes('.'), attachment_id_present: Boolean(body.attachmentId) } } });\n}\nreturn output.length ? output : [{ json: { should_retrieve: false, retrieval_action: 'metadata_inspected', retrieval_status: 'accepted', gmail_message_id: source.gmail_message_id, gmail_thread_id: source.gmail_thread_id, label_name: source.label_name, correlation_id: source.correlation_id, metadata: { reason: 'confirmed_no_eligible_pdf_parts', attachment_discovery: 'confirmed' } } }];"
+      }
+    },
+    {
+      "id": "38b45c0f-630f-4e41-a74d-9677f1e4dfe3",
+      "name": "Record Gmail Part Selection Telemetry",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -360,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT nexus_ops.record_gmail_attachment_retrieval_event($1::text,$2::text,$3::text,$4::text,$5::text,$6::text,$7::bigint,$8::text,$9::text,$10::text,$11::jsonb) AS retrieval_event_id;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $json.gmail_message_id, $json.gmail_thread_id, $json.label_name, $json.provider_attachment_id, $json.file_name, $json.claimed_mime_type, $json.declared_size_bytes, $json.retrieval_action, $json.retrieval_status, $json.correlation_id, JSON.stringify($json.metadata || {}) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "06042995-5d0e-4c1c-8825-8373291847d1",
+      "name": "Correlate Gmail Part Selection",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -220,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const source = $('Extract Eligible Nested PDF Parts').item.json || {}; return { json: { ...source, candidate_telemetry_recorded: Boolean($json.retrieval_event_id) } };"
+      }
+    },
+    {
+      "id": "5d2aede2-99f3-4051-bbca-153ba06c66f3",
+      "name": "Retrieve Only Accepted PDF Parts",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -100,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.should_retrieve }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "name": "filter.operator.true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "768449d5-9831-4514-92a4-6dc07e1460b6",
+      "name": "Use Inline Data When Present",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        140,
+        -120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ Boolean($(\"Correlate Gmail Part Selection\").item.json.inline_data) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "name": "filter.operator.true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "8e71995f-bfc0-4931-8dc5-a23dd26aa231",
+      "name": "Prepare Inline Gmail PDF Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        380,
+        -220
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "return { json: { ...$json, attachment_api_response: { data: $json.inline_data } } };"
+      }
+    },
+    {
+      "id": "dea2ebd8-f2a7-486f-a0a1-30154e1c1e10",
+      "name": "Decode and Validate Gmail Attachment Bytes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const source = $('Extract Eligible Nested PDF Parts').item.json || {};\nconst response = $json.attachment_api_response || $json || {}; const apiError = response && typeof response === 'object' && (response.error || Number(response.statusCode || response.code) >= 400); const encoded = String(response.data || '').replace(/-/g, '+').replace(/_/g, '/');\nlet buffer = null; try { buffer = encoded ? Buffer.from(encoded, 'base64') : null; } catch (_) { buffer = null; }\nconst maxBytes = Number($('Normalize Selective Gmail Retrieval Request').item.json.max_bytes || 10485760); const signature = buffer ? buffer.subarray(0, 5).toString('ascii') : '';\nconst valid = Boolean(!apiError && buffer && buffer.length > 0 && buffer.length <= maxBytes && signature === '%PDF-');\nconst status = valid ? 'retrieved' : (buffer && buffer.length > maxBytes ? 'rejected' : 'failed');\nreturn { json: { ...source, pdf_base64: valid ? buffer.toString('base64') : '', retrieval_status: status, retrieval_action: valid ? 'retrieved' : (status === 'rejected' ? 'rejected_signature' : 'retrieval_failed'), decoded_size_bytes: buffer ? buffer.length : 0, signature_status: signature === '%PDF-' ? 'valid' : 'invalid', retrieval_metadata: { max_bytes: maxBytes, signature, api_data_present: Boolean(encoded), api_error: apiError ? String(response.error?.status || response.error?.code || response.statusCode || response.code || 'provider_error').slice(0, 120) : null } }, ...(valid ? { binary: { data: { data: buffer.toString('base64'), fileName: source.file_name, mimeType: 'application/pdf' } } } : {}) };"
+      }
+    },
+    {
+      "id": "211a3451-202c-4215-add1-cd8abe4a403f",
+      "name": "Record Gmail Retrieval Result",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1160,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT nexus_ops.record_gmail_attachment_retrieval_event($1::text,$2::text,$3::text,$4::text,$5::text,$6::text,$7::bigint,$8::text,$9::text,$10::text,$11::jsonb) AS retrieval_event_id;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Decode and Validate Gmail Attachment Bytes\").item.json.gmail_message_id, $(\"Decode and Validate Gmail Attachment Bytes\").item.json.gmail_thread_id, $(\"Decode and Validate Gmail Attachment Bytes\").item.json.label_name, $(\"Decode and Validate Gmail Attachment Bytes\").item.json.provider_attachment_id, $(\"Decode and Validate Gmail Attachment Bytes\").item.json.file_name, $(\"Decode and Validate Gmail Attachment Bytes\").item.json.claimed_mime_type, $(\"Decode and Validate Gmail Attachment Bytes\").item.json.decoded_size_bytes, $(\"Decode and Validate Gmail Attachment Bytes\").item.json.retrieval_action, $(\"Decode and Validate Gmail Attachment Bytes\").item.json.retrieval_status === \"retrieved\" ? \"accepted\" : ($(\"Decode and Validate Gmail Attachment Bytes\").item.json.retrieval_status === \"rejected\" ? \"rejected\" : \"failed\"), $(\"Decode and Validate Gmail Attachment Bytes\").item.json.correlation_id, JSON.stringify($(\"Decode and Validate Gmail Attachment Bytes\").item.json.retrieval_metadata || {}) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "db613a67-eb55-492f-ad51-bf175b7fbc30",
+      "name": "Route Validated Retrieved PDF",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1420,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $(\"Decode and Validate Gmail Attachment Bytes\").item.json.retrieval_status }}",
+              "rightValue": "retrieved",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "08bebfd2-a919-423b-8976-540c63119699",
+      "name": "Run Existing Gmail Attachment Intake",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        1680,
+        -120
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "FCYxU2nBBba7BxZR"
+        },
+        "mode": "each",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "gmail_message_id": "={{ $('Decode and Validate Gmail Attachment Bytes').item.json.gmail_message_id }}",
+            "gmail_thread_id": "={{ $('Decode and Validate Gmail Attachment Bytes').item.json.gmail_thread_id }}",
+            "label_name": "={{ $('Decode and Validate Gmail Attachment Bytes').item.json.label_name }}",
+            "provider_attachment_id": "={{ $('Decode and Validate Gmail Attachment Bytes').item.json.provider_attachment_id }}",
+            "file_name": "={{ $('Decode and Validate Gmail Attachment Bytes').item.json.file_name }}",
+            "claimed_mime_type": "={{ $('Decode and Validate Gmail Attachment Bytes').item.json.claimed_mime_type }}",
+            "correlation_id": "={{ $('Decode and Validate Gmail Attachment Bytes').item.json.correlation_id }}",
+            "received_at": "={{ $('Normalize Selective Gmail Retrieval Request').item.json.received_at }}",
+            "max_bytes": "={{ String($('Normalize Selective Gmail Retrieval Request').item.json.max_bytes) }}",
+            "max_pages": "20",
+            "pdf_base64": "={{ $('Decode and Validate Gmail Attachment Bytes').item.json.pdf_base64 }}"
+          },
+          "schema": [
+            {
+              "id": "gmail_message_id",
+              "displayName": "gmail_message_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "gmail_thread_id",
+              "displayName": "gmail_thread_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "label_name",
+              "displayName": "label_name",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "provider_attachment_id",
+              "displayName": "provider_attachment_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "file_name",
+              "displayName": "file_name",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "claimed_mime_type",
+              "displayName": "claimed_mime_type",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "correlation_id",
+              "displayName": "correlation_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "max_bytes",
+              "displayName": "max_bytes",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "max_pages",
+              "displayName": "max_pages",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "pdf_base64",
+              "displayName": "pdf_base64",
+              "required": true,
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "886a2cfc-9d2a-466f-8583-b8c5f9fab412",
+      "name": "Format Rejected Gmail Retrieval",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        180
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const source = $('Decode and Validate Gmail Attachment Bytes').item.json || {}; return { json: { schema_version: '4D', result: source.retrieval_action || 'retrieval_failed', gmail_message_id: source.gmail_message_id, provider_attachment_id: source.provider_attachment_id, correlation_id: source.correlation_id, decoded_size_bytes: source.decoded_size_bytes || 0, no_external_action: true } };"
+      }
+    },
+    {
+      "id": "568296fb-92a7-469d-bf58-463dc1a8b91c",
+      "name": "Route Mock or Gmail Attachment API",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        380,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Normalize Selective Gmail Retrieval Request').item.json.mock_mode }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "name": "filter.operator.true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "35ab57fa-4df4-4151-b3e3-892f200c4d0c",
+      "name": "Format Skipped Gmail Part",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "return { json: { schema_version: '4D', result: $json.retrieval_action || 'skipped_unrelated', gmail_message_id: $json.gmail_message_id, provider_attachment_id: $json.provider_attachment_id || null, correlation_id: $json.correlation_id, attachment_present: Boolean($json.file_name || ($json.provider_attachment_id && !['text/plain', 'text/html'].includes($json.claimed_mime_type))), no_external_action: true } };"
+      }
+    },
+    {
+      "id": "3a16ae5b-b81b-4684-bc64-a05ad10eb285",
+      "name": "Reject Non-Test Gmail Label",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -960,
+        -300
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "return { json: { schema_version: '4D', result: 'rejected_label', gmail_message_id: $json.gmail_message_id, correlation_id: $json.correlation_id, no_external_action: true } };"
+      }
+    },
+    {
+      "id": "50e8a9c1-c221-4b51-8ee3-ce4fb4e54bdf",
+      "name": "Use Mock Gmail users.messages.get Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -960,
+        -120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "return { json: $('Normalize Selective Gmail Retrieval Request').item.json.mock_message || {} };"
+      }
+    },
+    {
+      "id": "58dc893c-c4bb-46fd-885f-99c7382ff580",
+      "name": "Get Gmail Message Metadata (users.messages.get)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -960,
+        120
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://gmail.googleapis.com/gmail/v1/users/me/messages/' + $('Normalize Selective Gmail Retrieval Request').item.json.gmail_message_id + '?format=full' }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "options": {
+          "response": {
+            "responseFormat": "json",
+            "fullResponse": false,
+            "neverError": true
+          }
+        },
+        "timeout": 15000
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2yEULJ1Uj29qXZyD",
+          "name": "NEXUS OPS Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "id": "4766b427-e56f-49b5-b0c4-b008e87ab2b8",
+      "name": "Use Mock Gmail users.messages.attachments.get Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        620,
+        -20
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "return { json: { ...$json, attachment_api_response: { data: $json.mock_attachment_data || $json.inline_data || $('Normalize Selective Gmail Retrieval Request').item.json.pdf_base64 || '' } } };"
+      }
+    },
+    {
+      "id": "80ec4166-e4d4-46b9-916b-49dab98adc55",
+      "name": "Get Gmail Attachment Part (users.messages.attachments.get)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        620,
+        220
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://gmail.googleapis.com/gmail/v1/users/me/messages/' + $json.gmail_message_id + '/attachments/' + $json.provider_attachment_id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "options": {
+          "response": {
+            "responseFormat": "json",
+            "fullResponse": false,
+            "neverError": true
+          }
+        },
+        "timeout": 15000
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2yEULJ1Uj29qXZyD",
+          "name": "NEXUS OPS Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "id": "8b2188bb-4da9-495e-acd4-a8f48a7ee21b",
+      "name": "Finalize Gmail Retrieval Event Envelope",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1940,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const value = $json || {}; return { json: { ...value, schema_version: value.schema_version || '4E.1', event_envelope: { gmail_message_id: value.gmail_message_id || null, provider_attachment_id: value.provider_attachment_id || null, correlation_id: value.correlation_id || null, processing_outcome: value.result || value.retrieval_action || value.retrieval_status || 'unknown', durability_status: value.no_external_action === true ? 'recorded' : 'unknown' }, no_external_action: true } };"
+      }
+    }
+  ],
+  "connections": {
+    "Receive Gmail Attachment Retrieval Request": {
+      "main": [
+        [
+          {
+            "node": "Normalize Selective Gmail Retrieval Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Selective Gmail Retrieval Request": {
+      "main": [
+        [
+          {
+            "node": "Require Exact NEXUS_OPS_TEST Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require Exact NEXUS_OPS_TEST Label": {
+      "main": [
+        [
+          {
+            "node": "Route Mocked or Gmail Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject Non-Test Gmail Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Eligible Nested PDF Parts": {
+      "main": [
+        [
+          {
+            "node": "Record Gmail Part Selection Telemetry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Gmail Part Selection Telemetry": {
+      "main": [
+        [
+          {
+            "node": "Correlate Gmail Part Selection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Correlate Gmail Part Selection": {
+      "main": [
+        [
+          {
+            "node": "Retrieve Only Accepted PDF Parts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve Only Accepted PDF Parts": {
+      "main": [
+        [
+          {
+            "node": "Use Inline Data When Present",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Skipped Gmail Part",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use Inline Data When Present": {
+      "main": [
+        [
+          {
+            "node": "Prepare Inline Gmail PDF Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Route Mock or Gmail Attachment API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Inline Gmail PDF Data": {
+      "main": [
+        [
+          {
+            "node": "Decode and Validate Gmail Attachment Bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decode and Validate Gmail Attachment Bytes": {
+      "main": [
+        [
+          {
+            "node": "Record Gmail Retrieval Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Gmail Retrieval Result": {
+      "main": [
+        [
+          {
+            "node": "Route Validated Retrieved PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Validated Retrieved PDF": {
+      "main": [
+        [
+          {
+            "node": "Run Existing Gmail Attachment Intake",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Rejected Gmail Retrieval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Mocked or Gmail Metadata": {
+      "main": [
+        [
+          {
+            "node": "Use Mock Gmail users.messages.get Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Gmail Message Metadata (users.messages.get)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use Mock Gmail users.messages.get Response": {
+      "main": [
+        [
+          {
+            "node": "Extract Eligible Nested PDF Parts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Gmail Message Metadata (users.messages.get)": {
+      "main": [
+        [
+          {
+            "node": "Extract Eligible Nested PDF Parts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Mock or Gmail Attachment API": {
+      "main": [
+        [
+          {
+            "node": "Use Mock Gmail users.messages.attachments.get Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Gmail Attachment Part (users.messages.attachments.get)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use Mock Gmail users.messages.attachments.get Response": {
+      "main": [
+        [
+          {
+            "node": "Decode and Validate Gmail Attachment Bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Gmail Attachment Part (users.messages.attachments.get)": {
+      "main": [
+        [
+          {
+            "node": "Decode and Validate Gmail Attachment Bytes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Skipped Gmail Part": {
+      "main": [
+        [
+          {
+            "node": "Finalize Gmail Retrieval Event Envelope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Rejected Gmail Retrieval": {
+      "main": [
+        [
+          {
+            "node": "Finalize Gmail Retrieval Event Envelope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Existing Gmail Attachment Intake": {
+      "main": [
+        [
+          {
+            "node": "Finalize Gmail Retrieval Event Envelope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

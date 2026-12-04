@@ -1,0 +1,9 @@
+{
+  "message_id": "phase9c-uncertain-{{CORR}}",
+  "sender": "mystery@example.invalid",
+  "subject": "Quick question",
+  "body": "Hi, just checking in about the thing we discussed. Can you update me?",
+  "received_at": "2026-12-04T12:10:00Z",
+  "has_attachments": false,
+  "source": "phase9c-synthetic"
+}

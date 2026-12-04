@@ -1,0 +1,61 @@
+{
+  "id": "NxOpsPh9cRecon",
+  "name": "NEXUS OPS | Phase 9C Reconciliation Fixture Feed",
+  "active": false,
+  "nodes": [
+    {
+      "id": "9c-recon-manual",
+      "name": "Manual Acceptance Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-600, 0],
+      "parameters": {}
+    },
+    {
+      "id": "9c-recon-set",
+      "name": "Recon Fixture",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-380, 0],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"invoice_id\": 1,\n  \"correlation_id\": \"phase-9c-recon\",\n  \"tolerance\": {}\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "9c-recon-exec",
+      "name": "Run Invoice Reconciliation",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [-140, 0],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "tntfnKg7zFTg6mH7"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "invoice_id": "={{ $json.invoice_id }}",
+            "correlation_id": "={{ $json.correlation_id }}",
+            "tolerance_json": "={{ JSON.stringify($json.tolerance || {}) }}"
+          }
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Manual Acceptance Trigger": {
+      "main": [[{ "node": "Recon Fixture", "type": "main", "index": 0 }]]
+    },
+    "Recon Fixture": {
+      "main": [[{ "node": "Run Invoice Reconciliation", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "phase": "9C", "role": "acceptance_harness" }
+}

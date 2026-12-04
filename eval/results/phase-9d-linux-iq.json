@@ -1,0 +1,116 @@
+{
+  "phase": "9D",
+  "kind": "linux_installation_qualification",
+  "project": "nexus-ops-9d-ci",
+  "mode": "quick",
+  "generated_at": "2026-12-04T16:10:43.339564+00:00",
+  "ok": true,
+  "duration_s": 16.448938608169556,
+  "steps": [
+    {
+      "step": "init_env",
+      "ok": true,
+      "detail": "",
+      "duration_s": 0.05927252769470215
+    },
+    {
+      "step": "release_packaging",
+      "ok": true,
+      "detail": "files=568 personal_mail_remaining=[]",
+      "duration_s": 2.5690348148345947
+    },
+    {
+      "step": "compose_config",
+      "ok": true,
+      "detail": "",
+      "duration_s": 0.10037899017333984
+    },
+    {
+      "step": "postgres_up",
+      "ok": true,
+      "detail": "",
+      "duration_s": 0.45299196243286133
+    },
+    {
+      "step": "postgres_ready",
+      "ok": true,
+      "detail": "",
+      "duration_s": 0.19281244277954102
+    },
+    {
+      "step": "migrations",
+      "ok": true,
+      "detail": "very_intervals.sql (applied)\nskip 056_nexus_ops_phase_7a_retire_unscoped_claims.sql (applied)\nskip 057_nexus_ops_phase_7b_3a_untrusted_text_and_lease_reclaim.sql (applied)\nskip 058_nexus_ops_phase_7b_3a_claim_inquiry_reclaim_qualify.sql (applied)\nskip 059_nexus_ops_phase_7b_3c_1_invoice_trust_boundary.sql (applied)\ngreenfield migrations complete tip=59 applied=0 skipped=59 project=nexus-ops-9d-ci\n",
+      "duration_s": 10.796282291412354
+    },
+    {
+      "step": "greenfield_invariants",
+      "ok": true,
+      "detail": "",
+      "duration_s": 0.16973209381103516
+    },
+    {
+      "step": "workflow_bootstrap_prepare",
+      "ok": true,
+      "detail": "",
+      "duration_s": 0.2240288257598877
+    },
+    {
+      "step": "workflow_graph_validation",
+      "ok": true,
+      "detail": "",
+      "duration_s": 0.05080914497375488
+    },
+    {
+      "step": "bootstrap_idempotency_prepare",
+      "ok": true,
+      "detail": "",
+      "duration_s": 0.45343708992004395
+    },
+    {
+      "step": "n8n_health",
+      "ok": true,
+      "detail": "skipped (--quick)",
+      "duration_s": 0
+    },
+    {
+      "step": "espocrm_init",
+      "ok": true,
+      "detail": "skipped (--quick)",
+      "duration_s": 0
+    },
+    {
+      "step": "dashboard_availability",
+      "ok": true,
+      "detail": "skipped (--quick)",
+      "duration_s": 0
+    }
+  ],
+  "exact_commands": [
+    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\ci\\init_ci_env.py --force",
+    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\package_phase_9d_release.py",
+    "docker compose --project-name nexus-ops-9d-ci --env-file .env.9d-ci -f compose.ci-iq.yaml config --quiet",
+    "docker compose --project-name nexus-ops-9d-ci --env-file .env.9d-ci -f compose.ci-iq.yaml up -d postgres",
+    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\apply_nexus_ops_migrations_greenfield.py",
+    "psql phase-9d-ci-invariants.sql",
+    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\bootstrap_n8n_workflows.py prepare",
+    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\ci\\validate_workflow_graph.py",
+    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\bootstrap_n8n_workflows.py prepare",
+    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\bootstrap_n8n_workflows.py prepare"
+  ],
+  "docker_system_df": "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\nImages          590       63        162.9GB   120.9GB (74%)\nContainers      133       52        21.28GB   20.83GB (97%)\nLocal Volumes   231       116       270.8GB   27.92GB (10%)\nBuild Cache     632       18        54.74GB   18.63GB\n",
+  "inference": {
+    "ollama_started": false,
+    "reference_model_pulled": false,
+    "classification": "deferred_class_C_gpu_or_local_reference_hardware"
+  },
+  "operational_preservation": {
+    "operational_volumes_unchanged": true,
+    "note": "CI may create nexus-ops-9d-ci-* volumes; operational nexus-ops-* volumes must remain unchanged."
+  },
+  "resource_notes": {
+    "runner_expectation": "GitHub-hosted ubuntu-latest public: 4 vCPU / 16 GB / 14 GB SSD; job timeout bound 6h; free unlimited for public standard runners",
+    "model_pull_excluded": true,
+    "gpu": "not available on standard GitHub-hosted runners; larger GPU runners are paid and out of scope"
+  }
+}

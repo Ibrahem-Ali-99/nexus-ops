@@ -1,0 +1,9 @@
+{
+  "message_id": "phase9c-sales-insuff-{{CORR}}",
+  "sender": "vague@example.invalid",
+  "subject": "Interested",
+  "body": "Maybe later.",
+  "received_at": "2026-12-04T12:30:00Z",
+  "has_attachments": false,
+  "source": "phase9c-synthetic"
+}

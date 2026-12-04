@@ -1,0 +1,93 @@
+name: CI Acceptance Full (manual / Class C)
+
+# Full reference-model native acceptance is NOT run automatically on free runners.
+# Requires suitable hardware and explicit dispatch. Do not treat historical 44/44 as this job.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Acceptance mode"
+        required: true
+        default: logic
+        type: choice
+        options:
+          - infra
+          - logic
+          - full
+      confirm_hardware:
+        description: "Type CONFIRM if mode=full and reference model hardware is available"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+  checks: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      proceed: ${{ steps.check.outputs.proceed }}
+    steps:
+      - id: check
+        run: |
+          MODE="${{ inputs.mode }}"
+          CONFIRM="${{ inputs.confirm_hardware }}"
+          if [ "$MODE" = "full" ] && [ "$CONFIRM" != "CONFIRM" ]; then
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            echo "Refusing full mode without CONFIRM (reference-model hardware gate)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            echo "Proceeding with mode=$MODE. Provenance will be labeled github_hosted if this job runs the suite." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  acceptance:
+    needs: gate
+    if: needs.gate.outputs.proceed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Explain limitation on free runners
+        run: |
+          {
+            echo "## Full/native acceptance on free runners"
+            echo
+            echo "Free GitHub-hosted runners do not provide NVIDIA GPUs."
+            echo "Phase 9B measured ~151s warm CPU inference for \`qwen3:8b\` — not interactive-capable."
+            echo
+            echo "For \`full\` mode, this workflow expects an operator-provided suitable environment."
+            echo "On standard \`ubuntu-latest\`, prefer \`logic\` or \`infra\` modes, or keep using local greenfield evidence."
+            echo
+            echo "Controlled inference substitutes are **not** claimed equivalent to reference-model acceptance."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Skip automatic full stack on free runner
+        if: ${{ inputs.mode == 'full' }}
+        run: |
+          echo "Full reference-model acceptance is not auto-executed on ubuntu-latest without dedicated GPU infrastructure." >> "$GITHUB_STEP_SUMMARY"
+          echo "Recorded as deferred Class C. Historical Phase 9C evidence remains local unless reproduced elsewhere." >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: Run non-full acceptance against available stack
+        if: ${{ inputs.mode != 'full' }}
+        run: |
+          echo "Non-full modes require a live greenfield/CI stack. On a bare runner without stack, this step documents skip."
+          if [ ! -f .env.9b-greenfield ] && [ ! -f .env.9d-ci ]; then
+            echo "No disposable env present; emitting skip artifact."
+            python scripts/ci/run_acceptance_ci.py --mode historical
+            exit 0
+          fi
+          python scripts/ci/run_acceptance_ci.py --mode "${{ inputs.mode }}" --execution-class-label github_hosted
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase-9d-acceptance-dispatch
+          path: |
+            eval/results/phase-9d-acceptance-ci.json
+            eval/results/phase-9c-acceptance-results.json
+            eval/results/phase-9c-acceptance-junit.xml
+            eval/results/phase-9c-acceptance-report.html

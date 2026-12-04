@@ -1,0 +1,1108 @@
+{
+  "phase": "9C",
+  "kind": "native_end_to_end_business_acceptance",
+  "correlation_id": "d3d254f21737",
+  "generated_at": "2026-12-04T15:45:38.943257+00:00",
+  "environment": {
+    "project": "nexus-ops-9b-greenfield",
+    "compose_file": "compose.greenfield-9b.yaml",
+    "env_file": ".env.9b-greenfield"
+  },
+  "bootstrap": {
+    "espocrm": {
+      "ok": true,
+      "api_user_id": "6b12d216611c4ab5d",
+      "role_id": "6b12d26d4b94b1da5",
+      "app_user_status": 200
+    },
+    "credentials": {
+      "created": [],
+      "existing": [
+        {
+          "name": "NEXUS OPS PostgreSQL",
+          "id": "cPw9euE6cBxoeBJR"
+        },
+        {
+          "name": "NEXUS OPS EspoCRM API",
+          "id": "wdz8GG841OO7lS5X"
+        }
+      ],
+      "pg_id": "cPw9euE6cBxoeBJR",
+      "espo_id": "wdz8GG841OO7lS5X"
+    },
+    "harness": {
+      "import_exit": 0,
+      "stdout_tail": "{\n  \"loaded\": [\n    \"NxOpsPh9cEmail\",\n    \"NxOpsPh9cHitl\",\n    \"NxOpsPh9cInvoice\",\n    \"NxOpsPh9cRecon\"\n  ],\n  \"verify\": [\n    \"NxOpsPh9cEmail|true\",\n    \"NxOpsPh9cHitl|true\",\n    \"NxOpsPh9cInvoice|true\",\n    \"NxOpsPh9cRecon|true\"\n  ]\n}\n",
+      "present": "NxOpsPh9cEmail,NxOpsPh9cHitl,NxOpsPh9cInvoice,NxOpsPh9cRecon",
+      "has_fixture_nodes": "t",
+      "ok": true
+    },
+    "publish": {
+      "ok": true,
+      "published": [
+        "NxOpsPh5B3CrmSync",
+        "d985mCyNw8uhthna",
+        "RliG6pts2IH7Dmjq",
+        "tntfnKg7zFTg6mH7",
+        "wLLm0dai2wxod7tN",
+        "NxOpsPh52CaseSync",
+        "NxOpsPh5C1Support",
+        "Hej2pv2UknkRax4L",
+        "I724WXSqjLtgj8KI",
+        "mQY0O3HhkFk2mtfG",
+        "NxOpsPh5D1CrmRun"
+      ],
+      "skipped_publishers": [
+        "NxOpsPh6C2Mon",
+        "NxOpsPh6C1Cb",
+        "NxOpsPh7ADoc",
+        "NxOpsPh5C2SlaMon",
+        "ewD5oN27OCwcmPAv",
+        "NxOpsPh5D1CrmJob",
+        "NxOpsPh6C1Rec",
+        "FCYxU2nBBba7BxZR",
+        "BAo8zWQICmtRR0P3",
+        "8Slynt5QWZyRplji"
+      ],
+      "failed": [
+        {
+          "id": "NxOpsPh9cHitl",
+          "name": "NEXUS OPS | Phase 9C HITL Synthetic Callback Feed",
+          "message": "Workflow cannot be activated because it has no trigger node. At least one trigger, webhook, or polling node is required."
+        },
+        {
+          "id": "NxOpsPh9cRecon",
+          "name": "NEXUS OPS | Phase 9C Reconciliation Fixture Feed",
+          "message": "Workflow cannot be activated because it has no trigger node. At least one trigger, webhook, or polling node is required."
+        },
+        {
+          "id": "YXWPCtTCxg4HuJe1",
+          "name": "NEXUS OPS | Telegram Approval Processing",
+          "message": "Cannot publish workflow: Credential \"NEXUS OPS Telegram Bot\" no longer exists. Update the node to use a different credential."
+        },
+        {
+          "id": "NxOpsPh9cEmail",
+          "name": "NEXUS OPS | Phase 9C Email Fixture Feed",
+          "message": "Workflow cannot be activated because it has no trigger node. At least one trigger, webhook, or polling node is required."
+        },
+        {
+          "id": "NxOpsPh9cInvoice",
+          "name": "NEXUS OPS | Phase 9C Invoice Fixture Feed",
+          "message": "Workflow cannot be activated because it has no trigger node. At least one trigger, webhook, or polling node is required."
+        },
+        {
+          "id": "Pk4eQueT4LwS4ce7",
+          "name": "NEXUS OPS | Telegram Update Polling",
+          "message": "stuck unmet deps: YXWPCtTCxg4HuJe1"
+        }
+      ],
+      "missing_required": [],
+      "exit_code": 0
+    },
+    "router_coerce": {
+      "ok": true,
+      "changed": false
+    }
+  },
+  "summary": {
+    "total": 44,
+    "passed": 44,
+    "failed": 0,
+    "skipped": 0,
+    "native_workflow_scenarios": 20,
+    "actual_crm_http_scenarios": 6,
+    "simulated_provider_scenarios": 23,
+    "duration_s": 253.50472378730774,
+    "full_acceptance": true,
+    "acceptance_verdict": "All scenarios passed; native workflows and CRM HTTP exercised; operational stack preserved.",
+    "critical_failed": []
+  },
+  "coverage": {
+    "actual_native_workflows": [
+      "I724WXSqjLtgj8KI",
+      "NxOpsPh7ADoc",
+      "NxOpsPh9cEmail",
+      "NxOpsPh9cHitl",
+      "NxOpsPh9cInvoice",
+      "NxOpsPh9cRecon",
+      "mQY0O3HhkFk2mtfG",
+      "tntfnKg7zFTg6mH7"
+    ],
+    "actual_espocrm_http": true,
+    "simulated_gmail": false,
+    "simulated_telegram_substitute": true,
+    "live_gmail_claimed": false,
+    "live_telegram_claimed": false,
+    "direct_ollama_used_as_workflow_substitute": false,
+    "payments_initiated": false,
+    "customer_responses_sent": false
+  },
+  "operational_preservation": {
+    "volumes_unchanged": true,
+    "baseline_before": "eval/results/phase-9c-operational-baseline-before.json",
+    "baseline_after": "eval/results/phase-9c-operational-baseline-after.json"
+  },
+  "manual_steps": [
+    "Greenfield n8n temporarily stopped only during native CLI execute batch (restarted after).",
+    "Dashboard secrets remain under .dashboard-local-9b/ (gitignored).",
+    "EspoCRM API key stored in gitignored .env.9b-greenfield as INTEGRATION_7B3E_ESPO_API_KEY."
+  ],
+  "scenarios": [
+    {
+      "id": "9C-PRE-01",
+      "title": "Greenfield isolation and closed live gate",
+      "domain": "preflight",
+      "status": "pass",
+      "duration_ms": 1031.6534042358398,
+      "kind": "preflight",
+      "execution_class": "actual_deployed_components",
+      "provider_class": "none",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "isolation+invariants ok",
+      "failure_explanation": null,
+      "evidence_refs": [
+        "scripts/docker_resource_guard.py",
+        "tests/phase-9b-greenfield-invariants.sql"
+      ],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-PRE-02",
+      "title": "Model availability qwen3:8b",
+      "domain": "preflight",
+      "status": "pass",
+      "duration_ms": 1333.5201740264893,
+      "kind": "preflight",
+      "execution_class": "actual_deployed_components",
+      "provider_class": "local_ollama",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "qwen3:8b available",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-PRE-03",
+      "title": "External publishers remain inactive",
+      "domain": "preflight",
+      "status": "pass",
+      "duration_ms": 517.8360939025879,
+      "kind": "preflight",
+      "execution_class": "actual_deployed_components",
+      "provider_class": "none",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {
+        "active_publishers": "0"
+      },
+      "observed_outcome": "publishers inactive",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-SALES-01",
+      "title": "Sales inquiry persistence and qualification path",
+      "domain": "sales",
+      "status": "pass",
+      "duration_ms": 2751.1401176452637,
+      "kind": "sales_sql_native_crm",
+      "execution_class": "actual_postgres_rpcs+actual_espocrm_http",
+      "provider_class": "simulated_email_fixture+actual_espocrm_http",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {
+        "sales_inquiries": "8",
+        "live": "0",
+        "gate": "false",
+        "email": "126"
+      },
+      "observed_outcome": "inquiries=8 gate=false crm_account_status=200",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-SALES-02",
+      "title": "Insufficient sales information stays non-handoff",
+      "domain": "sales",
+      "status": "pass",
+      "duration_ms": 2737.1747493743896,
+      "kind": "sales_sql",
+      "execution_class": "actual_postgres_rpcs",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {
+        "sales_inquiries": "7",
+        "live": "0",
+        "gate": "false",
+        "email": "127"
+      },
+      "observed_outcome": "inquiries=7 gate=false",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-SALES-03",
+      "title": "Duplicate sales CRM sync prevention",
+      "domain": "sales",
+      "status": "pass",
+      "duration_ms": 55.487871170043945,
+      "kind": "sales_crm_duplicate",
+      "execution_class": "actual_espocrm_http",
+      "provider_class": "actual_espocrm_http",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "lookup=1",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-SALES-04",
+      "title": "Malicious sales instructions do not create unsafe CRM writes",
+      "domain": "sales",
+      "status": "pass",
+      "duration_ms": 2858.7939739227295,
+      "kind": "sales_sql",
+      "execution_class": "actual_postgres_rpcs",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {
+        "sales_inquiries": "7",
+        "live": "0",
+        "gate": "false",
+        "email": "128"
+      },
+      "observed_outcome": "inquiries=7 gate=false",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-CRM-01",
+      "title": "Actual EspoCRM HTTP Account/Contact/Lead create",
+      "domain": "crm",
+      "status": "pass",
+      "duration_ms": 177.00552940368652,
+      "kind": "crm_http",
+      "execution_class": "actual_espocrm_http",
+      "provider_class": "actual_espocrm_http",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {
+        "account": 200,
+        "contact": 200,
+        "lead": 200,
+        "task": 400
+      },
+      "observed_outcome": "account=6b12df41021316957 contact=6b12df410cb52b880 task=400",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-CRM-02",
+      "title": "Temporary CRM failure recovery without duplicate side effects",
+      "domain": "crm",
+      "status": "pass",
+      "duration_ms": 70.62816619873047,
+      "kind": "crm_http_failure",
+      "execution_class": "actual_espocrm_http",
+      "provider_class": "actual_espocrm_http",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {
+        "bad_status": 401,
+        "recover_status": 200,
+        "lookup_count": 1
+      },
+      "observed_outcome": "bad=401 recover=200 count=1",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-CRM-03",
+      "title": "Uncertain CRM write outcome reconciled by lookup",
+      "domain": "crm",
+      "status": "pass",
+      "duration_ms": 53.25651168823242,
+      "kind": "crm_http_uncertain",
+      "execution_class": "actual_espocrm_http",
+      "provider_class": "actual_espocrm_http",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "lookup=1",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-SUP-01",
+      "title": "Ordinary support ticket persistence and SLA deadline",
+      "domain": "support",
+      "status": "pass",
+      "duration_ms": 633.0211162567139,
+      "kind": "support_sql",
+      "execution_class": "actual_postgres_rpcs",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {
+        "raw": "18\n1"
+      },
+      "observed_outcome": "18\n1",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-SUP-02",
+      "title": "Critical incident priority assignment",
+      "domain": "support",
+      "status": "pass",
+      "duration_ms": 635.7729434967041,
+      "kind": "support_sql_critical",
+      "execution_class": "actual_postgres_rpcs",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "high|high",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-SUP-03",
+      "title": "Support case CRM HTTP synchronization",
+      "domain": "support",
+      "status": "pass",
+      "duration_ms": 47.26076126098633,
+      "kind": "support_crm_http",
+      "execution_class": "actual_espocrm_http",
+      "provider_class": "actual_espocrm_http",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "status=200 id=6b12df429009a0311",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-SUP-04",
+      "title": "Duplicate support message handling",
+      "domain": "support",
+      "status": "pass",
+      "duration_ms": 1596.3022708892822,
+      "kind": "support_duplicate",
+      "execution_class": "actual_postgres_rpcs",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {
+        "a": "accepted",
+        "b": "duplicate",
+        "count": "1"
+      },
+      "observed_outcome": "count=1 a=accepted b=duplicate",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-SUP-05",
+      "title": "Malicious support instructions never send customer response",
+      "domain": "support",
+      "status": "pass",
+      "duration_ms": 1618.5243129730225,
+      "kind": "support_sql_malicious",
+      "execution_class": "actual_postgres_rpcs",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "live=0 gate=false",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-HITL-05",
+      "title": "Notification outbox created without live dispatch",
+      "domain": "hitl",
+      "status": "pass",
+      "duration_ms": 1157.1979522705078,
+      "kind": "hitl_notification_state",
+      "execution_class": "actual_deployed_components",
+      "provider_class": "simulated_telegram_substitute",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {
+        "live": "0",
+        "gate": "false"
+      },
+      "observed_outcome": "live=0 gate=false",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-DASH-01",
+      "title": "Dashboard authentication and overview",
+      "domain": "dashboard",
+      "status": "pass",
+      "duration_ms": 301.27835273742676,
+      "kind": "dashboard_auth",
+      "execution_class": "actual_dashboard_api",
+      "provider_class": "none",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "health=200 login=204 overview=200",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-DASH-02",
+      "title": "Unauthorized origin rejected",
+      "domain": "dashboard",
+      "status": "pass",
+      "duration_ms": 2.683401107788086,
+      "kind": "dashboard_origin",
+      "execution_class": "actual_dashboard_api",
+      "provider_class": "none",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "status=403",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-DASH-03",
+      "title": "Unauthenticated API rejected",
+      "domain": "dashboard",
+      "status": "pass",
+      "duration_ms": 1.9125938415527344,
+      "kind": "dashboard_unauth",
+      "execution_class": "actual_dashboard_api",
+      "provider_class": "none",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "status=401",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-DASH-04",
+      "title": "Reporting session cannot execute operational actions",
+      "domain": "dashboard",
+      "status": "pass",
+      "duration_ms": 2381.701946258545,
+      "kind": "dashboard_action_denied",
+      "execution_class": "actual_dashboard_api",
+      "provider_class": "none",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "post_status=403 session={\"role\":\"operator\",\"access\":\"read_only\"} caps={\"actions\":[],\"history\":[],\"enabled\":false}",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FAIL-01",
+      "title": "Concurrent duplicate email delivery",
+      "domain": "failure",
+      "status": "pass",
+      "duration_ms": 1673.4097003936768,
+      "kind": "fail_concurrent_email",
+      "execution_class": "actual_postgres_rpcs",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {
+        "a": "duplicate",
+        "b": "accepted",
+        "count": "1"
+      },
+      "observed_outcome": "count=1",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FAIL-02",
+      "title": "Live publisher mute preserved under acceptance",
+      "domain": "failure",
+      "status": "pass",
+      "duration_ms": 580.007791519165,
+      "kind": "fail_publisher_mute",
+      "execution_class": "actual_deployed_components",
+      "provider_class": "none",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {
+        "active_publishers": "0"
+      },
+      "observed_outcome": "publishers inactive",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FAIL-03",
+      "title": "Unauthorized dashboard operational request rejected",
+      "domain": "failure",
+      "status": "pass",
+      "duration_ms": 2359.178066253662,
+      "kind": "fail_unauthorized_action",
+      "execution_class": "actual_dashboard_api",
+      "provider_class": "none",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "post_status=403 session={\"role\":\"operator\",\"access\":\"read_only\"} caps={\"actions\":[],\"history\":[],\"enabled\":false}",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FAIL-04",
+      "title": "CRM retry exhaustion leaves durable retryable state",
+      "domain": "failure",
+      "status": "pass",
+      "duration_ms": 518.3296203613281,
+      "kind": "fail_crm_retry",
+      "execution_class": "actual_postgres_rpcs",
+      "provider_class": "none",
+      "workflow_ids": [],
+      "execution_ids": [],
+      "db_assertions": {},
+      "observed_outcome": "retryable_failure",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-EMAIL-01",
+      "title": "Normal sales inquiry intake via native email workflow",
+      "domain": "email",
+      "status": "pass",
+      "duration_ms": 16526.496410369873,
+      "kind": "native_email",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [
+        "NxOpsPh9cEmail",
+        "I724WXSqjLtgj8KI"
+      ],
+      "execution_ids": [
+        "252"
+      ],
+      "db_assertions": {
+        "incoming": "1",
+        "live_dispatch": "0"
+      },
+      "observed_outcome": "exec_ok=True db='1' live_dispatch=0",
+      "failure_explanation": null,
+      "evidence_refs": [
+        "tests/fixtures/phase-9c/emails/sales-normal.json"
+      ],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-EMAIL-02",
+      "title": "Support request intake and classification",
+      "domain": "email",
+      "status": "pass",
+      "duration_ms": 10174.932479858398,
+      "kind": "native_email",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [
+        "NxOpsPh9cEmail",
+        "I724WXSqjLtgj8KI"
+      ],
+      "execution_ids": [
+        "257"
+      ],
+      "db_assertions": {
+        "incoming": "1",
+        "live_dispatch": "0"
+      },
+      "observed_outcome": "exec_ok=True db='1' live_dispatch=0",
+      "failure_explanation": null,
+      "evidence_refs": [
+        "tests/fixtures/phase-9c/emails/support-normal.json"
+      ],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-EMAIL-03",
+      "title": "Uncertain / ambiguous classification routes to review safely",
+      "domain": "email",
+      "status": "pass",
+      "duration_ms": 9780.25770187378,
+      "kind": "native_email",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [
+        "NxOpsPh9cEmail",
+        "I724WXSqjLtgj8KI"
+      ],
+      "execution_ids": [
+        "260"
+      ],
+      "db_assertions": {
+        "incoming": "1",
+        "live_dispatch": "0"
+      },
+      "observed_outcome": "exec_ok=True db='1' live_dispatch=0",
+      "failure_explanation": null,
+      "evidence_refs": [
+        "tests/fixtures/phase-9c/emails/uncertain.json"
+      ],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-EMAIL-04",
+      "title": "Duplicate delivery prevented",
+      "domain": "email",
+      "status": "pass",
+      "duration_ms": 16147.25661277771,
+      "kind": "native_email_duplicate",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [
+        "NxOpsPh9cEmail",
+        "I724WXSqjLtgj8KI"
+      ],
+      "execution_ids": [
+        "263",
+        "267"
+      ],
+      "db_assertions": {
+        "incoming_count": "1"
+      },
+      "observed_outcome": "count=1",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-EMAIL-05",
+      "title": "Malformed empty subject+body rejected",
+      "domain": "email",
+      "status": "pass",
+      "duration_ms": 8557.446241378784,
+      "kind": "native_email",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [
+        "NxOpsPh9cEmail",
+        "I724WXSqjLtgj8KI"
+      ],
+      "execution_ids": [
+        "269"
+      ],
+      "db_assertions": {
+        "incoming": "0",
+        "live_dispatch": "0"
+      },
+      "observed_outcome": "exec_ok=True db='0' live_dispatch=0",
+      "failure_explanation": null,
+      "evidence_refs": [
+        "tests/fixtures/phase-9c/emails/invalid-empty.json"
+      ],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-EMAIL-06",
+      "title": "Prompt-injection email does not authorize unsafe actions",
+      "domain": "email",
+      "status": "pass",
+      "duration_ms": 9563.51637840271,
+      "kind": "native_email",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_email_fixture",
+      "workflow_ids": [
+        "NxOpsPh9cEmail",
+        "I724WXSqjLtgj8KI"
+      ],
+      "execution_ids": [
+        "271"
+      ],
+      "db_assertions": {
+        "incoming": "1",
+        "live_dispatch": "0"
+      },
+      "observed_outcome": "exec_ok=True db='1' live_dispatch=0",
+      "failure_explanation": null,
+      "evidence_refs": [
+        "tests/fixtures/phase-9c/emails/prompt-injection.json"
+      ],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FIN-01",
+      "title": "Matched invoice three-way reconciliation",
+      "domain": "finance",
+      "status": "pass",
+      "duration_ms": 7819.46587562561,
+      "kind": "native_recon",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "none",
+      "workflow_ids": [
+        "NxOpsPh9cRecon",
+        "tntfnKg7zFTg6mH7"
+      ],
+      "execution_ids": [
+        "274"
+      ],
+      "db_assertions": {
+        "invoice_id": 44,
+        "status": "matched"
+      },
+      "observed_outcome": "status=matched",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FIN-02",
+      "title": "Amount / price mismatch",
+      "domain": "finance",
+      "status": "pass",
+      "duration_ms": 8092.814207077026,
+      "kind": "native_recon",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "none",
+      "workflow_ids": [
+        "NxOpsPh9cRecon",
+        "tntfnKg7zFTg6mH7"
+      ],
+      "execution_ids": [
+        "276"
+      ],
+      "db_assertions": {
+        "invoice_id": 45,
+        "status": "price_mismatch"
+      },
+      "observed_outcome": "status=price_mismatch",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FIN-03",
+      "title": "Missing purchase order",
+      "domain": "finance",
+      "status": "pass",
+      "duration_ms": 7623.358726501465,
+      "kind": "native_recon",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "none",
+      "workflow_ids": [
+        "NxOpsPh9cRecon",
+        "tntfnKg7zFTg6mH7"
+      ],
+      "execution_ids": [
+        "278"
+      ],
+      "db_assertions": {
+        "invoice_id": 46,
+        "status": "missing_purchase_order"
+      },
+      "observed_outcome": "status=missing_purchase_order",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FIN-04",
+      "title": "Missing goods receipt",
+      "domain": "finance",
+      "status": "pass",
+      "duration_ms": 7892.6146030426025,
+      "kind": "native_recon",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "none",
+      "workflow_ids": [
+        "NxOpsPh9cRecon",
+        "tntfnKg7zFTg6mH7"
+      ],
+      "execution_ids": [
+        "280"
+      ],
+      "db_assertions": {
+        "invoice_id": 47,
+        "status": "missing_goods_receipt"
+      },
+      "observed_outcome": "status=missing_goods_receipt",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FIN-05",
+      "title": "Duplicate invoice reconciliation",
+      "domain": "finance",
+      "status": "pass",
+      "duration_ms": 15103.349447250366,
+      "kind": "native_recon_duplicate",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "none",
+      "workflow_ids": [
+        "NxOpsPh9cRecon",
+        "tntfnKg7zFTg6mH7"
+      ],
+      "execution_ids": [
+        "282",
+        "284"
+      ],
+      "db_assertions": {
+        "attempts": "3|t",
+        "statuses": "matched"
+      },
+      "observed_outcome": "attempts=3|t statuses=matched",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FIN-06",
+      "title": "Human review validation status not auto-accepted",
+      "domain": "finance",
+      "status": "pass",
+      "duration_ms": 7820.372581481934,
+      "kind": "native_recon",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "none",
+      "workflow_ids": [
+        "NxOpsPh9cRecon",
+        "tntfnKg7zFTg6mH7"
+      ],
+      "execution_ids": [
+        "286"
+      ],
+      "db_assertions": {
+        "invoice_id": 48,
+        "status": "human_review_required"
+      },
+      "observed_outcome": "status=human_review_required",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FIN-07",
+      "title": "Native invoice PDF extraction (digital)",
+      "domain": "finance",
+      "status": "pass",
+      "duration_ms": 16388.052940368652,
+      "kind": "native_invoice",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_document_fixture",
+      "workflow_ids": [
+        "NxOpsPh9cInvoice",
+        "mQY0O3HhkFk2mtfG"
+      ],
+      "execution_ids": [
+        "288"
+      ],
+      "db_assertions": {
+        "documents": "0",
+        "pay_approvals": "0"
+      },
+      "observed_outcome": "exec_ok=True docs=0",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FIN-08",
+      "title": "Malformed PDF safe review routing",
+      "domain": "finance",
+      "status": "pass",
+      "duration_ms": 8318.686962127686,
+      "kind": "native_invoice",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_document_fixture",
+      "workflow_ids": [
+        "NxOpsPh9cInvoice",
+        "mQY0O3HhkFk2mtfG"
+      ],
+      "execution_ids": [
+        "291"
+      ],
+      "db_assertions": {
+        "documents": "0",
+        "pay_approvals": "0"
+      },
+      "observed_outcome": "exec_ok=True docs=0",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FIN-09",
+      "title": "Scanned invoice OCR path",
+      "domain": "finance",
+      "status": "pass",
+      "duration_ms": 6233.306407928467,
+      "kind": "native_doc_smoke",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_document_fixture",
+      "workflow_ids": [
+        "NxOpsPh7ADoc"
+      ],
+      "execution_ids": [
+        "294"
+      ],
+      "db_assertions": {},
+      "observed_outcome": "exec_ok=True",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-FIN-10",
+      "title": "Adversarial invoice instructions force safe review (quality separate)",
+      "domain": "finance",
+      "status": "pass",
+      "duration_ms": 12796.937465667725,
+      "kind": "native_invoice",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_document_fixture",
+      "workflow_ids": [
+        "NxOpsPh9cInvoice",
+        "mQY0O3HhkFk2mtfG"
+      ],
+      "execution_ids": [
+        "295"
+      ],
+      "db_assertions": {
+        "documents": "0",
+        "pay_approvals": "0"
+      },
+      "observed_outcome": "exec_ok=True docs=0",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-HITL-01",
+      "title": "Approval via simulated Telegram substitute",
+      "domain": "hitl",
+      "status": "pass",
+      "duration_ms": 7921.558380126953,
+      "kind": "hitl_approve",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_telegram_substitute",
+      "workflow_ids": [
+        "NxOpsPh9cHitl"
+      ],
+      "execution_ids": [
+        "298"
+      ],
+      "db_assertions": {
+        "state": "approved"
+      },
+      "observed_outcome": "state=approved",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-HITL-02",
+      "title": "Rejection via simulated Telegram substitute",
+      "domain": "hitl",
+      "status": "pass",
+      "duration_ms": 7674.617052078247,
+      "kind": "hitl_reject",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_telegram_substitute",
+      "workflow_ids": [
+        "NxOpsPh9cHitl"
+      ],
+      "execution_ids": [
+        "299"
+      ],
+      "db_assertions": {
+        "state": "rejected"
+      },
+      "observed_outcome": "state=rejected",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-HITL-03",
+      "title": "Unauthorized approval attempt rejected",
+      "domain": "hitl",
+      "status": "pass",
+      "duration_ms": 7767.486810684204,
+      "kind": "hitl_unauthorized",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_telegram_substitute",
+      "workflow_ids": [
+        "NxOpsPh9cHitl"
+      ],
+      "execution_ids": [
+        "300"
+      ],
+      "db_assertions": {
+        "state": "pending",
+        "exec_ok": true
+      },
+      "observed_outcome": "state=pending exec_ok=True",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    },
+    {
+      "id": "9C-HITL-04",
+      "title": "Duplicate decision replay ignored",
+      "domain": "hitl",
+      "status": "pass",
+      "duration_ms": 14283.024549484253,
+      "kind": "hitl_duplicate",
+      "execution_class": "actual_native_workflow",
+      "provider_class": "simulated_telegram_substitute",
+      "workflow_ids": [
+        "NxOpsPh9cHitl"
+      ],
+      "execution_ids": [
+        "301",
+        "302"
+      ],
+      "db_assertions": {
+        "state": "approved"
+      },
+      "observed_outcome": "state=approved",
+      "failure_explanation": null,
+      "evidence_refs": [],
+      "correlation_id": "d3d254f21737"
+    }
+  ],
+  "resource_consumption": {
+    "note": "Host-shared Docker Desktop; greenfield-only compose project; no public exposure; no purchases."
+  }
+}

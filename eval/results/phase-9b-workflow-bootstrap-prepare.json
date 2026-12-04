@@ -1,0 +1,242 @@
+{
+  "kind": "phase_9b_workflow_bootstrap_prepare",
+  "count": 23,
+  "expected": 23,
+  "unresolved_execute_refs": [],
+  "workflows": [
+    {
+      "id": "d985mCyNw8uhthna",
+      "name": "NEXUS OPS | Email Classification",
+      "file": "release/phase-9b-bootstrap/workflows/d985mCyNw8uhthna.json",
+      "source": "workflows/nexus-ops-email-classification-phase-2.3b.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "I724WXSqjLtgj8KI",
+      "name": "NEXUS OPS | Email Intake",
+      "file": "release/phase-9b-bootstrap/workflows/I724WXSqjLtgj8KI.json",
+      "source": "release/sanitized-exports/workflows/nexus-ops-email-intake-phase-5c-2.export.json",
+      "execute_workflow_refs": [
+        "Hej2pv2UknkRax4L",
+        "d985mCyNw8uhthna"
+      ],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "Hej2pv2UknkRax4L",
+      "name": "NEXUS OPS | Business Router",
+      "file": "release/phase-9b-bootstrap/workflows/Hej2pv2UknkRax4L.json",
+      "source": "release/sanitized-exports/workflows/nexus-ops-business-router-phase-5c-2.export.json",
+      "execute_workflow_refs": [
+        "NxOpsPh5C1Support",
+        "wLLm0dai2wxod7tN"
+      ],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "wLLm0dai2wxod7tN",
+      "name": "NEXUS OPS | Sales Lead Processing",
+      "file": "release/phase-9b-bootstrap/workflows/wLLm0dai2wxod7tN.json",
+      "source": "workflows/nexus-ops-sales-lead-processing-phase-5a.export.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "NxOpsPh5C1Support",
+      "name": "NEXUS OPS | Support Ticket Processing",
+      "file": "release/phase-9b-bootstrap/workflows/NxOpsPh5C1Support.json",
+      "source": "release/sanitized-exports/workflows/nexus-ops-support-ticket-processing-phase-5c-2.export.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "NxOpsPh5B3CrmSync",
+      "name": "NEXUS OPS | CRM Synchronization",
+      "file": "release/phase-9b-bootstrap/workflows/NxOpsPh5B3CrmSync.json",
+      "source": "workflows/nexus-ops-crm-synchronization-phase-5b-3.export.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "NxOpsPh52CaseSync",
+      "name": "NEXUS OPS | Support Case Synchronization",
+      "file": "release/phase-9b-bootstrap/workflows/NxOpsPh52CaseSync.json",
+      "source": "workflows/nexus-ops-support-case-synchronization-phase-5c-2.export.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "NxOpsPh5D1CrmRun",
+      "name": "NEXUS OPS | Persisted CRM Orchestration",
+      "file": "release/phase-9b-bootstrap/workflows/NxOpsPh5D1CrmRun.json",
+      "source": "workflows/nexus-ops-persisted-crm-orchestration-phase-5d-1.export.json",
+      "execute_workflow_refs": [
+        "NxOpsPh52CaseSync",
+        "NxOpsPh5B3CrmSync"
+      ],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "mQY0O3HhkFk2mtfG",
+      "name": "NEXUS OPS | Invoice Processing",
+      "file": "release/phase-9b-bootstrap/workflows/mQY0O3HhkFk2mtfG.json",
+      "source": "workflows/nexus-ops-invoice-processing-phase-4d.export.json",
+      "execute_workflow_refs": [
+        "tntfnKg7zFTg6mH7"
+      ],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "tntfnKg7zFTg6mH7",
+      "name": "NEXUS OPS | Invoice Reconciliation",
+      "file": "release/phase-9b-bootstrap/workflows/tntfnKg7zFTg6mH7.json",
+      "source": "workflows/nexus-ops-invoice-reconciliation-phase-4b.export.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "RliG6pts2IH7Dmjq",
+      "name": "NEXUS OPS | Invoice Approval Integration",
+      "file": "release/phase-9b-bootstrap/workflows/RliG6pts2IH7Dmjq.json",
+      "source": "workflows/nexus-ops-invoice-approval-integration-phase-4d.export.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "FCYxU2nBBba7BxZR",
+      "name": "NEXUS OPS | Gmail Attachment Intake",
+      "file": "release/phase-9b-bootstrap/workflows/FCYxU2nBBba7BxZR.json",
+      "source": "workflows/nexus-ops-gmail-attachment-intake-phase-4d.export.json",
+      "execute_workflow_refs": [
+        "RliG6pts2IH7Dmjq",
+        "mQY0O3HhkFk2mtfG"
+      ],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "BAo8zWQICmtRR0P3",
+      "name": "NEXUS OPS | Gmail Selective Attachment Retrieval",
+      "file": "release/phase-9b-bootstrap/workflows/BAo8zWQICmtRR0P3.json",
+      "source": "workflows/nexus-ops-gmail-selective-attachment-retrieval-phase-4d.export.json",
+      "execute_workflow_refs": [
+        "FCYxU2nBBba7BxZR"
+      ],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "YXWPCtTCxg4HuJe1",
+      "name": "NEXUS OPS | Telegram Approval Processing",
+      "file": "release/phase-9b-bootstrap/workflows/YXWPCtTCxg4HuJe1.json",
+      "source": "workflows/nexus-ops-telegram-approval-processing-phase-3b.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": false,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "8Slynt5QWZyRplji",
+      "name": "NEXUS OPS | Gmail Ingestion",
+      "file": "release/phase-9b-bootstrap/workflows/8Slynt5QWZyRplji.json",
+      "source": "workflows/nexus-ops-gmail-ingestion-phase-5d-1.export.json",
+      "execute_workflow_refs": [
+        "BAo8zWQICmtRR0P3",
+        "I724WXSqjLtgj8KI"
+      ],
+      "must_remain_inactive": true,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "ewD5oN27OCwcmPAv",
+      "name": "NEXUS OPS | Telegram Notification Dispatch",
+      "file": "release/phase-9b-bootstrap/workflows/ewD5oN27OCwcmPAv.json",
+      "source": "workflows/nexus-ops-telegram-notification-dispatch-phase-5d-1.export.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": true,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "Pk4eQueT4LwS4ce7",
+      "name": "NEXUS OPS | Telegram Update Polling",
+      "file": "release/phase-9b-bootstrap/workflows/Pk4eQueT4LwS4ce7.json",
+      "source": "workflows/nexus-ops-telegram-update-polling-phase-3b.json",
+      "execute_workflow_refs": [
+        "YXWPCtTCxg4HuJe1"
+      ],
+      "must_remain_inactive": true,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "NxOpsPh5D1CrmJob",
+      "name": "NEXUS OPS | Controlled CRM Background Recovery",
+      "file": "release/phase-9b-bootstrap/workflows/NxOpsPh5D1CrmJob.json",
+      "source": "workflows/nexus-ops-controlled-crm-background-phase-5d-1.export.json",
+      "execute_workflow_refs": [
+        "NxOpsPh5D1CrmRun"
+      ],
+      "must_remain_inactive": true,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "NxOpsPh5C2SlaMon",
+      "name": "NEXUS OPS | Support SLA Monitoring",
+      "file": "release/phase-9b-bootstrap/workflows/NxOpsPh5C2SlaMon.json",
+      "source": "workflows/nexus-ops-support-sla-monitor-phase-5d-1.export.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": true,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "NxOpsPh6C1Rec",
+      "name": "NEXUS OPS | Dashboard Scoped Recovery",
+      "file": "release/phase-9b-bootstrap/workflows/NxOpsPh6C1Rec.json",
+      "source": "workflows/nexus-ops-dashboard-scoped-recovery-phase-6c-1.export.json",
+      "execute_workflow_refs": [
+        "Hej2pv2UknkRax4L",
+        "NxOpsPh5D1CrmRun"
+      ],
+      "must_remain_inactive": true,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "NxOpsPh6C1Cb",
+      "name": "NEXUS OPS | Phase 6C.1 Synthetic Callback Resolver",
+      "file": "release/phase-9b-bootstrap/workflows/NxOpsPh6C1Cb.json",
+      "source": "workflows/nexus-ops-phase-6c-1-synthetic-callback.export.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": true,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "NxOpsPh6C2Mon",
+      "name": "NEXUS OPS | Internal Monitoring Evaluation",
+      "file": "release/phase-9b-bootstrap/workflows/NxOpsPh6C2Mon.json",
+      "source": "workflows/nexus-ops-internal-monitoring-phase-6c-2.export.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": true,
+      "gmail_remaining": 0
+    },
+    {
+      "id": "NxOpsPh7ADoc",
+      "name": "NEXUS OPS | Phase 7A Synthetic Document Verification",
+      "file": "release/phase-9b-bootstrap/workflows/NxOpsPh7ADoc.json",
+      "source": "workflows/nexus-ops-phase-7a-document-verification.export.json",
+      "execute_workflow_refs": [],
+      "must_remain_inactive": true,
+      "gmail_remaining": 0
+    }
+  ],
+  "bootstrap_dir": "release/phase-9b-bootstrap/workflows"
+}

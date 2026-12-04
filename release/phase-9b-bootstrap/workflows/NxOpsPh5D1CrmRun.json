@@ -1,0 +1,635 @@
+{
+  "id": "NxOpsPh5D1CrmRun",
+  "name": "NEXUS OPS | Persisted CRM Orchestration",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "id": "d1-receive",
+      "name": "Receive Persisted CRM Target",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "kind",
+              "type": "string"
+            },
+            {
+              "name": "subject_id",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "d1-read",
+      "name": "Read Durable CRM Eligibility",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT nexus_ops.phase5d_orchestration_input($1::text,$2::bigint) AS target;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $json.kind, $json.subject_id ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      },
+      "position": [
+        235,
+        85
+      ]
+    },
+    {
+      "id": "d1-ready",
+      "name": "Run Only Eligible CRM Work",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d1-ready",
+              "leftValue": "={{ $json.target.result }}",
+              "rightValue": "ready",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        470,
+        0
+      ]
+    },
+    {
+      "id": "d1-sales",
+      "name": "Choose Sales or Support CRM",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d1-sales",
+              "leftValue": "={{ $json.target.kind }}",
+              "rightValue": "sales",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        705,
+        85
+      ]
+    },
+    {
+      "id": "d1-sales-pass-1",
+      "name": "Synchronize Sales Member 1",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "NxOpsPh5B3CrmSync"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "id": "inquiry_id",
+              "displayName": "inquiry_id",
+              "type": "number",
+              "required": true
+            }
+          ],
+          "value": {
+            "inquiry_id": "={{ Number($('Read Durable CRM Eligibility').first().json.target.subject_id) }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput",
+      "position": [
+        940,
+        0
+      ]
+    },
+    {
+      "id": "d1-sales-pass-2",
+      "name": "Synchronize Sales Member 2",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "NxOpsPh5B3CrmSync"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "id": "inquiry_id",
+              "displayName": "inquiry_id",
+              "type": "number",
+              "required": true
+            }
+          ],
+          "value": {
+            "inquiry_id": "={{ Number($('Read Durable CRM Eligibility').first().json.target.subject_id) }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput",
+      "position": [
+        1175,
+        85
+      ]
+    },
+    {
+      "id": "d1-sales-pass-3",
+      "name": "Synchronize Sales Member 3",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "NxOpsPh5B3CrmSync"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "id": "inquiry_id",
+              "displayName": "inquiry_id",
+              "type": "number",
+              "required": true
+            }
+          ],
+          "value": {
+            "inquiry_id": "={{ Number($('Read Durable CRM Eligibility').first().json.target.subject_id) }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput",
+      "position": [
+        1410,
+        0
+      ]
+    },
+    {
+      "id": "d1-sales-pass-4",
+      "name": "Synchronize Sales Member 4",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "NxOpsPh5B3CrmSync"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "id": "inquiry_id",
+              "displayName": "inquiry_id",
+              "type": "number",
+              "required": true
+            }
+          ],
+          "value": {
+            "inquiry_id": "={{ Number($('Read Durable CRM Eligibility').first().json.target.subject_id) }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput",
+      "position": [
+        1645,
+        85
+      ]
+    },
+    {
+      "id": "d1-sales-next-1",
+      "name": "Continue After Sales Member 1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d1-sales-next-1",
+              "leftValue": "={{ $json.result ?? 'failed' }}",
+              "rightValue": "succeeded",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        1880,
+        0
+      ]
+    },
+    {
+      "id": "d1-sales-next-2",
+      "name": "Continue After Sales Member 2",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d1-sales-next-2",
+              "leftValue": "={{ $json.result ?? 'failed' }}",
+              "rightValue": "succeeded",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        2115,
+        85
+      ]
+    },
+    {
+      "id": "d1-sales-next-3",
+      "name": "Continue After Sales Member 3",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d1-sales-next-3",
+              "leftValue": "={{ $json.result ?? 'failed' }}",
+              "rightValue": "succeeded",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        2350,
+        0
+      ]
+    },
+    {
+      "id": "d1-support-pass",
+      "name": "Synchronize Eligible Support Case",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "NxOpsPh52CaseSync"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "id": "ticket_id",
+              "displayName": "ticket_id",
+              "type": "number",
+              "required": true
+            }
+          ],
+          "value": {
+            "ticket_id": "={{ Number($('Read Durable CRM Eligibility').first().json.target.subject_id) }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput",
+      "position": [
+        2585,
+        85
+      ]
+    },
+    {
+      "id": "d1-finish",
+      "name": "Finalize Durable CRM and Notification",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT nexus_ops.phase5d_complete_orchestration($1::text,$2::bigint,$3::bigint) AS target;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $('Read Durable CRM Eligibility').first().json.target.kind, $('Read Durable CRM Eligibility').first().json.target.subject_id, $('Read Durable CRM Eligibility').first().json.target.revision ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      },
+      "position": [
+        2820,
+        0
+      ]
+    },
+    {
+      "id": "d1-report",
+      "name": "Report CRM Orchestration Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "return {json:{...$json.target,orchestration_execution_id:$execution.id}};"
+      },
+      "position": [
+        3055,
+        85
+      ]
+    }
+  ],
+  "connections": {
+    "Receive Persisted CRM Target": {
+      "main": [
+        [
+          {
+            "node": "Read Durable CRM Eligibility",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Durable CRM Eligibility": {
+      "main": [
+        [
+          {
+            "node": "Run Only Eligible CRM Work",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Only Eligible CRM Work": {
+      "main": [
+        [
+          {
+            "node": "Choose Sales or Support CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report CRM Orchestration Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose Sales or Support CRM": {
+      "main": [
+        [
+          {
+            "node": "Synchronize Sales Member 1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Synchronize Eligible Support Case",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synchronize Eligible Support Case": {
+      "main": [
+        [
+          {
+            "node": "Finalize Durable CRM and Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finalize Durable CRM and Notification": {
+      "main": [
+        [
+          {
+            "node": "Report CRM Orchestration Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synchronize Sales Member 4": {
+      "main": [
+        [
+          {
+            "node": "Finalize Durable CRM and Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synchronize Sales Member 1": {
+      "main": [
+        [
+          {
+            "node": "Continue After Sales Member 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Continue After Sales Member 1": {
+      "main": [
+        [
+          {
+            "node": "Synchronize Sales Member 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Finalize Durable CRM and Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synchronize Sales Member 2": {
+      "main": [
+        [
+          {
+            "node": "Continue After Sales Member 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Continue After Sales Member 2": {
+      "main": [
+        [
+          {
+            "node": "Synchronize Sales Member 3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Finalize Durable CRM and Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synchronize Sales Member 3": {
+      "main": [
+        [
+          {
+            "node": "Continue After Sales Member 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Continue After Sales Member 3": {
+      "main": [
+        [
+          {
+            "node": "Synchronize Sales Member 4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Finalize Durable CRM and Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

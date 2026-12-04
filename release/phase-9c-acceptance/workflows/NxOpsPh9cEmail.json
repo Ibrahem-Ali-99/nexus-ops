@@ -1,0 +1,65 @@
+{
+  "id": "NxOpsPh9cEmail",
+  "name": "NEXUS OPS | Phase 9C Email Fixture Feed",
+  "active": false,
+  "nodes": [
+    {
+      "id": "9c-email-manual",
+      "name": "Manual Acceptance Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-600, 0],
+      "parameters": {}
+    },
+    {
+      "id": "9c-email-set",
+      "name": "Email Fixture",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-380, 0],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"message_id\": \"phase9c-placeholder\",\n  \"sender\": \"placeholder@example.invalid\",\n  \"subject\": \"placeholder\",\n  \"body\": \"placeholder\",\n  \"received_at\": \"2026-12-04T12:00:00Z\",\n  \"has_attachments\": false,\n  \"source\": \"phase9c-synthetic\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "9c-email-exec",
+      "name": "Run Email Intake",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [-140, 0],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "I724WXSqjLtgj8KI"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message_id": "={{ $json.message_id }}",
+            "sender": "={{ $json.sender }}",
+            "subject": "={{ $json.subject }}",
+            "body": "={{ $json.body }}",
+            "received_at": "={{ $json.received_at }}",
+            "has_attachments": "={{ $json.has_attachments }}",
+            "source": "={{ $json.source }}"
+          }
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Manual Acceptance Trigger": {
+      "main": [[{ "node": "Email Fixture", "type": "main", "index": 0 }]]
+    },
+    "Email Fixture": {
+      "main": [[{ "node": "Run Email Intake", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "phase": "9C", "role": "acceptance_harness" }
+}

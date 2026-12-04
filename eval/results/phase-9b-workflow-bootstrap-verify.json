@@ -1,0 +1,10 @@
+{
+  "kind": "phase_9b_workflow_bootstrap_verify",
+  "required": 23,
+  "present": 23,
+  "missing": [],
+  "unexpected_active_inactive_set": [],
+  "unresolved_execute_refs": [],
+  "all_imported_inactive": true,
+  "ok": true
+}

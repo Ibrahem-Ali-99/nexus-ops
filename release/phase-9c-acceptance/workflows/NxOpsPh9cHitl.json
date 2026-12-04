@@ -1,0 +1,104 @@
+{
+  "id": "NxOpsPh9cHitl",
+  "name": "NEXUS OPS | Phase 9C HITL Synthetic Callback Feed",
+  "active": false,
+  "nodes": [
+    {
+      "id": "9c-hitl-manual",
+      "name": "Manual Acceptance Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-700, 0],
+      "parameters": {}
+    },
+    {
+      "id": "9c-hitl-set",
+      "name": "HITL Fixture",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-480, 0],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"update_id\": 1,\n  \"callback_query\": {\n    \"id\": \"cb-placeholder\",\n    \"from\": {\"id\": 900001, \"is_bot\": false, \"first_name\": \"Operator\"},\n    \"message\": {\"chat\": {\"id\": 900001, \"type\": \"private\"}},\n    \"data\": \"n:1:0123456789abcdef:approve\"\n  }\n}",
+        "options": {}
+      }
+    },
+    {
+      "id": "9c-hitl-parse",
+      "name": "Parse Telegram Approval Update",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-260, 0],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const input = $json || {};\nconst update = input.result && typeof input.result === 'object' ? input.result : input;\nconst callback = update.callback_query && typeof update.callback_query === 'object' ? update.callback_query : {};\nconst message = callback.message && typeof callback.message === 'object' ? callback.message : {};\nconst chat = message.chat && typeof message.chat === 'object' ? message.chat : {};\nconst actor = callback.from && typeof callback.from === 'object' ? callback.from : {};\nconst data = typeof callback.data === 'string' ? callback.data : '';\nconst parts = data.split(':');\nconst decision = parts[3] || '';\nconst validDecision = ['approve', 'reject', 'review'].includes(decision);\nconst approvalId = Number(parts[1]);\nconst actorUserId = Number(actor.id);\nconst chatId = Number(chat.id);\nconst rawUpdateId = update.update_id;\nconst parsedUpdateId = typeof rawUpdateId === 'number' ? rawUpdateId : (typeof rawUpdateId === 'string' && /^\\d+$/.test(rawUpdateId) ? Number(rawUpdateId) : Number.NaN);\nconst validUpdateId = Number.isSafeInteger(parsedUpdateId) && parsedUpdateId >= 0 && parsedUpdateId < Number.MAX_SAFE_INTEGER;\nconst valid = Boolean(callback.id) && (parts.length === 4 || parts.length === 5) && parts[0] === 'n' && Number.isInteger(approvalId) && approvalId > 0 && typeof parts[2] === 'string' && parts[2].length >= 16 && parts[2].length <= 128 && validDecision && Number.isInteger(actorUserId) && Number.isInteger(chatId);\nreturn { json: {\n  update_id: validUpdateId ? parsedUpdateId : null,\n  is_callback: valid,\n  approval_id: valid ? approvalId : null,\n  token_hash: valid ? parts[2] : null,\n  decision: valid ? decision : null,\n  actor_user_id: Number.isInteger(actorUserId) ? actorUserId : null,\n  chat_id: Number.isInteger(chatId) ? chatId : null,\n  query_id: String(callback.id || ''),\n  replay_key: callback.id ? 'telegram:' + String(callback.id) : (validUpdateId ? 'telegram:update:' + String(parsedUpdateId) : ''),\n  decision_reason: null,\n  source_mutation: 'none',\n  provider_class: 'simulated_telegram_substitute'\n} };"
+      }
+    },
+    {
+      "id": "9c-hitl-if",
+      "name": "Accept Callback Queries Only",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [-40, 0],
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.is_callback }}",
+              "rightValue": true,
+              "operator": { "type": "boolean", "operation": "true", "name": "filter.operator.true" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": { "ignoreCase": false }
+      }
+    },
+    {
+      "id": "9c-hitl-resolve",
+      "name": "Resolve Approval Atomically",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [200, 0],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.resolve_approval_for_telegram($1::bigint, $2::text, $3::text, $4::bigint, $5::bigint, $6::text, $7::text);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Parse Telegram Approval Update\").item.json.approval_id, $(\"Parse Telegram Approval Update\").item.json.token_hash, $(\"Parse Telegram Approval Update\").item.json.decision, $(\"Parse Telegram Approval Update\").item.json.actor_user_id, $(\"Parse Telegram Approval Update\").item.json.chat_id, $(\"Parse Telegram Approval Update\").item.json.replay_key, $(\"Parse Telegram Approval Update\").item.json.decision_reason ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "cPw9euE6cBxoeBJR",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Acceptance Trigger": {
+      "main": [[{ "node": "HITL Fixture", "type": "main", "index": 0 }]]
+    },
+    "HITL Fixture": {
+      "main": [[{ "node": "Parse Telegram Approval Update", "type": "main", "index": 0 }]]
+    },
+    "Parse Telegram Approval Update": {
+      "main": [[{ "node": "Accept Callback Queries Only", "type": "main", "index": 0 }]]
+    },
+    "Accept Callback Queries Only": {
+      "main": [
+        [{ "node": "Resolve Approval Atomically", "type": "main", "index": 0 }],
+        []
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": { "phase": "9C", "role": "acceptance_harness", "provider_class": "simulated_telegram_substitute" }
+}

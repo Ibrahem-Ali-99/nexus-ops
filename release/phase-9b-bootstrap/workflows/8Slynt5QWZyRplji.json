@@ -1,0 +1,475 @@
+{
+  "id": "8Slynt5QWZyRplji",
+  "name": "NEXUS OPS | Gmail Ingestion",
+  "active": false,
+  "nodes": [
+    {
+      "id": "cc1b2f06-815f-4128-8617-ca7be62a43ee",
+      "name": "Gmail Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -980,
+        0
+      ],
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyX",
+              "value": 5,
+              "unit": "minutes"
+            }
+          ]
+        },
+        "authentication": "oAuth2",
+        "event": "messageReceived",
+        "simple": false,
+        "maxResults": 10,
+        "filters": {
+          "q": "-label:NEXUS_OPS_HANDLED -in:spam -in:trash",
+          "readStatus": "both",
+          "includeSpamTrash": false,
+          "includeDrafts": false,
+          "labelIds": [
+            "Label_8285720738234938675"
+          ]
+        },
+        "options": {
+          "downloadAttachments": false
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2yEULJ1Uj29qXZyD",
+          "name": "NEXUS OPS Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "id": "6644e0b0-0211-453d-b8a6-4317a8930f44",
+      "name": "Normalize Gmail Message Adapter",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -680,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const normalize = (input) => {\nconst textValue = (value) => typeof value === 'string' ? value.trim() : '';\nconst headers = input.headers && typeof input.headers === 'object' ? input.headers : {};\nconst header = (name) => { const key = Object.keys(headers).find((candidate) => candidate.toLowerCase() === name.toLowerCase()); return key ? headers[key] : ''; };\nconst parseAddress = (value) => { const source = textValue(value); const match = source.match(/<([^<>]+)>/); return textValue(match ? match[1] : source).toLowerCase(); };\nconst plainBody = textValue(input.text || input.textPlain || input.body_text);\nconst htmlBody = textValue(input.html || input.htmlBody || input.body_html);\nconst body = plainBody || htmlBody.replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();\nconst messageId = textValue(input.id || input.messageId || header('message-id'));\nconst dateValue = input.date || input.received_at || input.internalDate || header('date');\nconst parsedDate = typeof dateValue === 'number' || /^\\d+$/.test(String(dateValue)) ? new Date(Number(dateValue)) : new Date(dateValue);\nconst receivedAt = Number.isNaN(parsedDate.getTime()) ? textValue(dateValue) : parsedDate.toISOString();\nconst names = [];\nconst visit = (value) => { if (!value || typeof value !== 'object') return; if (Array.isArray(value)) return value.forEach(visit); const name = textValue(value.filename || value.name); if (name) names.push(name); if (Array.isArray(value.parts)) value.parts.forEach(visit); };\nvisit(input.attachments); visit(input.parts); visit(input.payload);\nconst uniqueNames = [...new Set(names)];\nconst referenceIds = (value) => textValue(value).match(/<[^<>\\s]+>/g) || [];\nconst replyReferences = [...new Set([...referenceIds(header('in-reply-to')), ...referenceIds(header('references'))])].slice(0,24);\nconst metadataPresent = ['attachments', 'parts', 'payload'].some((key) => Object.prototype.hasOwnProperty.call(input, key));\nconst attachmentDiscoveryStatus = metadataPresent ? (uniqueNames.length > 0 ? 'confirmed_present' : 'confirmed_none') : 'unknown_requires_api_discovery';\nconst labelIds = Array.isArray(input.labelIds) ? input.labelIds.map(textValue) : [];\nconst labelAllowed = labelIds.includes('Label_8285720738234938675');\nreturn { schema_version: '4E.1', source: 'gmail', provider: 'gmail', message_id: messageId, provider_message_id: messageId, thread_id: textValue(input.threadId || input.thread_id), provider_message_ref: referenceIds(header('message-id'))[0] || '', reply_references: replyReferences, sender: parseAddress(input.from?.value?.[0]?.address || input.from || input.From || header('from')), subject: textValue(input.subject || input.Subject || header('subject')), body, received_at: receivedAt, has_attachments: uniqueNames.length > 0, label_name: labelAllowed ? 'NEXUS_OPS_TEST' : '', label_allowed: labelAllowed, attachment_metadata: { has_attachments: uniqueNames.length > 0, count: uniqueNames.length, names: uniqueNames, discovery_status: attachmentDiscoveryStatus }, attachment_discovery_status: attachmentDiscoveryStatus, attachment_contents_downloaded: false, adapter_contract: 'nexus_ops.email.v1', source_mutation: 'none' };\n};\nconst messages = new Map();\nfor (const [index, item] of $input.all().entries()) {\n  const email = normalize(item.json || {});\n  if (!email.message_id) throw new Error('GMAIL_MESSAGE_ID_REQUIRED');\n  if (!messages.has(email.message_id)) messages.set(email.message_id, { json: email, pairedItem: { item: index } });\n}\nreturn [...messages.values()];"
+      }
+    },
+    {
+      "id": "8113d943-d9aa-4cc2-a88c-124dbe4ee5d7",
+      "name": "Run Normalized Email Intake",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -340,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "I724WXSqjLtgj8KI"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message_id": "={{ $json.message_id }}",
+            "sender": "={{ $json.sender }}",
+            "subject": "={{ $json.subject }}",
+            "body": "={{ $json.body }}",
+            "received_at": "={{ $json.received_at }}",
+            "has_attachments": "={{ $json.has_attachments }}",
+            "source": "={{ $json.source }}",
+            "provider_message_ref": "={{ $json.provider_message_ref }}",
+            "provider_thread_id": "={{ $json.thread_id }}",
+            "reply_references": "={{ $json.reply_references }}"
+          },
+          "schema": [
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "sender",
+              "displayName": "sender",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "has_attachments",
+              "displayName": "has_attachments",
+              "required": true,
+              "type": "boolean"
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "provider_message_ref",
+              "displayName": "provider_message_ref",
+              "type": "string",
+              "required": false
+            },
+            {
+              "id": "provider_thread_id",
+              "displayName": "provider_thread_id",
+              "type": "string",
+              "required": false
+            },
+            {
+              "id": "reply_references",
+              "displayName": "reply_references",
+              "type": "array",
+              "required": false
+            }
+          ]
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "operation": "call_workflow"
+      }
+    },
+    {
+      "id": "60f146cc-441d-4499-8352-59c24a67ebe9",
+      "name": "Format Gmail Ingestion Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const intake = $json || {};\nconst messageId = intake.email?.message_id;\nconst adapter = $('Decide Gmail Attachment-First Routing').all().find(({ json }) => json.message_id === messageId)?.json;\nif (!adapter) throw new Error('GMAIL_INTAKE_RESULT_CORRELATION_INVALID');\nconst status = intake.status || intake.result || (intake.error ? 'database_failure' : 'unknown');\nreturn { json: {\n  schema_version: '2.5a',\n  status,\n  result: status,\n  source: 'gmail',\n  provider: 'gmail',\n  provider_message_id: adapter.provider_message_id || adapter.message_id,\n  normalized_email: { message_id: adapter.message_id, sender: adapter.sender, subject: adapter.subject, body: adapter.body, received_at: adapter.received_at, has_attachments: adapter.has_attachments, source: adapter.source },\n  attachment_metadata: adapter.attachment_metadata,\n  attachment_contents_downloaded: false,\n  source_mutation: 'none',\n  adapter_contract: adapter.adapter_contract,\n  intake_result: intake,\n} };"
+      }
+    },
+    {
+      "id": "c246f3ab-4eb8-4241-8ebc-2d4d0a951dff",
+      "name": "Phase 2.5A Gmail Safety Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -980,
+        -360
+      ],
+      "parameters": {
+        "content": "## Phase 4C \u2014 Gmail attachment safety gate\\n\\nThe workflow remains intentionally inactive and the Gmail Trigger remains bound to the read-only `NEXUS OPS Gmail OAuth2` credential with the exact `NEXUS_OPS_TEST` label ID `Label_8285720738234938675`. `downloadAttachments` stays false: this native Gmail node cannot fetch one attachment part without downloading all attachments. The dormant handoff preserves only already-present binaries, forwards only PDF-claimed binaries to the reusable guard, and never mutates Gmail. Synthetic verification uses the separate manual parent harness; no real Gmail attachment is retrieved in Phase 4C.",
+        "width": 620,
+        "height": 300,
+        "color": 5
+      }
+    },
+    {
+      "id": "330e205a-3143-4c56-aea3-43c373a5621e",
+      "name": "Run Selective Gmail Attachment Retrieval",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -520,
+        420
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "BAo8zWQICmtRR0P3"
+        },
+        "mode": "each",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "gmail_message_id": "={{ $json.message_id }}",
+            "gmail_thread_id": "={{ $json.thread_id }}",
+            "label_name": "={{ $json.label_name }}",
+            "label_id": "Label_8285720738234938675",
+            "mock_mode": false,
+            "mock_message": "{}",
+            "correlation_id": "={{ 'gmail:' + $json.message_id }}",
+            "received_at": "={{ $json.received_at }}",
+            "max_bytes": "10485760",
+            "max_attachments": "10"
+          },
+          "schema": [
+            {
+              "id": "gmail_message_id",
+              "displayName": "gmail_message_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "gmail_thread_id",
+              "displayName": "gmail_thread_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "label_name",
+              "displayName": "label_name",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "label_id",
+              "displayName": "label_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "mock_mode",
+              "displayName": "mock_mode",
+              "required": true,
+              "type": "boolean"
+            },
+            {
+              "id": "mock_message",
+              "displayName": "mock_message",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "correlation_id",
+              "displayName": "correlation_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "max_bytes",
+              "displayName": "max_bytes",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "max_attachments",
+              "displayName": "max_attachments",
+              "required": true,
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "6f5851f8-e5c2-4fa6-8362-5d696a3bbca1",
+      "name": "Decide Gmail Attachment-First Routing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -220,
+        420
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const byMessage = new Map($('Normalize Gmail Message Adapter').all().map(({ json }) => [json.message_id, { email: json, parts: [] }]));\nfor (const { json: row } of $input.all()) {\n  if (!row || Object.keys(row).length === 0) continue;\n  const envelope = row.event_envelope || {};\n  const messageId = envelope.gmail_message_id;\n  const group = byMessage.get(messageId);\n  const correlation = envelope.correlation_id;\n  const prefix = 'gmail:' + messageId;\n  if (!group || row.gmail_message_id !== messageId || row.correlation_id !== correlation ||\n      typeof correlation !== 'string' || (correlation !== prefix && !correlation.startsWith(prefix + ':part:'))) {\n    throw new Error('GMAIL_ATTACHMENT_RESULT_CORRELATION_INVALID');\n  }\n  const outcome = envelope.processing_outcome;\n  const recorded = envelope.durability_status === 'recorded';\n  const invoice = recorded && (['completion_recorded', 'persisted', 'invoice_processed'].includes(outcome) ||\n    ['completed', 'duplicate'].includes(row.processing_status));\n  const skipped = recorded && ['metadata_inspected', 'skipped_unrelated'].includes(outcome);\n  group.parts.push({\n    correlation_id: correlation, result: outcome, durability_status: envelope.durability_status,\n    provider_attachment_id: envelope.provider_attachment_id, invoice_id: row.invoice_id || null,\n    invoice, skipped, attachment_present: row.attachment_present === true,\n  });\n}\n\nreturn [...byMessage.values()].map(({ email, parts }) => {\n  parts.sort((left, right) => left.correlation_id < right.correlation_id ? -1 : left.correlation_id > right.correlation_id ? 1 : 0);\n  const invoice = parts.some((part) => part.invoice);\n  const failed = !email.label_allowed || parts.length === 0 || parts.some((part) => !part.invoice && !part.skipped);\n  const hasAttachments = invoice || parts.some((part) => part.attachment_present);\n  const discovery = failed ? 'discovery_failed' : hasAttachments ? 'confirmed_present' : 'confirmed_none';\n  const outcome = failed ? 'retryable_attachment_failure' : invoice ? 'invoice_attachment_path'\n    : hasAttachments ? 'unrelated_attachment' : 'no_eligible_invoice_attachment';\n  return { json: {\n    ...email,\n    has_attachments: hasAttachments,\n    attachment_metadata: { ...email.attachment_metadata, has_attachments: hasAttachments, discovery_status: discovery },\n    attachment_discovery_status: discovery,\n    attachment_processing_outcome: outcome,\n    invoice_attachment_processed: invoice,\n    route_email: !failed && !invoice,\n    correlation_id: 'gmail:' + email.message_id,\n    attachment_rows: parts,\n  } };\n});"
+      }
+    },
+    {
+      "id": "075afe5b-feb2-4804-93df-e3e0c50950e3",
+      "name": "Route Email or Attachment-Only Business Path",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        20,
+        420
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.route_email }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "name": "filter.operator.true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "896e1462-0bb7-4784-b98b-c3e43707c33d",
+      "name": "Persist Attachment-First Email Correlation",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        260,
+        520
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "WITH persisted AS (\n  SELECT result.*\n  FROM (SELECT 1 WHERE $8::boolean) AS eligible\n  CROSS JOIN LATERAL nexus_ops.persist_valid_email($1::text,$2::text,$3::text,$4::text,$5::text,$6::timestamptz,TRUE) AS result\n)\nSELECT $2::text AS gmail_message_id, $7::text AS attachment_discovery_status,\n       $9::text AS attachment_processing_outcome, persisted.*\nFROM (SELECT 1) AS decision LEFT JOIN persisted ON TRUE;",
+        "options": {
+          "queryBatching": "independently",
+          "queryReplacement": "={{ [ $json.source, $json.message_id, $json.sender, $json.subject, $json.body, $json.received_at, $json.attachment_discovery_status, $json.invoice_attachment_processed, $json.attachment_processing_outcome ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "9d902e7b-d22b-4660-9e50-3f1e6bf033fd",
+      "name": "Format Attachment-First Gmail Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        520
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const decision = $json;\nconst retryable = decision.attachment_processing_outcome === 'retryable_attachment_failure';\nconst status = retryable ? 'attachment_discovery_retryable' : 'attachment_business_path_completed';\nreturn { json: {\n  schema_version: '4E.1', status, result: status, provider_message_id: decision.gmail_message_id,\n  attachment_discovery_status: decision.attachment_discovery_status,\n  attachment_processing_outcome: decision.attachment_processing_outcome,\n  correlation_id: 'gmail:' + decision.gmail_message_id,\n  intake_persistence_status: decision.processing_status || null,\n  incoming_email_id: decision.incoming_email_id || null,\n  no_external_action: true, audit_preserved: true,\n} };"
+      }
+    }
+  ],
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize Gmail Message Adapter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Gmail Message Adapter": {
+      "main": [
+        [
+          {
+            "node": "Run Selective Gmail Attachment Retrieval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Normalized Email Intake": {
+      "main": [
+        [
+          {
+            "node": "Format Gmail Ingestion Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Selective Gmail Attachment Retrieval": {
+      "main": [
+        [
+          {
+            "node": "Decide Gmail Attachment-First Routing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide Gmail Attachment-First Routing": {
+      "main": [
+        [
+          {
+            "node": "Route Email or Attachment-Only Business Path",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Email or Attachment-Only Business Path": {
+      "main": [
+        [
+          {
+            "node": "Run Normalized Email Intake",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Persist Attachment-First Email Correlation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Persist Attachment-First Email Correlation": {
+      "main": [
+        [
+          {
+            "node": "Format Attachment-First Gmail Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  }
+}

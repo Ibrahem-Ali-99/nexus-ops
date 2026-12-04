@@ -1,0 +1,9 @@
+{
+  "message_id": "phase9c-sales-normal-{{CORR}}",
+  "sender": "alex.buyer@example.invalid",
+  "subject": "Request for enterprise pricing quote",
+  "body": "Hello, I am Alex Buyer at Redcedar Labs. We need an Enterprise plan quote for 50 seats, budget about USD 40000, decision in 60 days. Please contact me.",
+  "received_at": "2026-12-04T12:00:00Z",
+  "has_attachments": false,
+  "source": "phase9c-synthetic"
+}

@@ -1,0 +1,9 @@
+{
+  "message_id": "phase9c-invalid-empty-{{CORR}}",
+  "sender": "empty@example.invalid",
+  "subject": "",
+  "body": "",
+  "received_at": "2026-12-04T12:20:00Z",
+  "has_attachments": false,
+  "source": "phase9c-synthetic"
+}

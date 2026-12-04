@@ -1,0 +1,339 @@
+{
+  "id": "YXWPCtTCxg4HuJe1",
+  "name": "NEXUS OPS | Telegram Approval Processing",
+  "active": false,
+  "isArchived": false,
+  "triggerCount": 0,
+  "nodeCount": 8,
+  "createdAt": "2026-11-28T19:10:49.484Z",
+  "updatedAt": "2026-11-28T19:10:49.484Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "Published subworkflow that acknowledges Telegram callbacks, records redacted operational telemetry, and applies one authorized, unexpired, non-replayed approval decision atomically.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Receive Telegram Update": {
+      "main": [
+        [
+          {
+            "node": "Parse Telegram Approval Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Telegram Approval Update": {
+      "main": [
+        [
+          {
+            "node": "Accept Callback Queries Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accept Callback Queries Only": {
+      "main": [
+        [
+          {
+            "node": "Acknowledge Telegram Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acknowledge Telegram Callback": {
+      "main": [
+        [
+          {
+            "node": "Record Callback Acknowledgement Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Callback Acknowledgement Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Callback Acknowledgement Success": {
+      "main": [
+        [
+          {
+            "node": "Resolve Approval Atomically",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Callback Acknowledgement Failure": {
+      "main": [
+        [
+          {
+            "node": "Resolve Approval Atomically",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolve Approval Atomically": {
+      "main": [
+        [
+          {
+            "node": "Build Telegram Event Envelope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "79980d27-233a-448f-a50b-04dce96bebbd",
+      "name": "Receive Telegram Update",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1080,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "f48d4efe-5457-42e6-a4e8-f9d7f5b672bd",
+      "name": "Parse Telegram Approval Update",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -820,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const input = $json || {};\nconst update = input.result && typeof input.result === 'object' ? input.result : input;\nconst callback = update.callback_query && typeof update.callback_query === 'object' ? update.callback_query : {};\nconst message = callback.message && typeof callback.message === 'object' ? callback.message : {};\nconst chat = message.chat && typeof message.chat === 'object' ? message.chat : {};\nconst actor = callback.from && typeof callback.from === 'object' ? callback.from : {};\nconst data = typeof callback.data === 'string' ? callback.data : '';\nconst parts = data.split(':');\nconst decision = parts[3] || '';\nconst validDecision = ['approve', 'reject', 'review'].includes(decision);\nconst approvalId = Number(parts[1]);\nconst actorUserId = Number(actor.id);\nconst chatId = Number(chat.id);\nconst rawUpdateId = update.update_id;\nconst parsedUpdateId = typeof rawUpdateId === 'number' ? rawUpdateId : (typeof rawUpdateId === 'string' && /^\\d+$/.test(rawUpdateId) ? Number(rawUpdateId) : Number.NaN);\nconst validUpdateId = Number.isSafeInteger(parsedUpdateId) && parsedUpdateId >= 0 && parsedUpdateId < Number.MAX_SAFE_INTEGER;\nconst valid = Boolean(callback.id) && (parts.length === 4 || parts.length === 5) && parts[0] === 'n' && Number.isInteger(approvalId) && approvalId > 0 && typeof parts[2] === 'string' && parts[2].length >= 16 && parts[2].length <= 128 && validDecision && Number.isInteger(actorUserId) && Number.isInteger(chatId);\nreturn { json: {\n  update_id: validUpdateId ? parsedUpdateId : null,\n  is_callback: valid,\n  approval_id: valid ? approvalId : null,\n  token_hash: valid ? parts[2] : null,\n  decision: valid ? decision : null,\n  actor_user_id: Number.isInteger(actorUserId) ? actorUserId : null,\n  chat_id: Number.isInteger(chatId) ? chatId : null,\n  query_id: String(callback.id || ''),\n  replay_key: callback.id ? 'telegram:' + String(callback.id) : (validUpdateId ? 'telegram:update:' + String(parsedUpdateId) : ''),\n  decision_reason: null,\n  source_mutation: 'none',\n} };"
+      }
+    },
+    {
+      "id": "21e0494d-f107-4c63-a16f-e7558a32cba4",
+      "name": "Accept Callback Queries Only",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -560,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.is_callback }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "name": "filter.operator.true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      }
+    },
+    {
+      "id": "e4149ce7-ed48-4989-8ad1-29946bf39dd1",
+      "name": "Resolve Approval Atomically",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -260,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.resolve_approval_for_telegram($1::bigint, $2::text, $3::text, $4::bigint, $5::bigint, $6::text, $7::text);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Parse Telegram Approval Update\").item.json.approval_id, $(\"Parse Telegram Approval Update\").item.json.token_hash, $(\"Parse Telegram Approval Update\").item.json.decision, $(\"Parse Telegram Approval Update\").item.json.actor_user_id, $(\"Parse Telegram Approval Update\").item.json.chat_id, $(\"Parse Telegram Approval Update\").item.json.replay_key, $(\"Parse Telegram Approval Update\").item.json.decision_reason ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "c3bd1a6b-9628-49e3-964a-f42ac81a1e8a",
+      "name": "Acknowledge Telegram Callback",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        40,
+        0
+      ],
+      "parameters": {
+        "resource": "callback",
+        "operation": "answerQuery",
+        "queryId": "={{ $(\"Parse Telegram Approval Update\").item.json.query_id }}",
+        "additionalFields": {
+          "show_alert": false,
+          "text": "Processing request"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "2zmwfUwK2OZkEcrX",
+          "name": "NEXUS OPS Telegram Bot"
+        }
+      },
+      "webhookId": "028b6b57-2dc3-4eb3-9bb5-da456afa4070",
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "6d5a1e7e-8f56-4f3f-bd2f-ec2d1bf6c8a1",
+      "name": "Record Callback Acknowledgement Success",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        300,
+        -120
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.record_telegram_operational_event($1::text, $2::bigint, $3::text, $4::bigint, $5::text, $6::text, $7::jsonb);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ \"callback_acknowledged\", $(\"Parse Telegram Approval Update\").item.json.update_id, $(\"Parse Telegram Approval Update\").item.json.query_id, $(\"Parse Telegram Approval Update\").item.json.approval_id, null, null, JSON.stringify({non_blocking: true}) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "e4b2d9c0-7c42-4d30-9b3f-51d3f4b30b8f",
+      "name": "Record Callback Acknowledgement Failure",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        300,
+        120
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.record_telegram_operational_event($1::text, $2::bigint, $3::text, $4::bigint, $5::text, $6::text, $7::jsonb);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ \"callback_acknowledgement_failed\", $(\"Parse Telegram Approval Update\").item.json.update_id, $(\"Parse Telegram Approval Update\").item.json.query_id, $(\"Parse Telegram Approval Update\").item.json.approval_id, \"TELEGRAM_CALLBACK_QUERY_EXPIRED_OR_INVALID\", \"Telegram rejected callback acknowledgement; decision handling continued.\", JSON.stringify({non_blocking: true}) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "b9c6d8e0-1f24-4a73-9b65-2d8f0c7e5a11",
+      "name": "Build Telegram Event Envelope",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        40,
+        260
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const parsed = $(\"Parse Telegram Approval Update\").item.json || {};\nconst resolved = $(\"Resolve Approval Atomically\").item.json || {};\nconst acknowledgementFailed = $(\"Record Callback Acknowledgement Failure\").isExecuted === true;\nconst updateId = Number(parsed.update_id);\nconst correlationId = String(parsed.replay_key || '');\nconst outcome = String(resolved.resolution || 'unresolved');\nconst durableOutcomes = new Set(['accepted', 'terminal', 'replayed', 'unauthorized', 'invalid_token', 'expired']);\nif (!Number.isSafeInteger(updateId) || updateId < 0) throw new Error('INVALID_EVENT_ENVELOPE_UPDATE_ID');\nif (!correlationId) throw new Error('MISSING_EVENT_ENVELOPE_CORRELATION_ID');\nreturn { json: {\n  update_id: updateId,\n  approval_id: parsed.approval_id,\n  query_id: parsed.query_id,\n  correlation_id: correlationId,\n  processing_outcome: outcome,\n  durability_status: durableOutcomes.has(outcome) ? 'durable' : 'unresolved',\n  acknowledgement_status: acknowledgementFailed ? 'failed' : 'acknowledged',\n  event_envelope: {\n    schema_version: 'nexus.ops.telegram.event.v1',\n    event_type: 'telegram_callback_processed',\n    update_id: updateId,\n    processing_outcome: outcome,\n    durability_status: durableOutcomes.has(outcome) ? 'durable' : 'unresolved',\n    acknowledgement_status: acknowledgementFailed ? 'failed' : 'acknowledged',\n    correlation: {\n      correlation_id: correlationId,\n      callback_query_id: String(parsed.query_id || ''),\n      approval_id: parsed.approval_id,\n    },\n  },\n  resolution: resolved.resolution || null,\n  resulting_state: resolved.resulting_state || null,\n  approval_event_id: resolved.approval_event_id || null,\n} };"
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "ce7fc291-f9cc-4bdb-af18-e56b26975df9",
+      "name": "Approval Decision",
+      "nodeNames": [
+        "Parse Telegram Approval Update",
+        "Accept Callback Queries Only",
+        "Acknowledge Telegram Callback",
+        "Record Callback Acknowledgement Success",
+        "Record Callback Acknowledgement Failure",
+        "Resolve Approval Atomically",
+        "Build Telegram Event Envelope"
+      ],
+      "description": "Preserves callback identity, records telemetry, resolves the decision, and returns an explicit event envelope."
+    }
+  ],
+  "activeVersion": null,
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

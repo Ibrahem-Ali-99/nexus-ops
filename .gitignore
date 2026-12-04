@@ -6,7 +6,12 @@
 *.key
 *.pem
 .dashboard-local/
+.dashboard-local-9b/
+.dashboard-local-9d/
+.env.9b-greenfield
+.env.9d-ci
 .release-backups/
+release/phase-9b-candidate/
 .integration-*.local.env
 *.local.env
 node_modules/
@@ -42,3 +47,7 @@ Thumbs.db
 dist/
 build/
 tmp/
+
+# Phase 9C ephemeral fixture materializations
+tests/fixtures/phase-9c/current-*.json
+

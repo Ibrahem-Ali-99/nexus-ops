@@ -9,10 +9,11 @@
 | --- | --- |
 | Documented Compose layout, env template, migrations through **059**, workflow exports, model digest | Derived from repository + prior verified sessions |
 | Operational recovery procedures documented | Yes — see [backup and recovery](backup-and-recovery.md) |
-| **Clean-machine / fresh-host installation verified during documentation packaging** | **No** — packaging milestones did not execute Docker, restores, or installs |
+| **Isolated greenfield install** (`nexus-ops-9b-greenfield`) | **Yes** — Phase 9B; see [phase-9b-installation-qualification.md](phase-9b-installation-qualification.md) |
+| **Independent clean-host / blank Linux installation** | **No** — still outstanding |
 | Cross-system cutover / production failover tested | **No** |
 
-Treat the steps below as the intended deployment procedure. Do not claim a fresh-host install was proven by documentation packaging alone.
+Greenfield bootstrap uses `compose.greenfield-9b.yaml`, `.env.9b-greenfield`, `scripts/bootstrap_n8n_workflows.py`, and `tests/phase-9b-greenfield-invariants.sql` (floors 0/0). Do **not** apply recovered-host floors 163/334 to empty installs.
 
 ## 1. Supported host environment
 

@@ -1,0 +1,211 @@
+{
+  "id": "NxOpsPh6C2Mon",
+  "name": "NEXUS OPS | Internal Monitoring Evaluation",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "id": "m-monitor-manual",
+      "name": "Manual Monitoring Check",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "m-monitor-schedule",
+      "name": "Every Five Minutes When Published",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m-monitor-probe-0",
+      "name": "Probe n8n",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        250,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "url": "http://n8n:5678/healthz",
+        "options": {
+          "timeout": 2000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "m-monitor-probe-1",
+      "name": "Probe Ollama",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        500,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "url": "http://ollama:11434/api/tags",
+        "options": {
+          "timeout": 2000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "m-monitor-probe-2",
+      "name": "Probe EspoCRM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        750,
+        0
+      ],
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "url": "http://espocrm/api/v1/App/user",
+        "options": {
+          "timeout": 2000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "m-monitor-record",
+      "name": "Record Internal Monitoring Sample",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1000,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT nexus_monitor.evaluate($1::integer,$2::jsonb) AS observation;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ (() => {\n  const state = (name, valid) => {\n    const code = $(name).first().json.statusCode;\n    return valid.includes(code) ? 'healthy' : Number.isInteger(code) ? 'degraded' : 'unavailable';\n  };\n  return [$execution.id, JSON.stringify({ n8n: state('Probe n8n', [200]), ollama: state('Probe Ollama', [200]), espocrm: state('Probe EspoCRM', [200, 401, 403]) })];\n})() }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Monitoring Check": {
+      "main": [
+        [
+          {
+            "node": "Probe n8n",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Five Minutes When Published": {
+      "main": [
+        [
+          {
+            "node": "Probe n8n",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Probe n8n": {
+      "main": [
+        [
+          {
+            "node": "Probe Ollama",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Probe Ollama": {
+      "main": [
+        [
+          {
+            "node": "Probe EspoCRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Probe EspoCRM": {
+      "main": [
+        [
+          {
+            "node": "Record Internal Monitoring Sample",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

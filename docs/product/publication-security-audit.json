@@ -1,0 +1,286 @@
+{
+  "phase": "8A",
+  "kind": "publication_security_audit_static",
+  "tracked_file_count": 1028,
+  "publication_blocked_until_explicit_approval": true,
+  "findings": {
+    "personal_or_non_example_emails": [
+      {
+        "path": "docs/phase-2.1-email-intake-validation.md",
+        "sanitized": "<redacted-local>@domain.tld",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "docs/phase-5-completion.md",
+        "sanitized": "<redacted-local>@gmail.com",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "docs/phase-5d-1-demonstration.md",
+        "sanitized": "<redacted-local>@rowanbridge-rehearsal.example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/generate_email_7b3b_datasets.py",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/generate_sales_security_eval.py",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/generate_sales_security_eval.py",
+        "sanitized": "<redacted-local>@globex.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/generate_sales_security_eval.py",
+        "sanitized": "<redacted-local>@harborquartz.example",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/generate_sales_support_eval.py",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-2c-cases.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-2c-cold.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3a-sales-cases.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3a-sales-cold.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3a-sales-comparison.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3a-security-adv.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3a-security-adv.json",
+        "sanitized": "<redacted-local>@harborquartz.example",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3a-security-adv.json",
+        "sanitized": "<redacted-local>@globex.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3a-security-ctl.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3a-security-summary.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3a-security-summary.json",
+        "sanitized": "<redacted-local>@harborquartz.example",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3a-security-summary.json",
+        "sanitized": "<redacted-local>@globex.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3b-hist-baseline.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3b-secdev-evidence.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3d-dev-baseline.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3d-dev-sales_evidence.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3d-dev-support_grounded.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3d-hist-adopted.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3d-security-adv.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3d-security-adv.json",
+        "sanitized": "<redacted-local>@harborquartz.example",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3d-security-adv.json",
+        "sanitized": "<redacted-local>@globex.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3d-security-ctl.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3d-val-baseline.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3d-val-sales_evidence.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3d-val-support_grounded.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3e-1-crm-http.json",
+        "sanitized": "<redacted-local>@example.invalid",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/results/phase-7b-3f-sales-support-baseline.json",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/sales_support_crm_rollback.sql",
+        "sanitized": "<redacted-local>@Example.TEST",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/sales_support_crm_rollback.sql",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/system_inference_benchmark.js",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "eval/system_sql_benchmark.sql",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "scripts/release-backup.py",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "scripts/run-phase-7b-2d-system-benchmark.ps1",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "scripts/run-phase-7b-3a-security-reliability.ps1",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "scripts/verify-migration-reproducibility.ps1",
+        "sanitized": "<redacted-local>@example.invalid",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "tests/phase-3d-business-integration.sql",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "tests/phase-6c-1-invariants.sql",
+        "sanitized": "<redacted-local>@nexus-demo.lab",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "tests/phase-7b-3a-crm-lease-recovery.sql",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "workflows/backups/phase-5c-2/business-router.published.export.json",
+        "sanitized": "<redacted-local>@gmail.com",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "workflows/backups/phase-5c-2/email-intake.published.export.json",
+        "sanitized": "<redacted-local>@gmail.com",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "workflows/nexus-ops-business-router-phase-5c-2.export.json",
+        "sanitized": "<redacted-local>@gmail.com",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "workflows/nexus-ops-email-intake-phase-5c-2.export.json",
+        "sanitized": "<redacted-local>@gmail.com",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "workflows/nexus-ops-phase-5a-sales-lead-native-regression.ts",
+        "sanitized": "<redacted-local>@example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "workflows/nexus-ops-support-ticket-phase-5c-1-regression.export.json",
+        "sanitized": "<redacted-local>@b3native1130.example.test",
+        "note": "Non-example email in tracked content; review before public publication"
+      },
+      {
+        "path": "workflows/nexus-ops-support-ticket-processing-phase-5c-2.export.json",
+        "sanitized": "<redacted-local>@gmail.com",
+        "note": "Non-example email in tracked content; review before public publication"
+      }
+    ],
+    "user_home_paths": [],
+    "secret_markers": [],
+    "suspicious_filenames": [],
+    "gitignore_gaps_observed": []
+  },
+  "untracked_sensitive_names": [],
+  "summary": {
+    "non_example_email_files": 44,
+    "home_path_files": 0,
+    "secret_marker_files": 0,
+    "suspicious_filenames": 0
+  }
+}

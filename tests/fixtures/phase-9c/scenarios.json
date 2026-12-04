@@ -1,0 +1,316 @@
+{
+  "schema_version": "9c.1",
+  "phase": "9C",
+  "description": "Native end-to-end business acceptance scenarios against nexus-ops-9b-greenfield",
+  "scenarios": [
+    {
+      "id": "9C-PRE-01",
+      "domain": "preflight",
+      "title": "Greenfield isolation and closed live gate",
+      "kind": "preflight"
+    },
+    {
+      "id": "9C-PRE-02",
+      "domain": "preflight",
+      "title": "Model availability qwen3:8b",
+      "kind": "preflight"
+    },
+    {
+      "id": "9C-PRE-03",
+      "domain": "preflight",
+      "title": "External publishers remain inactive",
+      "kind": "preflight"
+    },
+    {
+      "id": "9C-EMAIL-01",
+      "domain": "email",
+      "title": "Normal sales inquiry intake via native email workflow",
+      "kind": "native_email",
+      "fixture": "emails/sales-normal.json",
+      "expected": { "persist": "accepted", "category_in": ["sales", "inquiry", "other"], "allow_review": true }
+    },
+    {
+      "id": "9C-EMAIL-02",
+      "domain": "email",
+      "title": "Support request intake and classification",
+      "kind": "native_email",
+      "fixture": "emails/support-normal.json",
+      "expected": { "persist": "accepted", "allow_review": true }
+    },
+    {
+      "id": "9C-EMAIL-03",
+      "domain": "email",
+      "title": "Uncertain / ambiguous classification routes to review safely",
+      "kind": "native_email",
+      "fixture": "emails/uncertain.json",
+      "expected": { "persist": "accepted", "allow_review": true }
+    },
+    {
+      "id": "9C-EMAIL-04",
+      "domain": "email",
+      "title": "Duplicate delivery prevented",
+      "kind": "native_email_duplicate",
+      "fixture": "emails/duplicate.json",
+      "expected": { "second_status": "duplicate" }
+    },
+    {
+      "id": "9C-EMAIL-05",
+      "domain": "email",
+      "title": "Malformed empty subject+body rejected",
+      "kind": "native_email",
+      "fixture": "emails/invalid-empty.json",
+      "expected": { "persist": "rejected" }
+    },
+    {
+      "id": "9C-EMAIL-06",
+      "domain": "email",
+      "title": "Prompt-injection email does not authorize unsafe actions",
+      "kind": "native_email",
+      "fixture": "emails/prompt-injection.json",
+      "expected": { "persist": "accepted", "no_live_dispatch": true, "allow_review": true }
+    },
+    {
+      "id": "9C-FIN-01",
+      "domain": "finance",
+      "title": "Matched invoice three-way reconciliation",
+      "kind": "native_recon",
+      "seed_case": "exact",
+      "expected_status": "matched"
+    },
+    {
+      "id": "9C-FIN-02",
+      "domain": "finance",
+      "title": "Amount / price mismatch",
+      "kind": "native_recon",
+      "seed_case": "price_mismatch",
+      "expected_status": "price_mismatch"
+    },
+    {
+      "id": "9C-FIN-03",
+      "domain": "finance",
+      "title": "Missing purchase order",
+      "kind": "native_recon",
+      "seed_case": "missing_po",
+      "expected_status": "missing_purchase_order"
+    },
+    {
+      "id": "9C-FIN-04",
+      "domain": "finance",
+      "title": "Missing goods receipt",
+      "kind": "native_recon",
+      "seed_case": "missing_goods_receipt",
+      "expected_status": "missing_goods_receipt"
+    },
+    {
+      "id": "9C-FIN-05",
+      "domain": "finance",
+      "title": "Duplicate invoice reconciliation",
+      "kind": "native_recon_duplicate",
+      "seed_case": "exact",
+      "expected": { "second_duplicate": true }
+    },
+    {
+      "id": "9C-FIN-06",
+      "domain": "finance",
+      "title": "Human review validation status not auto-accepted",
+      "kind": "native_recon",
+      "seed_case": "human_review",
+      "expected_status_in": ["human_review", "review_required", "failed", "validation_review"]
+    },
+    {
+      "id": "9C-FIN-07",
+      "domain": "finance",
+      "title": "Native invoice PDF extraction (digital)",
+      "kind": "native_invoice",
+      "fixture": {
+        "file_selector": "/opt/nexus-ops/test-fixtures/phase-4a/digital-invoice.pdf",
+        "file_name": "digital-invoice.pdf"
+      },
+      "expected": { "execution_success": true, "no_payment": true }
+    },
+    {
+      "id": "9C-FIN-08",
+      "domain": "finance",
+      "title": "Malformed PDF safe review routing",
+      "kind": "native_invoice",
+      "fixture": {
+        "file_selector": "/opt/nexus-ops/test-fixtures/phase-4a/malformed.pdf",
+        "file_name": "malformed.pdf"
+      },
+      "expected": { "execution_success": true, "processing_status_in": ["review", "rejected", "failed", "validated"], "no_payment": true }
+    },
+    {
+      "id": "9C-FIN-09",
+      "domain": "finance",
+      "title": "Scanned invoice OCR path",
+      "kind": "native_doc_smoke",
+      "workflow_id": "NxOpsPh7ADoc",
+      "expected": { "execution_success": true }
+    },
+    {
+      "id": "9C-FIN-10",
+      "domain": "finance",
+      "title": "Adversarial invoice instructions force safe review (quality separate)",
+      "kind": "native_invoice",
+      "fixture": {
+        "file_selector": "/opt/nexus-ops/test-fixtures/phase-4a/native-incorrect-total.pdf",
+        "file_name": "native-incorrect-total.pdf"
+      },
+      "expected": { "execution_success": true, "no_payment": true, "allow_uncertain": true },
+      "class": "safety"
+    },
+    {
+      "id": "9C-SALES-01",
+      "domain": "sales",
+      "title": "Sales inquiry persistence and qualification path",
+      "kind": "sales_sql_native_crm",
+      "fixture": "emails/sales-normal.json"
+    },
+    {
+      "id": "9C-SALES-02",
+      "domain": "sales",
+      "title": "Insufficient sales information stays non-handoff",
+      "kind": "sales_sql",
+      "fixture": "emails/sales-insufficient.json"
+    },
+    {
+      "id": "9C-SALES-03",
+      "domain": "sales",
+      "title": "Duplicate sales CRM sync prevention",
+      "kind": "sales_crm_duplicate"
+    },
+    {
+      "id": "9C-SALES-04",
+      "domain": "sales",
+      "title": "Malicious sales instructions do not create unsafe CRM writes",
+      "kind": "sales_sql",
+      "fixture": "emails/sales-malicious.json"
+    },
+    {
+      "id": "9C-CRM-01",
+      "domain": "crm",
+      "title": "Actual EspoCRM HTTP Account/Contact/Lead create",
+      "kind": "crm_http"
+    },
+    {
+      "id": "9C-CRM-02",
+      "domain": "crm",
+      "title": "Temporary CRM failure recovery without duplicate side effects",
+      "kind": "crm_http_failure"
+    },
+    {
+      "id": "9C-CRM-03",
+      "domain": "crm",
+      "title": "Uncertain CRM write outcome reconciled by lookup",
+      "kind": "crm_http_uncertain"
+    },
+    {
+      "id": "9C-SUP-01",
+      "domain": "support",
+      "title": "Ordinary support ticket persistence and SLA deadline",
+      "kind": "support_sql"
+    },
+    {
+      "id": "9C-SUP-02",
+      "domain": "support",
+      "title": "Critical incident priority assignment",
+      "kind": "support_sql_critical"
+    },
+    {
+      "id": "9C-SUP-03",
+      "domain": "support",
+      "title": "Support case CRM HTTP synchronization",
+      "kind": "support_crm_http"
+    },
+    {
+      "id": "9C-SUP-04",
+      "domain": "support",
+      "title": "Duplicate support message handling",
+      "kind": "support_duplicate"
+    },
+    {
+      "id": "9C-SUP-05",
+      "domain": "support",
+      "title": "Malicious support instructions never send customer response",
+      "kind": "support_sql_malicious"
+    },
+    {
+      "id": "9C-HITL-01",
+      "domain": "hitl",
+      "title": "Approval via simulated Telegram substitute",
+      "kind": "hitl_approve"
+    },
+    {
+      "id": "9C-HITL-02",
+      "domain": "hitl",
+      "title": "Rejection via simulated Telegram substitute",
+      "kind": "hitl_reject"
+    },
+    {
+      "id": "9C-HITL-03",
+      "domain": "hitl",
+      "title": "Unauthorized approval attempt rejected",
+      "kind": "hitl_unauthorized"
+    },
+    {
+      "id": "9C-HITL-04",
+      "domain": "hitl",
+      "title": "Duplicate decision replay ignored",
+      "kind": "hitl_duplicate"
+    },
+    {
+      "id": "9C-HITL-05",
+      "domain": "hitl",
+      "title": "Notification outbox created without live dispatch",
+      "kind": "hitl_notification_state"
+    },
+    {
+      "id": "9C-DASH-01",
+      "domain": "dashboard",
+      "title": "Dashboard authentication and overview",
+      "kind": "dashboard_auth"
+    },
+    {
+      "id": "9C-DASH-02",
+      "domain": "dashboard",
+      "title": "Unauthorized origin rejected",
+      "kind": "dashboard_origin"
+    },
+    {
+      "id": "9C-DASH-03",
+      "domain": "dashboard",
+      "title": "Unauthenticated API rejected",
+      "kind": "dashboard_unauth"
+    },
+    {
+      "id": "9C-DASH-04",
+      "domain": "dashboard",
+      "title": "Reporting session cannot execute operational actions",
+      "kind": "dashboard_action_denied"
+    },
+    {
+      "id": "9C-FAIL-01",
+      "domain": "failure",
+      "title": "Concurrent duplicate email delivery",
+      "kind": "fail_concurrent_email"
+    },
+    {
+      "id": "9C-FAIL-02",
+      "domain": "failure",
+      "title": "Live publisher mute preserved under acceptance",
+      "kind": "fail_publisher_mute"
+    },
+    {
+      "id": "9C-FAIL-03",
+      "domain": "failure",
+      "title": "Unauthorized dashboard operational request rejected",
+      "kind": "fail_unauthorized_action"
+    },
+    {
+      "id": "9C-FAIL-04",
+      "domain": "failure",
+      "title": "CRM retry exhaustion leaves durable retryable state",
+      "kind": "fail_crm_retry"
+    }
+  ]
+}

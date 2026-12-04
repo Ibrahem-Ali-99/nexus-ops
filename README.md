@@ -15,6 +15,10 @@ It helps operations teams triage inbound work, prepare finance and CRM records, 
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square)
 ![Dashboard](https://img.shields.io/badge/Dashboard-FastAPI%20%2B%20React-009688?style=flat-square)
 
+<!-- Badges resolve after workflows exist on the public GitHub repository. -->
+[![CI Verify](https://github.com/Ibrahem-Ali-99/nexus-ops/actions/workflows/ci-verify.yml/badge.svg)](https://github.com/Ibrahem-Ali-99/nexus-ops/actions/workflows/ci-verify.yml)
+[![CI Linux IQ](https://github.com/Ibrahem-Ali-99/nexus-ops/actions/workflows/ci-linux-iq.yml/badge.svg)](https://github.com/Ibrahem-Ali-99/nexus-ops/actions/workflows/ci-linux-iq.yml)
+
 ---
 
 ## Product overview
@@ -183,6 +187,29 @@ Original NEXUS OPS code is copyright © 2026 Ibrahem Ali. All rights reserved. S
 
 Third-party runtime components (including n8n, PostgreSQL, Ollama, EspoCRM, MariaDB and dashboard libraries) remain owned by their respective copyright holders. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
+## Verification evidence
+
+Independent verification is split deliberately so badges and reports cannot be mistaken for production readiness, security certification or customer validation.
+
+| Lane | What it proves | Where it runs |
+| --- | --- | --- |
+| **A — Standard CI** | Static validation, unit/contract tests, workflow graph, dashboard build/`tsc`/backend compile, packaging sanitization, Docker builds, secret scans, advisory npm/Trivy | GitHub-hosted `ubuntu-latest` (`.github/workflows/ci-verify.yml`) |
+| **B — Linux IQ** | Disposable install: packaging, secrets init, Postgres, migrations, invariants, bootstrap, n8n/EspoCRM/dashboard health — **without** pulling `qwen3:8b` | GitHub-hosted Linux (`.github/workflows/ci-linux-iq.yml`) |
+| **C — Reference-model acceptance** | Native n8n + Ollama `qwen3:8b` business acceptance | Suitable GPU/local greenfield hardware; not claimed as free-runner proof |
+
+**Phase 9C native acceptance (44/44)** is committed historical evidence from the isolated greenfield host. It is **not** presented as a GitHub-hosted execution result unless a GitHub job with provenance label `github_hosted` actually reproduces it. Gmail/Telegram remain simulated or inactive in that suite; EspoCRM HTTP was exercised for real.
+
+Reproduction (local greenfield):
+
+```powershell
+py -3 scripts/run_phase_9c_acceptance.py
+py -3 scripts/ci/run_static_checks.py
+py -3 scripts/ci/run_unit_checks.py
+py -3 scripts/ci/run_security_checks.py
+```
+
+Details: [Phase 9D CI/CD verification](docs/phase-9d-ci-cd-verification.md) · [Phase 9C acceptance](docs/phase-9c-end-to-end-acceptance.md)
+
 ## Current limitations
 
 - Scanned invoice extraction quality remains limited.
@@ -190,7 +217,8 @@ Third-party runtime components (including n8n, PostgreSQL, Ollama, EspoCRM, Mari
 - Human-rated support draft quality is unmeasured.
 - External Gmail / Telegram / live CRM write paths are inactive in the documented localhost posture and are not claimed as verified production integrations.
 - Broader production requirements (TLS, remote access, image advisories, off-host backup custody, multi-operator governance) remain open.
-- Clean-machine installation of this public snapshot has not been re-verified on a blank host; treat deployment docs as guidance and validate on the target environment.
+- Free GitHub-hosted runners do not provide NVIDIA GPUs; warm CPU inference for `qwen3:8b` was measured ~151s and is not interactive-capable.
+- GitHub-hosted verification must succeed on GitHub before CI badges are treated as green evidence; local packaging alone is insufficient.
 
 ---
 

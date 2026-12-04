@@ -1,0 +1,9 @@
+{
+  "message_id": "phase9c-support-normal-{{CORR}}",
+  "sender": "casey.user@example.invalid",
+  "subject": "Cannot access invoice history",
+  "body": "Hi support, I cannot open invoice history in the portal since this morning. Account casey.user@example.invalid. Please help restore access.",
+  "received_at": "2026-12-04T12:05:00Z",
+  "has_attachments": false,
+  "source": "phase9c-synthetic"
+}

@@ -1,0 +1,20 @@
+{
+  "model": "qwen3:8b",
+  "mode": "cpu_one_off_container",
+  "total_probe_seconds": 170.87,
+  "first_generate": {
+    "seconds": 18.82,
+    "exit_code": 0,
+    "stdout_tail": "s me to reply with exactly \"OK\". Let me make sure I understand the request correctly. They specified that the response should be exactly \"OK\" without any additional text. I need to check if there are any hidden instructions or if they want a different kind of response. Since the query is straightforward, I should just output \"OK\" as instructed. No need for any extra explanations or formatting. Let me confirm once more to avoid any mistakes. Yep, the answer is simply \"OK\".\n...done thinking.\n\nOK\n\n",
+    "timed_out": false
+  },
+  "warm_generate": {
+    "seconds": 150.6,
+    "exit_code": 0,
+    "stdout_tail": "eems redundant. \n\nAlternatively, maybe \"accounting\" since invoices are part of accounting. \n\nBut I think the best answer here is \"expense\" or \"supplies.\" Wait, the user might be looking for a classification in a specific context, like a company's expense categories. If so, \"office supplies\" is the category, but the user wants one word. So \"supplies\" would be the answer. \n\nYes, I think that's it. The invoice is for office supplies, so the classification is \"supplies.\"\n...done thinking.\n\nExpense\n\n",
+    "timed_out": false
+  },
+  "docker_stats": "5.776GiB / 13.65GiB\t42.31%",
+  "practical": false,
+  "note": "Same qwen3:8b weights; no smaller model substitution. 180s generate timeout."
+}

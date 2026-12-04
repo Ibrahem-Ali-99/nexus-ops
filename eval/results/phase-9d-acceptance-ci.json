@@ -1,0 +1,25 @@
+{
+  "phase": "9D",
+  "kind": "acceptance_ci_bridge",
+  "mode": "historical",
+  "historical": {
+    "ok": true,
+    "provenance": "historical_local_greenfield",
+    "github_hosted": false,
+    "correlation_id": "d3d254f21737",
+    "summary": {
+      "total": 44,
+      "passed": 44,
+      "failed": 0,
+      "skipped": 0,
+      "native_workflow_scenarios": 20,
+      "actual_crm_http_scenarios": 6,
+      "simulated_provider_scenarios": 23,
+      "duration_s": 253.50472378730774,
+      "full_acceptance": true,
+      "acceptance_verdict": "All scenarios passed; native workflows and CRM HTTP exercised; operational stack preserved.",
+      "critical_failed": []
+    },
+    "warning": "This artifact was generated outside GitHub-hosted runners unless separately reproduced."
+  }
+}

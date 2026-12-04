@@ -1,0 +1,29 @@
+{
+  "kind": "operational_baseline",
+  "mode": "read_only",
+  "compose_project": "nexus-ops",
+  "containers": [
+    "nexus-ops-dashboard-1\tUp 2 hours (healthy)\t127.0.0.1:5690->8000/tcp",
+    "nexus-ops-espocrm-1\tUp 2 hours (healthy)\t127.0.0.1:5680->80/tcp",
+    "nexus-ops-n8n-1\tUp 2 hours (healthy)\t127.0.0.1:5679->5678/tcp",
+    "nexus-ops-postgres-1\tUp 2 hours (healthy)\t5432/tcp",
+    "nexus-ops-ollama-1\tUp 2 hours (healthy)\t11434/tcp",
+    "nexus-ops-espocrm-daemon-1\tUp 2 hours (healthy)\t80/tcp",
+    "nexus-ops-espocrm-db-1\tUp 2 hours (healthy)\t3306/tcp"
+  ],
+  "volumes": [
+    "nexus-ops-espocrm-custom",
+    "nexus-ops-espocrm-custom-client",
+    "nexus-ops-espocrm-data",
+    "nexus-ops-espocrm-db-data",
+    "nexus-ops-n8n-data",
+    "nexus-ops-ollama-models",
+    "nexus-ops-postgres-data"
+  ],
+  "networks": [
+    "nexus-ops-espocrm-frontend",
+    "nexus-ops-espocrm-internal",
+    "nexus-ops_default"
+  ],
+  "captured_at": "2026-12-04T14:31:15.986726+00:00"
+}

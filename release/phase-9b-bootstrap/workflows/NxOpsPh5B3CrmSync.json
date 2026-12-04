@@ -1,0 +1,545 @@
+{
+  "name": "NEXUS OPS | CRM Synchronization",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "crm-receive",
+      "name": "Receive CRM Synchronization",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -880,
+        0
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "inquiry_id",
+              "type": "number"
+            },
+            {
+              "name": "worker_id",
+              "type": "string"
+            },
+            {
+              "name": "lease_seconds",
+              "type": "number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "crm-user",
+      "name": "Get EspoCRM API User",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -660,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://espocrm/api/v1/App/user",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "crm-prepare",
+      "name": "Prepare Durable CRM Work",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -440,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.prepare_sales_crm_sync($1::bigint);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ Number($(\"Receive CRM Synchronization\").first().json.inquiry_id) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "crm-claim",
+      "name": "Claim CRM Sync Lease",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -220,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT p.qualification_status, c.*, nexus_ops.sales_crm_claim_has_uncertain_attempt(c.crm_sync_id, $2::text) AS uncertain_create FROM (VALUES ($1::bigint, $4::text)) AS p(inquiry_id, qualification_status) LEFT JOIN LATERAL nexus_ops.claim_sales_crm_sync_for_inquiry(p.inquiry_id, $2::text, $3::integer) AS c ON true;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Receive CRM Synchronization\").first().json.inquiry_id, ($(\"Receive CRM Synchronization\").first().json.worker_id || 'n8n-crm') + ':' + $execution.id, Math.max(100, Math.min(900, Number($(\"Receive CRM Synchronization\").first().json.lease_seconds || 120))), $json.qualification_status ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "crm-lease-present",
+      "name": "CRM Lease Acquired",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "crm-create",
+              "leftValue": "={{ $json.crm_sync_id ? 'claimed' : 'empty' }}",
+              "rightValue": "claimed",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      }
+    },
+    {
+      "id": "crm-plan",
+      "name": "Build CRM Request Plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const row = $json;\nconst payload = row.payload;\nconst apiUser = $('Get EspoCRM API User').first().json;\nconst userId = apiUser.body?.user?.id ?? apiUser.body?.id ?? null;\nconst base = 'http://espocrm/api/v1';\nconst marker = '[nexus-ops-correlation:' + row.correlation_id + ']';\nconst names = String(row.contact_name || payload.name || '').trim().split(/\\s+/).filter(Boolean);\nconst person = {\n  firstName: names.slice(0, -1).join(' '),\n  lastName: names.at(-1) || 'NEXUS OPS inquiry',\n  emailAddress: row.contact_email ?? null,\n};\nconst descriptions = (value) => value ? marker + '\\n' + value : marker;\nconst dueDate = payload.due_at\n  ? new Date(payload.due_at).toISOString().slice(0, 19).replace('T', ' ')\n  : null;\nconst definitions = {\n  organization: ['Account', { name: payload.name, description: marker }],\n  contact: ['Contact', { ...person, accountId: row.account_crm_id, description: marker }],\n  sales_lead: ['Lead', {\n    ...person, accountName: row.account_name, status: 'New',\n    description: descriptions(payload.summary || payload.requirements || payload.interest),\n  }],\n  follow_up_task: ['Task', {\n    name: payload.subject, description: descriptions(payload.description), status: 'Not Started',\n    priority: payload.priority === 'urgent' ? 'High' : payload.priority === 'low' ? 'Low' : 'Normal',\n    dateEnd: dueDate, parentType: 'Lead', parentId: row.lead_crm_id,\n  }],\n};\nconst [resource, fields] = definitions[row.entity_type];\nconst body = { ...fields, assignedUserId: userId };\nconst createUrl = base + '/' + resource;\nconst search = { maxSize: 2, where: [{ type: 'startsWith', attribute: 'description', value: marker }] };\nconst lookupUrl = row.current_crm_entity_id\n  ? createUrl + '/' + encodeURIComponent(row.current_crm_entity_id)\n  : createUrl + '?searchParams=' + encodeURIComponent(JSON.stringify(search));\nconst raw = JSON.stringify(payload);\nlet hash = 2166136261;\nfor (let i = 0; i < raw.length; i += 1) hash = Math.imul(hash ^ raw.charCodeAt(i), 16777619);\nreturn { json: {\n  ...row, resource, marker, body, lookup_url: lookupUrl, create_url: createUrl,\n  api_user_status: Number(apiUser.statusCode) || null,\n  worker_id: ($('Receive CRM Synchronization').first().json.worker_id || 'n8n-crm') + ':' + $execution.id,\n  started_at_ms: Date.now(), source_fingerprint: (hash >>> 0).toString(16).padStart(8, '0'),\n} };"
+      }
+    },
+    {
+      "id": "crm-lookup",
+      "name": "Find By Correlation Marker",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Build CRM Request Plan').item.json.lookup_url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "crm-classify",
+      "name": "Classify CRM Lookup",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const plan = $('Build CRM Request Plan').item.json;\nconst response = $json;\nconst status = Number(response.statusCode) || null;\nconst body = response.body ?? {};\nconst results = body.id ? [body] : body.list;\nconst matches = Array.isArray(results)\n  ? results.filter((record) => String(record.description ?? '').startsWith(plan.marker))\n  : [];\nlet outcome = 'create';\nlet failure = null;\nlet message = null;\nlet id = null;\nif ([401, 403].includes(status) || [401, 403].includes(plan.api_user_status)) {\n  failure = status === 403 || plan.api_user_status === 403 ? 'authorization' : 'authentication';\n  message = 'EspoCRM denied the synchronization request.';\n  outcome = 'review';\n} else if (!status || !plan.body.assignedUserId || status === 408 || status === 429 || status >= 500) {\n  failure = 'service_unavailable';\n  message = 'EspoCRM identity or lookup was unavailable.';\n  outcome = 'retryable_failure';\n} else if (plan.current_crm_entity_id && (status === 404 || (status === 200 && matches.length !== 1))) {\n  failure = 'conflict';\n  message = 'The known CRM record is missing or its correlation marker changed.';\n  outcome = 'conflict';\n} else if (status >= 400) {\n  failure = 'validation';\n  message = 'EspoCRM rejected the lookup.';\n  outcome = 'review';\n} else if (!Array.isArray(results)) {\n  failure = 'service_unavailable';\n  message = 'EspoCRM lookup returned an unexpected response.';\n  outcome = 'retryable_failure';\n} else if (matches.length > 1 || (matches.length === 1 && Object.entries(plan.body).some(\n  ([key, expected]) => (matches[0][key] ?? '') !== (expected ?? '')\n))) {\n  failure = 'conflict';\n  message = 'Correlation is ambiguous or a synchronized CRM field differs.';\n  outcome = 'conflict';\n} else if (matches.length === 1) {\n  outcome = 'succeeded';\n  id = matches[0].id;\n} else if (plan.uncertain_create) {\n  outcome = 'retryable_failure';\n  failure = 'timeout_uncertain';\n  message = 'Waiting for evidence of an earlier uncertain create.';\n}\nreturn { json: {\n  ...plan, outcome, failure_class: failure, error_summary: message, crm_entity_id: id,\n  http_status: [401, 403].includes(status) ? status : [401, 403].includes(plan.api_user_status) ? plan.api_user_status : status,\n  crm_entity_type: plan.resource,\n} };"
+      }
+    },
+    {
+      "id": "crm-create-if",
+      "name": "Create Missing CRM Record",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "crm-create",
+              "leftValue": "={{ $json.outcome }}",
+              "rightValue": "create",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      }
+    },
+    {
+      "id": "crm-create",
+      "name": "Create CRM Record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Build CRM Request Plan').item.json.create_url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Build CRM Request Plan').item.json.body) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 15000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "={{ $('Build CRM Request Plan').item.json.resource === 'Lead' ? 'X-Skip-Duplicate-Check' : 'Accept' }}",
+              "value": "={{ $('Build CRM Request Plan').item.json.resource === 'Lead' ? 'true' : 'application/json' }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "crm-normalize-create",
+      "name": "Normalize CRM Create Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const plan = $('Classify CRM Lookup').item.json;\nconst status = Number($json.statusCode) || null;\nconst id = $json.body?.id ?? null;\nconst ok = status >= 200 && status < 300 && Boolean(id);\nconst uncertain = !status || status === 408 || status === 429 || status >= 500 || (status >= 200 && status < 300 && !id);\nreturn { json: {\n  ...plan, outcome: ok ? 'succeeded' : uncertain ? 'uncertain' : status === 409 ? 'conflict' : 'review',\n  failure_class: ok ? null : uncertain ? 'timeout_uncertain' : status === 401 ? 'authentication' : status === 403 ? 'authorization' : status === 409 ? 'conflict' : 'validation',\n  error_summary: ok ? null : 'EspoCRM create did not return a durable record identifier.',\n  crm_entity_id: id, http_status: status, latency_ms: Date.now() - plan.started_at_ms,\n} };"
+      }
+    },
+    {
+      "id": "crm-normalize-review",
+      "name": "Normalize CRM Lookup Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        220
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "return { json: { ...$json, latency_ms: Date.now() - $json.started_at_ms } };"
+      }
+    },
+    {
+      "id": "crm-record",
+      "name": "Record CRM Sync Outcome",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.record_sales_crm_sync_outcome($1::bigint,$2::text,$3::text,$4::integer,$5::text,$6::text,$7::text,$8::text,$9::text,$10::integer,$11::text,$12::jsonb);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $json.crm_sync_id, String($json.worker_id), String($json.outcome), $json.http_status ? Number($json.http_status) : null, $json.crm_entity_type || null, $json.crm_entity_id || null, $json.correlation_id || null, $json.failure_class || null, $json.error_summary || null, $json.latency_ms ?? null, $json.source_fingerprint || null, JSON.stringify({ execution_id: $execution.id, entity_type: $json.entity_type, operation: $json.operation }) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "crm-format",
+      "name": "Format CRM Synchronization Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const row = $input.first().json;\nreturn [{ json: {\n  schema_version: '5B.3', execution_id: $execution.id,\n  result: row.sync_status ?? (row.qualification_status === 'qualified' ? 'no_claim' : 'review'),\n  item_count: row.crm_sync_id ? 1 : 0, results: row.crm_sync_id ? [row] : [], no_external_action: true,\n} }];"
+      }
+    }
+  ],
+  "connections": {
+    "Receive CRM Synchronization": {
+      "main": [
+        [
+          {
+            "node": "Get EspoCRM API User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get EspoCRM API User": {
+      "main": [
+        [
+          {
+            "node": "Prepare Durable CRM Work",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Durable CRM Work": {
+      "main": [
+        [
+          {
+            "node": "Claim CRM Sync Lease",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim CRM Sync Lease": {
+      "main": [
+        [
+          {
+            "node": "CRM Lease Acquired",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CRM Lease Acquired": {
+      "main": [
+        [
+          {
+            "node": "Build CRM Request Plan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format CRM Synchronization Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build CRM Request Plan": {
+      "main": [
+        [
+          {
+            "node": "Find By Correlation Marker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find By Correlation Marker": {
+      "main": [
+        [
+          {
+            "node": "Classify CRM Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify CRM Lookup": {
+      "main": [
+        [
+          {
+            "node": "Create Missing CRM Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Missing CRM Record": {
+      "main": [
+        [
+          {
+            "node": "Create CRM Record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Normalize CRM Lookup Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create CRM Record": {
+      "main": [
+        [
+          {
+            "node": "Normalize CRM Create Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize CRM Create Result": {
+      "main": [
+        [
+          {
+            "node": "Record CRM Sync Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize CRM Lookup Result": {
+      "main": [
+        [
+          {
+            "node": "Record CRM Sync Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record CRM Sync Outcome": {
+      "main": [
+        [
+          {
+            "node": "Format CRM Synchronization Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "staticData": null,
+  "tags": [],
+  "id": "NxOpsPh5B3CrmSync"
+}

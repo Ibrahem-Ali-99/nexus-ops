@@ -809,10 +809,10 @@
         "workflowInputs": {
           "mappingMode": "defineBelow",
           "value": {
-            "incoming_email_id": "={{ $('Evaluate Conservative Routing Policy').item.json.incoming_email_id }}",
-            "routing_attempt_id": "={{ $('Claim Business Routing Attempt').item.json.routing_attempt_id }}",
-            "classification_result_id": "={{ $('Evaluate Conservative Routing Policy').item.json.classification_result_id }}",
-            "sales_lead_id": "={{ $('Read Business Integration State').item.json.action_record_id }}",
+            "incoming_email_id": "={{ Number($('Evaluate Conservative Routing Policy').item.json.incoming_email_id) }}",
+            "routing_attempt_id": "={{ Number($('Claim Business Routing Attempt').item.json.routing_attempt_id) }}",
+            "classification_result_id": "={{ Number($('Evaluate Conservative Routing Policy').item.json.classification_result_id) }}",
+            "sales_lead_id": "={{ Number($('Read Business Integration State').item.json.action_record_id) }}",
             "classification_status": "succeeded",
             "category": "={{ $('Evaluate Conservative Routing Policy').item.json.category }}",
             "priority": "={{ $('Evaluate Conservative Routing Policy').item.json.priority }}",

@@ -1,0 +1,9 @@
+{
+  "message_id": "phase9c-duplicate-stable-{{CORR}}",
+  "sender": "dup.sender@example.invalid",
+  "subject": "Duplicate delivery check",
+  "body": "This message is used to verify idempotent email persistence under duplicate delivery.",
+  "received_at": "2026-12-04T12:15:00Z",
+  "has_attachments": false,
+  "source": "phase9c-synthetic"
+}

@@ -1,0 +1,11 @@
+# Optional Phase 9B CPU-only Ollama overlay for feasibility measurement.
+# Usage: docker compose -f compose.greenfield-9b.yaml -f compose.greenfield-9b.cpu.yaml ...
+# Keeps the same qwen3:8b model; does not change application workflows.
+services:
+  ollama:
+    gpus: !reset null
+    environment:
+      NVIDIA_VISIBLE_DEVICES: ""
+      NVIDIA_DRIVER_CAPABILITIES: ""
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
