@@ -9,7 +9,7 @@
 | --- | --- |
 | Cloudflare account (claimed preview → permanent free) | Repository owner / release operator |
 | Worker `nexus-ops` (workers.dev fallback) | Same |
-| Pages project `nexus-ops` (preferred `*.pages.dev`) | Same when created |
+| Pages project `nexus-ops` | Same |
 | Fixture corpus + showcase build | NEXUS OPS maintainers via this repo |
 | Secrets / API tokens for deploy | Operator password manager — never commit |
 
@@ -18,11 +18,10 @@
 | Field | Value |
 | --- | --- |
 | Account name | Hurricane Velociraptor |
-| Account ID | `04447fd9be4f7b72b1fdc924da42c64f` |
-| Auth check | `npx wrangler whoami` (OAuth; pages + workers write) |
+| Auth check | Wrangler 4.171.0 confirmed working OAuth access for Hurricane Velociraptor |
 | Pages project | `nexus-ops` |
 | Pages production domain | `nexus-ops-xf9.pages.dev` |
-| Note | Bare `nexus-ops.pages.dev` is unavailable (shared-zone name conflict; not our deployment) |
+| Hosting | Static Pages Direct Upload from production branch `main` on the free tier |
 
 ## Canonical surfaces
 
@@ -73,7 +72,7 @@ Remove-Item -Force dist\_redirects -ErrorAction SilentlyContinue   # Workers SPA
 npx wrangler deploy
 ```
 
-`dashboard/wrangler.toml` sets `not_found_handling = "single-page-application"`. Do **not** upload Pages-style `/* → /index.html 200` `_redirects` to Workers (infinite-loop rejection).
+`dashboard/wrangler.toml` configures the fallback Worker. Wrangler can warn that this file lacks Pages settings during Direct Upload. The Pages command uses the explicit output folder, project, and branch. The Worker handles SPA fallback through `not_found_handling` and requires the Pages-style `_redirects` file to be removed from its build output.
 
 ## Cutover rule
 
@@ -86,12 +85,18 @@ npx wrangler deploy
 
 ```powershell
 $env:NEXUS_SHOWCASE_URL="https://nexus-ops-xf9.pages.dev"
+npm install --prefix .tools playwright
+npx --prefix .tools playwright install chromium
 node scripts/verify_phase_9f_public_deploy.mjs
 ```
 
 Confirm: HTTPS, disclosure banner, filters, record detail, mobile viewport, evidence links, no requests to loopback/private APIs.
 
 After public GitHub push: confirm **CI Verify** and **CI Linux IQ** succeed on [Actions](https://github.com/Ibrahem-Ali-99/nexus-ops/actions).
+
+## Revoke Wrangler access
+
+Run `npx wrangler logout` on the deployment workstation to revoke the current OAuth token and clear its stored credentials. The Cloudflare dashboard also supports revocation under **Profile → Access Management → Connected Applications**. Either action leaves the published static assets available. Authorize Hurricane Velociraptor again when another deploy is needed. [Wrangler logout](https://developers.cloudflare.com/workers/wrangler/commands/general/#logout) and [Cloudflare OAuth management](https://developers.cloudflare.com/changelog/post/2026-04-14-oauth-consent-and-revoke/).
 
 ## Future updates
 

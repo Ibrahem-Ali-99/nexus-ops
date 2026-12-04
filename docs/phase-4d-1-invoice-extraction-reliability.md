@@ -42,7 +42,7 @@ Each final fixture has one invoice audit event, one reconciliation audit event, 
 
 The fresh matched PDF is:
 
-`D:\NEXUS OPS\tests\fixtures\phase-4d-1\phase-4d1-r3-matched-table.pdf`
+`tests/fixtures/phase-4d-1/phase-4d1-r3-matched-table.pdf`
 
 Container path for the synthetic/native harness:
 

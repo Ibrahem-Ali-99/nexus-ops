@@ -20,7 +20,7 @@ const receive = trigger({
         { name: 'pdf_base64', type: 'string' },
       ] },
     },
-    output: [{ gmail_message_id: 'phase-4d-message', gmail_thread_id: 'phase-4d-thread', label_name: 'NEXUS_OPS_TEST', label_id: 'Label_8285720738234938675', mock_mode: true, mock_message: '{}', correlation_id: 'gmail:phase-4d-message', received_at: '2026-11-29T10:00:00.000Z', max_bytes: '10485760', max_attachments: '10', pdf_base64: '' }],
+    output: [{ gmail_message_id: 'phase-4d-message', gmail_thread_id: 'phase-4d-thread', label_name: 'NEXUS_OPS_TEST', label_id: 'Label_NEXUS_OPS_TEST', mock_mode: true, mock_message: '{}', correlation_id: 'gmail:phase-4d-message', received_at: '2026-11-29T10:00:00.000Z', max_bytes: '10485760', max_attachments: '10', pdf_base64: '' }],
   },
 });
 
@@ -64,7 +64,7 @@ const mockedMetadata = node({
   config: {
     name: 'Use Mock Gmail users.messages.get Response', position: [-960, -120],
     parameters: { mode: 'runOnceForEachItem', language: 'javaScript', jsCode: `return { json: $('Normalize Selective Gmail Retrieval Request').item.json.mock_message || {} };` },
-    output: [{ id: 'phase-4d-message', threadId: 'phase-4d-thread', labelIds: ['Label_8285720738234938675'], payload: { mimeType: 'multipart/mixed', parts: [] } }],
+    output: [{ id: 'phase-4d-message', threadId: 'phase-4d-thread', labelIds: ['Label_NEXUS_OPS_TEST'], payload: { mimeType: 'multipart/mixed', parts: [] } }],
   },
 });
 
@@ -99,7 +99,7 @@ if (!source.mock_mode && message.id !== source.gmail_message_id) return [{ json:
   label_name: source.label_name, correlation_id: source.correlation_id,
   metadata: { reason: 'gmail_metadata_message_mismatch' },
 } }];
-if (!source.mock_mode && (!Array.isArray(message.labelIds) || !message.labelIds.includes('Label_8285720738234938675'))) return [{ json: {
+if (!source.mock_mode && (!Array.isArray(message.labelIds) || !message.labelIds.includes('Label_NEXUS_OPS_TEST'))) return [{ json: {
   should_retrieve: false, retrieval_action: 'rejected_label', retrieval_status: 'rejected',
   gmail_message_id: source.gmail_message_id, gmail_thread_id: source.gmail_thread_id,
   label_name: source.label_name, correlation_id: source.correlation_id,

@@ -3,7 +3,7 @@
   "results": [
     {
       "cmd": [
-        "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "python",
         "-m",
         "unittest",
         "tests.test_docker_resource_guard"
@@ -15,8 +15,8 @@
     },
     {
       "cmd": [
-        "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
-        "D:\\NEXUS OPS\\tests\\phase-7b-4-commercial-calculator.py"
+        "python",
+        "tests/phase-7b-4-commercial-calculator.py"
       ],
       "ok": true,
       "exit_code": 0,
@@ -27,7 +27,7 @@
       "cmd": [
         "node",
         "--test",
-        "D:\\NEXUS OPS\\tests\\phase-7a-adapters.test.cjs"
+        "tests/phase-7a-adapters.test.cjs"
       ],
       "ok": true,
       "exit_code": 0,
@@ -38,7 +38,7 @@
       "cmd": [
         "node",
         "--test",
-        "D:\\NEXUS OPS\\tests\\phase-7b-3a-untrusted-text.test.cjs"
+        "tests/phase-7b-3a-untrusted-text.test.cjs"
       ],
       "ok": true,
       "exit_code": 0,
@@ -49,7 +49,7 @@
       "cmd": [
         "node",
         "--test",
-        "D:\\NEXUS OPS\\tests\\phase-7b-3d-support-priority.test.cjs"
+        "tests/phase-7b-3d-support-priority.test.cjs"
       ],
       "ok": true,
       "exit_code": 0,
@@ -60,7 +60,7 @@
       "cmd": [
         "node",
         "--test",
-        "D:\\NEXUS OPS\\tests\\phase-7b-3c-1-invoice-trust.test.cjs"
+        "tests/phase-7b-3c-1-invoice-trust.test.cjs"
       ],
       "ok": true,
       "exit_code": 0,

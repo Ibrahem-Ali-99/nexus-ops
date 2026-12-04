@@ -1,29 +1,29 @@
 {
   "phase": "9F",
   "kind": "public_deploy_verification",
-  "generated_at": "2026-12-04T20:48:21.392Z",
+  "generated_at": "2026-12-04T22:00:34.939Z",
   "url": "https://nexus-ops-xf9.pages.dev",
   "ok": true,
-  "passed": 28,
+  "passed": 32,
   "failed": 0,
   "performance": {
-    "home_networkidle_ms": 4978,
+    "home_networkidle_ms": 1180,
     "home_status": 200,
-    "route_inbox_ms": 1186,
-    "route_finance_ms": 1192,
-    "route_sales_ms": 1143,
-    "route_support_ms": 1158,
-    "route_review_ms": 1331,
-    "route_monitoring_ms": 1112,
-    "route_audit_ms": 1165,
-    "mobile_home_networkidle_ms": 1401
+    "route_inbox_ms": 944,
+    "route_finance_ms": 857,
+    "route_sales_ms": 805,
+    "route_support_ms": 812,
+    "route_review_ms": 811,
+    "route_monitoring_ms": 818,
+    "route_audit_ms": 819,
+    "mobile_home_networkidle_ms": 1119
   },
   "screenshots_dir": "eval/results/phase-9f-public-screenshots",
   "checks": [
     {
       "name": "https_home",
       "ok": true,
-      "detail": "200 in 4978ms"
+      "detail": "200 in 1180ms"
     },
     {
       "name": "disclosure_banner",
@@ -56,6 +56,11 @@
       "detail": "origin=all days=0 metrics=4"
     },
     {
+      "name": "analytics_chart",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "filters_synthetic",
       "ok": true,
       "detail": "synthetic metrics=4"
@@ -63,37 +68,37 @@
     {
       "name": "route_inbox",
       "ok": true,
-      "detail": "200 shell=1 1186ms"
+      "detail": "200 shell=1 944ms"
     },
     {
       "name": "route_finance",
       "ok": true,
-      "detail": "200 shell=1 1192ms"
+      "detail": "200 shell=1 857ms"
     },
     {
       "name": "route_sales",
       "ok": true,
-      "detail": "200 shell=1 1143ms"
+      "detail": "200 shell=1 805ms"
     },
     {
       "name": "route_support",
       "ok": true,
-      "detail": "200 shell=1 1158ms"
+      "detail": "200 shell=1 812ms"
     },
     {
       "name": "route_review",
       "ok": true,
-      "detail": "200 shell=1 1331ms"
+      "detail": "200 shell=1 811ms"
     },
     {
       "name": "route_monitoring",
       "ok": true,
-      "detail": "200 shell=1 1112ms"
+      "detail": "200 shell=1 818ms"
     },
     {
       "name": "route_audit",
       "ok": true,
-      "detail": "200 shell=1 1165ms"
+      "detail": "200 shell=1 819ms"
     },
     {
       "name": "record_detail",
@@ -106,9 +111,29 @@
       "detail": "panels=4"
     },
     {
+      "name": "execution_trace_timeline",
+      "ok": true,
+      "detail": "https://nexus-ops-xf9.pages.dev/monitoring/traces/email:146"
+    },
+    {
+      "name": "approval_history_panel",
+      "ok": true,
+      "detail": "https://nexus-ops-xf9.pages.dev/review/approval/42"
+    },
+    {
+      "name": "approval_history_entries",
+      "ok": true,
+      "detail": "https://nexus-ops-xf9.pages.dev/review/approval/42"
+    },
+    {
+      "name": "mutation_controls_disabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "mobile_responsive",
       "ok": true,
-      "detail": "200 1401ms"
+      "detail": "200 1119ms"
     },
     {
       "name": "mobile_route_inbox",
@@ -128,27 +153,22 @@
     {
       "name": "no_local_infrastructure_requests",
       "ok": true,
-      "detail": "scanned=97"
+      "detail": "scanned=106"
     },
     {
       "name": "same_origin_only",
       "ok": true,
+      "detail": "external=0"
+    },
+    {
+      "name": "no_api_or_write_requests",
+      "ok": true,
       "detail": ""
     },
     {
-      "name": "mutations_blocked_client",
+      "name": "no_failed_browser_assets",
       "ok": true,
-      "detail": "{\"blocked\":true,\"message\":\"read-only\"}"
-    },
-    {
-      "name": "public_deploy_authorized_runtime",
-      "ok": true,
-      "detail": "https://nexus-ops-xf9.pages.dev"
-    },
-    {
-      "name": "live_ai_flag_meta",
-      "ok": true,
-      "detail": "validated via disclosure + meta.json earlier"
+      "detail": ""
     },
     {
       "name": "meta_live_ai_false",
@@ -161,6 +181,6 @@
       "detail": ""
     }
   ],
-  "request_count": 97,
-  "note": "Verified from automation against the public host only. Temporary workers.dev URL pending Cloudflare claim / Pages cutover."
+  "request_count": 106,
+  "note": "Browser verification against the public static host. Timings include Playwright network-idle settling."
 }

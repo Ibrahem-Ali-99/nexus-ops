@@ -1,7 +1,7 @@
 {
   "phase": "9F",
   "kind": "showcase_verification",
-  "generated_at": "2026-12-04T18:56:26+00:00",
+  "generated_at": "2026-12-04T21:58:00+00:00",
   "ok": true,
   "passed": 23,
   "failed": 0,
@@ -9,7 +9,7 @@
     {
       "name": "fixtures_present",
       "ok": true,
-      "detail": "routes=498"
+      "detail": "routes=502"
     },
     {
       "name": "disclosure_meta",

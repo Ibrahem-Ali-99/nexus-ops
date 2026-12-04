@@ -7,7 +7,7 @@ const gmailTrigger = trigger({
     parameters: {
       pollTimes: { item: [{ mode: 'everyX', value: 5, unit: 'minutes' }] },
       authentication: 'oAuth2', event: 'messageReceived', simple: false, maxResults: 10,
-      filters: { q: '-label:NEXUS_OPS_HANDLED -in:spam -in:trash', readStatus: 'both', includeSpamTrash: false, includeDrafts: false, labelIds: ['Label_8285720738234938675'] },
+      filters: { q: '-label:NEXUS_OPS_HANDLED -in:spam -in:trash', readStatus: 'both', includeSpamTrash: false, includeDrafts: false, labelIds: ['Label_NEXUS_OPS_TEST'] },
       options: { downloadAttachments: false },
     },
     credentials: { gmailOAuth2: newCredential('NEXUS OPS Gmail OAuth2') },
@@ -34,7 +34,7 @@ const names = [];
 const visit = (value) => { if (!value || typeof value !== 'object') return; if (Array.isArray(value)) return value.forEach(visit); const name = textValue(value.filename || value.name); if (name) names.push(name); if (Array.isArray(value.parts)) value.parts.forEach(visit); };
 visit(input.attachments); visit(input.parts); visit(input.payload);
 const labelIds = Array.isArray(input.labelIds) ? input.labelIds.map(textValue) : [];
-const labelAllowed = labelIds.includes('Label_8285720738234938675') || textValue(input.label_name) === 'NEXUS_OPS_TEST';
+const labelAllowed = labelIds.includes('Label_NEXUS_OPS_TEST') || textValue(input.label_name) === 'NEXUS_OPS_TEST';
 const uniqueNames = [...new Set(names)];
 const metadataPresent = ['attachments', 'parts', 'payload'].some((key) => Object.prototype.hasOwnProperty.call(input, key));
 const attachmentDiscoveryStatus = metadataPresent ? (uniqueNames.length > 0 ? 'confirmed_present' : 'confirmed_none') : 'unknown_requires_api_discovery';
@@ -84,7 +84,7 @@ const runSelective = node({
         gmail_message_id: "={{ $('Normalize Gmail Message Adapter').item.json.message_id }}",
         gmail_thread_id: "={{ $('Normalize Gmail Message Adapter').item.json.thread_id }}",
         label_name: "={{ $('Normalize Gmail Message Adapter').item.json.label_name }}",
-        label_id: 'Label_8285720738234938675', mock_mode: false, mock_message: '{}',
+        label_id: 'Label_NEXUS_OPS_TEST', mock_mode: false, mock_message: '{}',
         correlation_id: "={{ 'gmail:' + $('Normalize Gmail Message Adapter').item.json.message_id }}",
         received_at: "={{ $('Normalize Gmail Message Adapter').item.json.received_at }}",
         max_bytes: '10485760', max_attachments: '10', pdf_base64: '',

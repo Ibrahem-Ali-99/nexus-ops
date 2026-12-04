@@ -8,7 +8,7 @@ It helps operations teams triage inbound work, prepare finance and CRM records, 
 
 [Documentation](docs/README.md) · [Product overview](docs/product/overview.md) · [Architecture](docs/architecture.md) · [Technical evaluation](docs/phase-7b-final-evaluation.md) · [**Public interactive showcase**](https://nexus-ops-xf9.pages.dev)
 
-> **Public showcase:** [https://nexus-ops-xf9.pages.dev](https://nexus-ops-xf9.pages.dev) — real Operations Command Center UI against **precomputed, sanitized** business records. It does **not** execute live AI workflows and does not connect to operational infrastructure. Details: [Phase 9F public showcase](docs/phase-9f-public-showcase.md) · [Cloudflare ownership](docs/phase-9f-cloudflare-ownership.md).
+The [public showcase](https://nexus-ops-xf9.pages.dev) runs the Operations Command Center UI as a read-only Cloudflare Pages site with **precomputed, sanitized** business records. All interactions use the static snapshot. [Phase 9F verification](docs/phase-9f-public-showcase.md) · [Cloudflare maintenance](docs/phase-9f-cloudflare-ownership.md)
 
 ![n8n](https://img.shields.io/badge/n8n-2.49.8-EA4B71?style=flat-square)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18.7-4169E1?style=flat-square)

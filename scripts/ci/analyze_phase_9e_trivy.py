@@ -125,11 +125,10 @@ def load_trivy() -> dict:
         # Prefer post-remediation 9E.1 scan when present.
         ROOT / "eval" / "results" / "phase-9e1-trivy-dashboard.json",
         ROOT / "eval" / "results" / "phase-9d-trivy-dashboard.json",
-        Path(r"D:\nexus-ops-ci-artifacts\9e-trivy\phase-9d-trivy-dashboard.json"),
     ]
     for path in candidates:
         if path.is_file():
-            return json.loads(path.read_text(encoding="utf-8")), str(path)
+            return json.loads(path.read_text(encoding="utf-8")), path.relative_to(ROOT).as_posix()
     raise FileNotFoundError("phase-9e1/phase-9d trivy dashboard JSON not found under eval/results/")
 
 

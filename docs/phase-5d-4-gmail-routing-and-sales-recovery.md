@@ -4,7 +4,7 @@ December 1, 2026. The baseline was `9bf56257db91d3462a6a59ba51e36e6e4548838a`. T
 
 ## Corrections
 
-Gmail Ingestion execution 1838 failed at the attachment-first decision. Retrieval execution 1839 returned the two inline body parts of Gmail message `1a2315d45fdf3e6d`. The second child result pointed to an upstream item index the single normalized email did not have.
+Gmail Ingestion execution 1838 failed at the attachment-first decision. Retrieval execution 1839 returned the two inline body parts of Gmail message `gmail-sales-demo`. The second child result pointed to an upstream item index the single normalized email did not have.
 
 - The Gmail parent deduplicates original provider message IDs, runs retrieval once for each original, and groups the returned Phase 4E.4 envelopes by message ID and correlation prefix. It sorts the part results and emits one routing decision per original. The Intake handoff uses the decision data directly and joins its result back by message ID.
 - A confirmed invoice remains on the invoice path. Attachment-free mail and mail with only unrelated attachments reach ordinary intake with the correct attachment flag. A missing or failed retrieval stays out of ordinary intake. A partial result with durable invoice work preserves the invoice correlation for audit. Invalid or foreign correlation fails the execution.
@@ -49,10 +49,10 @@ Original receipt was 13:28:34 and durable Intake recorded email 210 at 13:48:54.
 
 | EspoCRM entity | Provider ID | Correlation | Mapping / queue |
 | --- | --- | --- | --- |
-| Account | `6b0eb42a3c330ad5c` | `nexus-ops:organization:21` | 58 / 478 |
-| Contact | `6b0eb42a5d32ea94d` | `nexus-ops:contact:81` | 59 / 475 |
-| Lead | `6b0eb42a7cb9b948e` | `nexus-ops:sales-lead:67` | 60 / 477 |
-| Task | `6b0eb42a9a5d0c0d7` | `nexus-ops:follow-up-task:38` | 61 / 482 |
+| Account | `crm-account-demo` | `nexus-ops:organization:21` | 58 / 478 |
+| Contact | `crm-contact-demo` | `nexus-ops:contact:81` | 59 / 475 |
+| Lead | `crm-lead-demo` | `nexus-ops:sales-lead:67` | 60 / 477 |
+| Task | `crm-task-demo` | `nexus-ops:follow-up-task:38` | 61 / 482 |
 
 All four queue rows succeeded on their first attempt. Execution 1934 returned HTTP 200 for all four detail reads and four correlation searches, each matching one record. The Contact links to the Account, the Lead carries Silverfen Systems, and the Task links to the Lead.
 

@@ -33,12 +33,12 @@ Do not reconnect Gmail. Reconnecting with those defaults could request modify/co
 Native inactive `8Slynt5QWZyRplji` (Gmail Ingestion) matches the repository export:
 
 - `active=false`, `activeVersionId` null
-- `filters.labelIds` = `Label_8285720738234938675` (`NEXUS_OPS_TEST`)
+- `filters.labelIds` = `Label_NEXUS_OPS_TEST` (`NEXUS_OPS_TEST`)
 - query `-label:NEXUS_OPS_HANDLED -in:spam -in:trash`
 - `includeSpamTrash=false`, `includeDrafts=false`
 - `downloadAttachments=false`
 
-Normalize still requires `labelIds` to include `Label_8285720738234938675`. Selective retrieval still has **Require Exact NEXUS_OPS_TEST Label**. Parity 23/23.
+Normalize still requires `labelIds` to include `Label_NEXUS_OPS_TEST`. Selective retrieval still has **Require Exact NEXUS_OPS_TEST Label**. Parity 23/23.
 
 ## Provider credential exposure
 

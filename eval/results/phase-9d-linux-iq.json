@@ -87,18 +87,18 @@
     }
   ],
   "exact_commands": [
-    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\ci\\init_ci_env.py --force",
-    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\package_phase_9d_release.py",
+    "python scripts/ci/init_ci_env.py --force",
+    "python scripts/package_phase_9d_release.py",
     "docker compose --project-name nexus-ops-9d-ci --env-file .env.9d-ci -f compose.ci-iq.yaml config --quiet",
     "docker compose --project-name nexus-ops-9d-ci --env-file .env.9d-ci -f compose.ci-iq.yaml up -d postgres",
-    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\apply_nexus_ops_migrations_greenfield.py",
+    "python scripts/apply_nexus_ops_migrations_greenfield.py",
     "psql phase-9d-ci-invariants.sql",
-    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\bootstrap_n8n_workflows.py prepare",
-    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\ci\\validate_workflow_graph.py",
-    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\bootstrap_n8n_workflows.py prepare",
-    "C:\\Users\\pc\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe D:\\NEXUS OPS\\scripts\\bootstrap_n8n_workflows.py prepare"
+    "python scripts/bootstrap_n8n_workflows.py prepare",
+    "python scripts/ci/validate_workflow_graph.py",
+    "python scripts/bootstrap_n8n_workflows.py prepare",
+    "python scripts/bootstrap_n8n_workflows.py prepare"
   ],
-  "docker_system_df": "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\nImages          590       63        162.9GB   120.9GB (74%)\nContainers      133       52        21.28GB   20.83GB (97%)\nLocal Volumes   231       116       270.8GB   27.92GB (10%)\nBuild Cache     632       18        54.74GB   18.63GB\n",
+  "docker_system_df": "workstation inventory withheld from public evidence",
   "inference": {
     "ollama_started": false,
     "reference_model_pulled": false,

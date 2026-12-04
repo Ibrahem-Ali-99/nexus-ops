@@ -94,8 +94,8 @@ Copy to **authorized encrypted offline media** (separate from the workstation di
 
 | Item | Location on host | Notes |
 |------|------------------|--------|
-| **Full release bundle** | `d:\NEXUS OPS\.release-backups\20261204T091926Z-1f2519a2\` | Entire directory including **`manifest.json`** |
-| **Prior recovery bundle** (optional second copy) | `d:\NEXUS OPS\.release-backups\20261203T130758Z-15fee7cc\` | Pre-incident cut (~13:08Z) |
+| **Full release bundle** | Withheld from public evidence | Entire directory including **`manifest.json`** |
+| **Prior recovery bundle** (optional second copy) | Withheld from public evidence | Pre-incident cut (~13:08Z) |
 | **`N8N_ENCRYPTION_KEY`** | **Independent escrow** — same value as in live **`.env`** and bundle artifact **`environment`** | **Required** to decrypt n8n credentials after any postgres/n8n restore; **never** commit. Store separately from the tarball tree so loss of one copy does not lose both. |
 
 **Bundle directory `20261204T091926Z-1f2519a2` — exact files (manifest lists **13** checksum’d payloads plus `manifest.json`):**

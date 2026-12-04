@@ -21,7 +21,7 @@ The existing intake subworkflow continues through normalization and validation, 
 
 - Poll interval: every 5 minutes.
 - Maximum batch size: 10 messages.
-- Exact Gmail label filter: `NEXUS_OPS_TEST` -> `Label_8285720738234938675`.
+- Exact Gmail label filter: `NEXUS_OPS_TEST` -> `Label_NEXUS_OPS_TEST`.
 - Gmail query boundary: `-label:NEXUS_OPS_HANDLED -in:spam -in:trash`.
 - Spam, trash, and drafts are excluded.
 - Attachment contents remain disabled; only attachment metadata is retained.
@@ -35,7 +35,7 @@ The trigger uses the exact ID in `filters.labelIds` before retrieving message co
 The native Gmail label lookup was retried through the Gmail Trigger node's supported `getLabels` load-options method using the discovered credential. Google no longer returned HTTP 403, confirming that the API is reachable. The fresh unfiltered result returned:
 
 ```text
-NEXUS_OPS_TEST -> Label_8285720738234938675
+NEXUS_OPS_TEST -> Label_NEXUS_OPS_TEST
 ```
 
 The exact ID was applied to `filters.labelIds`. The n8n credential inventory confirms the credential metadata and n8n-side permissions; it does not expose OAuth access tokens or the granted Google scope set. Successful read-only label enumeration verifies connectivity, but does not prove the exact Google scope set.
@@ -43,7 +43,7 @@ The exact ID was applied to `filters.labelIds`. The n8n credential inventory con
 Required manual action:
 
 1. Keep the workflow inactive until explicit approval for a controlled live test.
-2. Before activation, confirm the label still resolves to `Label_8285720738234938675`.
+2. Before activation, confirm the label still resolves to `Label_NEXUS_OPS_TEST`.
 3. Reconnect the credential if Google OAuth Testing-mode expiry or grant revocation requires it.
 
 ## Google OAuth Testing-mode limitation
@@ -62,7 +62,7 @@ References:
 - Native workflow inventory: four NEXUS OPS workflows found; all inactive.
 - Native credential discovery: exact named Gmail OAuth2 credential found.
 - Credential binding: applied to the Gmail Trigger.
-- Native Gmail label enumeration: connectivity succeeded; `NEXUS_OPS_TEST` resolved to `Label_8285720738234938675`.
+- Native Gmail label enumeration: connectivity succeeded; `NEXUS_OPS_TEST` resolved to `Label_NEXUS_OPS_TEST`.
 - Exact label filter: applied to `filters.labelIds`.
 - Native node validation: all four executable Gmail adapter nodes valid.
 - Native pinned synthetic adapter regressions: five cases passed (plain text, HTML-only, multipart, empty subject, and invalid-provider normalization).

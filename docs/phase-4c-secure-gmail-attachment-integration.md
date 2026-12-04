@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-Phase 4C adds a dormant Gmail attachment boundary. The existing read-only `NEXUS OPS Gmail OAuth2` credential remains attached only to `NEXUS OPS | Gmail Ingestion`. The exact Gmail label restriction remains the label ID `Label_8285720738234938675`, with the normalized contract requiring `NEXUS_OPS_TEST` before an attachment is handed off.
+Phase 4C adds a dormant Gmail attachment boundary. The existing read-only `NEXUS OPS Gmail OAuth2` credential remains attached only to `NEXUS OPS | Gmail Ingestion`. The exact Gmail label restriction remains the label ID `Label_NEXUS_OPS_TEST`, with the normalized contract requiring `NEXUS_OPS_TEST` before an attachment is handed off.
 
 The Gmail trigger intentionally remains `downloadAttachments: false`. The installed native Gmail node has a boolean all-attachments switch, not a part-level attachment operation. Enabling it would download unrelated attachments before a workflow can inspect them. The production adapter therefore exposes a dormant handoff for already-present binaries and forwards only PDF-claimed binaries. A subsequent controlled live milestone must either use a provider capability that fetches one attachment part by ID or explicitly approve the native all-attachments tradeoff.
 

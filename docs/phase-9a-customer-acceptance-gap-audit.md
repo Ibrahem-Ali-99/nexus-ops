@@ -2,7 +2,7 @@
 
 **Phase:** 9A  
 **Date:** 2026-12-04  
-**Scope:** Read-only evidence audit of local workspace `D:\NEXUS OPS` and published repository [Ibrahem-Ali-99/nexus-ops](https://github.com/Ibrahem-Ali-99/nexus-ops)  
+**Scope:** Read-only evidence audit of the local project workspace and published repository [Ibrahem-Ali-99/nexus-ops](https://github.com/Ibrahem-Ali-99/nexus-ops)
 **Constraint:** Feature freeze. No implementation, deployment, Docker mutation, external activation, or public push in this phase.
 
 Companion deliverables:

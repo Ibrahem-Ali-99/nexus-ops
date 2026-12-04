@@ -1,10 +1,8 @@
-# Phase 9F static showcase — Cloudflare Workers Static Assets / Pages-compatible.
-# Free tier only. No Functions / paid bindings.
-# Pages production: https://nexus-ops-xf9.pages.dev (deploy with --branch=main)
+# Phase 9F fallback — Cloudflare Workers Static Assets.
+# Cloudflare Pages uses Direct Upload with an explicit project and branch.
 name = "nexus-ops"
 compatibility_date = "2026-12-04"
 workers_dev = true
-pages_build_output_dir = "./dist"
 
 [assets]
 directory = "./dist"

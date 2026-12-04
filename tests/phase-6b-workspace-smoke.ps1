@@ -49,7 +49,7 @@ COMMIT;
   }
 
   $ticket = Read-Report 'workspace/ticket/42'
-  if ($ticket.record.attributes.customer -ne 'Mira Calder' -or $ticket.record.attributes.crm_case -ne '6b0ebcc6f0e3b7cb3' -or
+  if ($ticket.record.attributes.customer -ne 'Mira Calder' -or $ticket.record.attributes.crm_case -ne 'crm-case-demo' -or
       $ticket.record.attributes.priority -ne 'critical' -or -not ($ticket.sections.section -contains 'conversation') -or
       -not ($ticket.sections.section -contains 'drafts')) { throw 'Ticket details or associations are incorrect.' }
   $inbox = Read-Report 'workspace/email/211'

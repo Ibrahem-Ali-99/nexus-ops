@@ -16,21 +16,21 @@ const recoveryInput = node({
       mode: 'runOnceForEachItem', language: 'javaScript',
       jsCode: `return { json: {
   incoming_email_id: 76,
-  gmail_message_id: '1a2285e33b50ce35',
+  gmail_message_id: '0000000000000000',
   gmail_thread_id: '',
   label_name: 'NEXUS_OPS_TEST',
-  label_id: 'Label_8285720738234938675',
+  label_id: 'Label_NEXUS_OPS_TEST',
   mock_mode: false,
   mock_message: '{}',
   pdf_base64: '',
-  correlation_id: 'gmail:1a2285e33b50ce35:phase-4e-2-recovery',
+  correlation_id: 'gmail:0000000000000000:phase-4e-2-recovery',
   received_at: '2026-11-29T17:33:00.000Z',
   max_bytes: '10485760',
   max_attachments: '10',
   no_external_action: true,
 } };`,
     },
-    output: [{ incoming_email_id: 76, gmail_message_id: '1a2285e33b50ce35', gmail_thread_id: '', label_name: 'NEXUS_OPS_TEST', label_id: 'Label_8285720738234938675', mock_mode: false, mock_message: '{}', pdf_base64: '', correlation_id: 'gmail:1a2285e33b50ce35:phase-4e-2-recovery', received_at: '2026-11-29T17:33:00.000Z', max_bytes: '10485760', max_attachments: '10', no_external_action: true }],
+    output: [{ incoming_email_id: 76, gmail_message_id: '0000000000000000', gmail_thread_id: '', label_name: 'NEXUS_OPS_TEST', label_id: 'Label_NEXUS_OPS_TEST', mock_mode: false, mock_message: '{}', pdf_base64: '', correlation_id: 'gmail:0000000000000000:phase-4e-2-recovery', received_at: '2026-11-29T17:33:00.000Z', max_bytes: '10485760', max_attachments: '10', no_external_action: true }],
   },
 });
 
@@ -73,7 +73,7 @@ return [{ json: {
   no_external_action: true,
 }, pairedItem: items.map((_, index) => ({ item: index })) }];`,
     },
-    output: [{ recovery_verified: true, invoice_id: 97, gmail_message_id: '1a2285e33b50ce35', correlation_id: 'gmail:1a2285e33b50ce35:phase-4e-2-recovery:part:0.1', child_result_count: 3, result_envelope: { processing_outcome: 'created', durability_status: 'recorded' }, no_external_action: true }],
+    output: [{ recovery_verified: true, invoice_id: 97, gmail_message_id: '0000000000000000', correlation_id: 'gmail:0000000000000000:phase-4e-2-recovery:part:0.1', child_result_count: 3, result_envelope: { processing_outcome: 'created', durability_status: 'recorded' }, no_external_action: true }],
   },
 });
 
@@ -136,7 +136,7 @@ const retrieve = node({
     },
     onError: 'stopWorkflow',
     credentials: { postgres: newCredential('NEXUS OPS PostgreSQL') },
-    output: [{ retrieval_status: 'retrieved', gmail_message_id: '1a2285e33b50ce35', no_external_action: true }],
+    output: [{ retrieval_status: 'retrieved', gmail_message_id: '0000000000000000', no_external_action: true }],
   },
 });
 
@@ -158,7 +158,7 @@ return [{ json: {
   no_external_action: true,
 }, pairedItem: items.map((_, index) => ({ item: index })) }];`,
     },
-    output: [{ recovery: 'phase-4e-4', gmail_message_id: '1a2285e33b50ce35', invoice_id: 97, correction: { correction_status: 'recorded' }, result_envelope: { processing_outcome: 'created', durability_status: 'recorded' }, no_external_action: true }],
+    output: [{ recovery: 'phase-4e-4', gmail_message_id: '0000000000000000', invoice_id: 97, correction: { correction_status: 'recorded' }, result_envelope: { processing_outcome: 'created', durability_status: 'recorded' }, no_external_action: true }],
   },
 });
 

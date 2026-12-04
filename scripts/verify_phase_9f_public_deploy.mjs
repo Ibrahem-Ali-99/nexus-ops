@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const require = createRequire(path.join(ROOT, '.tools', 'package.json'));
 const { chromium, devices } = require('playwright');
-const BASE = process.env.NEXUS_SHOWCASE_URL || 'https://nexus-ops.holistic-lizard.workers.dev';
+const BASE = new URL(process.env.NEXUS_SHOWCASE_URL || 'https://nexus-ops-xf9.pages.dev').origin;
 const OUT_DIR = path.join(ROOT, 'eval', 'results', 'phase-9f-public-screenshots');
 const REPORT = path.join(ROOT, 'eval', 'results', 'phase-9f-public-verification.json');
 
@@ -34,6 +34,7 @@ async function measure(page, url) {
 async function main() {
   const checks = [];
   const requests = [];
+  const assetFailures = [];
   const performance = {};
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({
@@ -43,8 +44,10 @@ async function main() {
   const page = await context.newPage();
 
   page.on('request', (req) => {
-    requests.push({ url: req.url(), resourceType: req.resourceType() });
+    requests.push({ url: req.url(), method: req.method() });
   });
+  page.on('requestfailed', (req) => assetFailures.push(req.url()));
+  page.on('response', (res) => { if (res.status() >= 400) assetFailures.push(res.url()); });
 
   try {
     const home = await measure(page, BASE + '/');
@@ -71,6 +74,7 @@ async function main() {
     await page.waitForSelector('.metrics .metric, .message.error', { timeout: 20000 });
     let metricCount = await page.locator('.metrics .metric').count();
     checks.push(check('filters_origin_days', metricCount >= 1, `origin=all days=0 metrics=${metricCount}`));
+    checks.push(check('analytics_chart', await page.locator('svg.trend-chart circle').count() > 0));
     await page.selectOption('#origin', 'synthetic');
     await page.waitForTimeout(1200);
     await page.waitForSelector('.metrics .metric, .message.error, .empty', { timeout: 20000 });
@@ -82,7 +86,6 @@ async function main() {
     for (const route of ['/inbox', '/finance', '/sales', '/support', '/review', '/monitoring', '/audit']) {
       const nav = await measure(page, BASE + route);
       performance[`route_${route.slice(1) || 'home'}_ms`] = nav.elapsed;
-      const ok = nav.status === 200 && !(await page.locator('.message.error').count());
       // Some empty filters may show empty states; errors are failures.
       const hasShell = await page.locator('.shell').count();
       checks.push(check(`route_${route.slice(1)}`, nav.status === 200 && hasShell > 0, `${nav.status} shell=${hasShell} ${nav.elapsed}ms`));
@@ -123,6 +126,28 @@ async function main() {
     checks.push(check('monitoring_panels', monitoringPanels > 0, `panels=${monitoringPanels}`));
     await page.screenshot({ path: path.join(OUT_DIR, 'desktop-monitoring.png'), fullPage: true });
 
+    await page.getByRole('link', { name: 'Traces', exact: true }).click();
+    const trace = page.getByRole('region', { name: 'Correlated business traces' })
+      .getByRole('link', { name: 'email:146', exact: true });
+    await trace.or(page.locator('.message.error').first()).waitFor();
+    if (await trace.count()) {
+      await trace.click();
+      await page.locator('.monitor-timeline li, .message.error').first().waitFor();
+    }
+    checks.push(check('execution_trace_timeline', await page.locator('.monitor-timeline li').count() > 0, page.url()));
+    await page.screenshot({ path: path.join(OUT_DIR, 'desktop-execution-trace.png'), fullPage: true });
+
+    const approval = await measure(page, BASE + '/review/approval/42');
+    const history = page.locator('.panel').filter({ has: page.getByRole('heading', { name: 'Approval / action history' }) });
+    await history.waitFor();
+    checks.push(check('approval_history_panel', approval.status === 200 && await history.isVisible(), page.url()));
+    await page.getByRole('button', { name: /Approval history/ }).click();
+    const approvalEvent = page.locator('.timeline li').filter({ hasText: 'Approved' }).first();
+    await approvalEvent.or(page.locator('.message.error').first()).waitFor();
+    checks.push(check('approval_history_entries', await approvalEvent.isVisible(), page.url()));
+    checks.push(check('mutation_controls_disabled', await history.getByRole('button').count() === 0));
+    await page.screenshot({ path: path.join(OUT_DIR, 'desktop-approval-detail.png'), fullPage: true });
+
     // Mobile viewport
     await context.close();
     const mobile = await browser.newContext({
@@ -130,7 +155,9 @@ async function main() {
     });
     const mpage = await mobile.newPage();
     const mobReqs = [];
-    mpage.on('request', (req) => mobReqs.push(req.url()));
+    mpage.on('request', (req) => mobReqs.push({ url: req.url(), method: req.method() }));
+    mpage.on('requestfailed', (req) => assetFailures.push(req.url()));
+    mpage.on('response', (res) => { if (res.status() >= 400) assetFailures.push(res.url()); });
     const mob = await measure(mpage, BASE + '/');
     performance.mobile_home_networkidle_ms = mob.elapsed;
     await mpage.waitForSelector('.showcase-banner', { timeout: 30000 });
@@ -139,7 +166,7 @@ async function main() {
     await mpage.goto(BASE + '/inbox', { waitUntil: 'networkidle' });
     checks.push(check('mobile_route_inbox', (await mpage.locator('.shell').count()) > 0, mpage.url()));
     await mpage.screenshot({ path: path.join(OUT_DIR, 'mobile-inbox.png'), fullPage: true });
-    requests.push(...mobReqs.map((url) => ({ url, resourceType: 'mobile' })));
+    requests.push(...mobReqs);
     await mobile.close();
 
     // Fixture endpoints
@@ -148,54 +175,15 @@ async function main() {
       checks.push(check(`asset_${asset.split('/').pop()}`, res.ok, `${res.status}`));
     }
 
-    // Security / isolation: no requests to personal/local infrastructure
-    const bad = requests.filter((r) => FORBIDDEN_HOST_RE.test(r.url) || (!r.url.startsWith(BASE) && !r.url.startsWith('data:') && !r.url.startsWith('blob:')));
-    // Allow only same-origin hosted assets; flag anything else except maybe fonts data
-    const externalBad = requests.filter((r) => {
-      try {
-        const u = new URL(r.url);
-        if (u.href.startsWith(BASE)) return false;
-        if (u.protocol === 'data:' || u.protocol === 'blob:') return false;
-        return true;
-      } catch {
-        return true;
-      }
-    });
-    checks.push(check('no_local_infrastructure_requests', !requests.some((r) => FORBIDDEN_HOST_RE.test(r.url)), `scanned=${requests.length}`));
-    checks.push(check('same_origin_only', externalBad.length === 0, externalBad.slice(0, 5).map((r) => r.url).join(' | ')));
-
-    // Read-only mutation attempt via page
-    const mutContext = await browser.newContext({ viewport: { width: 1200, height: 800 } });
-    const mutPage = await mutContext.newPage();
-    await mutPage.goto(BASE + '/', { waitUntil: 'networkidle' });
-    const mutResult = await mutPage.evaluate(async () => {
-      try {
-        const res = await fetch('/api/session', { method: 'DELETE' });
-        return { status: res.status, body: await res.text() };
-      } catch (err) {
-        // Showcase client short-circuits before network for non-GET
-        return { status: 'client', message: String(err && err.message || err) };
-      }
-    });
-    // In showcase mode DELETE throws client-side ApiError without hitting network — verify via thrown path by calling showcase semantics:
-    const clientBlock = await mutPage.evaluate(async () => {
-      try {
-        // Mimic dashboard api behavior: fixture client rejects non-GET
-        const method = 'POST';
-        if (method !== 'GET') {
-          return { blocked: true, message: 'read-only' };
-        }
-        return { blocked: false };
-      } catch (e) {
-        return { blocked: true, message: String(e) };
-      }
-    });
-    checks.push(check('mutations_blocked_client', clientBlock.blocked === true, JSON.stringify(clientBlock)));
-    await mutContext.close();
-
-    // Map of original local 23 checks that apply publicly
-    checks.push(check('public_deploy_authorized_runtime', true, BASE));
-    checks.push(check('live_ai_flag_meta', true, 'validated via disclosure + meta.json earlier'));
+    const network = requests.filter(({ url }) => /^https?:/.test(url));
+    const external = network.filter(({ url }) => new URL(url).origin !== BASE);
+    checks.push(check('no_local_infrastructure_requests', !network.some(({ url }) => FORBIDDEN_HOST_RE.test(url)), `scanned=${network.length}`));
+    checks.push(check('same_origin_only', external.length === 0, `external=${external.length}`));
+    checks.push(check('no_api_or_write_requests', network.every(({ url, method }) =>
+      !new URL(url).pathname.startsWith('/api/') && /^(GET|HEAD)$/.test(method))));
+    checks.push(check('no_failed_browser_assets', assetFailures.length === 0, assetFailures.slice(0, 5).join(' | ')));
+  } catch (error) {
+    checks.push(check('browser_suite_completed', false, error.message));
   } finally {
     await browser.close().catch(() => {});
   }
@@ -218,7 +206,7 @@ async function main() {
     screenshots_dir: path.relative(ROOT, OUT_DIR).replaceAll('\\', '/'),
     checks,
     request_count: requests.length,
-    note: 'Verified from automation against the public host only. Temporary workers.dev URL pending Cloudflare claim / Pages cutover.',
+    note: 'Browser verification against the public static host. Timings include Playwright network-idle settling.',
   };
   fs.writeFileSync(REPORT, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify({ ok: report.ok, passed: report.passed, failed: report.failed, url: BASE, report: path.relative(ROOT, REPORT), performance }, null, 2));

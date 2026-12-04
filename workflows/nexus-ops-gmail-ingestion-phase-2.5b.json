@@ -107,7 +107,7 @@
             "includeSpamTrash": false,
             "includeDrafts": false,
             "labelIds": [
-              "Label_8285720738234938675"
+              "Label_NEXUS_OPS_TEST"
             ]
           },
           "options": {
@@ -240,7 +240,7 @@
           -360
         ],
         "parameters": {
-          "content": "## Phase 2.5B — Gmail integration safety gate\n\nThe workflow is intentionally inactive and unpublished. It is bound to the read-only `NEXUS OPS Gmail OAuth2` credential and the exact Gmail label `NEXUS_OPS_TEST` with ID `Label_8285720738234938675`.\n\nThe trigger uses `filters.labelIds` for the exact label, polls every five minutes, accepts at most 10 messages per poll, and excludes `NEXUS_OPS_HANDLED`, spam, trash, and drafts. Attachment contents are never downloaded. This workflow never sends, deletes, archives, marks read, or applies labels.\n\nKeep the workflow inactive until explicit approval for a controlled live test. The existing provider-independent intake pipeline remains the downstream handoff.",
+          "content": "## Phase 2.5B — Gmail integration safety gate\n\nThe workflow is intentionally inactive and unpublished. It is bound to the read-only `NEXUS OPS Gmail OAuth2` credential and the exact Gmail label `NEXUS_OPS_TEST` with ID `Label_NEXUS_OPS_TEST`.\n\nThe trigger uses `filters.labelIds` for the exact label, polls every five minutes, accepts at most 10 messages per poll, and excludes `NEXUS_OPS_HANDLED`, spam, trash, and drafts. Attachment contents are never downloaded. This workflow never sends, deletes, archives, marks read, or applies labels.\n\nKeep the workflow inactive until explicit approval for a controlled live test. The existing provider-independent intake pipeline remains the downstream handoff.",
           "width": 620,
           "height": 300,
           "color": 5
