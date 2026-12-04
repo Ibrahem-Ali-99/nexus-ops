@@ -326,20 +326,29 @@ def main() -> int:
             (ROOT / ".dashboard-local-9d" / "runtime").mkdir(parents=True, exist_ok=True)
             dash_init = init_dashboard_local(env)
             tracked_with_retries(compose("--profile", "dashboard", "up", "-d", "--build", "dashboard"), timeout=1800)
+            # Prefer compose health, then host-published HTTP probe.
+            try:
+                wait_compose_healthy("dashboard", 300)
+            except TimeoutError:
+                pass
             dash_ok = False
+            last_logs = ""
             for _ in range(90):
                 if http_ok(f"http://127.0.0.1:{dash_port}/healthz"):
                     dash_ok = True
                     break
                 time.sleep(2)
+            if not dash_ok:
+                logs = run(compose("--profile", "dashboard", "logs", "--no-color", "--tail", "80", "dashboard"), check=False)
+                last_logs = ((logs.stdout or "") + (logs.stderr or ""))[-1500:]
             record(
                 "dashboard_availability",
                 dash_ok,
-                detail=f"port={dash_port} runtime={dash_init.get('runtime')}",
+                detail=f"port={dash_port} runtime={dash_init.get('runtime')} logs={last_logs}",
                 duration_s=time.time() - t0,
             )
             if not dash_ok:
-                raise RuntimeError("dashboard healthz failed")
+                raise RuntimeError(f"dashboard healthz failed; logs={last_logs}")
 
         ok = all(s["ok"] for s in steps)
     except Exception as exc:
