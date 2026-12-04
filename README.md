@@ -6,9 +6,9 @@ NEXUS OPS is a self-hosted business operations automation platform that combines
 
 It helps operations teams triage inbound work, prepare finance and CRM records, and supervise AI-assisted decisions with auditable controls — running on your infrastructure with local model inference.
 
-[Documentation](docs/README.md) · [Product overview](docs/product/overview.md) · [Architecture](docs/architecture.md) · [Technical evaluation](docs/phase-7b-final-evaluation.md) · [**Public interactive showcase**](https://nexus-ops.hurricane-velociraptor.workers.dev)
+[Documentation](docs/README.md) · [Product overview](docs/product/overview.md) · [Architecture](docs/architecture.md) · [Technical evaluation](docs/phase-7b-final-evaluation.md) · [**Public interactive showcase**](https://nexus-ops-xf9.pages.dev)
 
-> **Public showcase:** [https://nexus-ops.hurricane-velociraptor.workers.dev](https://nexus-ops.hurricane-velociraptor.workers.dev) — real Operations Command Center UI against **precomputed, sanitized** business records. It does **not** execute live AI workflows and does not connect to operational infrastructure. Details: [Phase 9F public showcase](docs/phase-9f-public-showcase.md).
+> **Public showcase:** [https://nexus-ops-xf9.pages.dev](https://nexus-ops-xf9.pages.dev) — real Operations Command Center UI against **precomputed, sanitized** business records. It does **not** execute live AI workflows and does not connect to operational infrastructure. Details: [Phase 9F public showcase](docs/phase-9f-public-showcase.md) · [Cloudflare ownership](docs/phase-9f-cloudflare-ownership.md).
 
 ![n8n](https://img.shields.io/badge/n8n-2.49.8-EA4B71?style=flat-square)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18.7-4169E1?style=flat-square)

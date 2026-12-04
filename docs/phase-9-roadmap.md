@@ -197,15 +197,17 @@ Ship a **free public interactive dashboard** of the real Operations Command Cent
 4. [x] Showcase mode reusing real dashboard components + dark mode + disclosures/evidence links
 5. [x] Local verification (`eval/results/phase-9f-showcase-verification.json`)
 6. [x] Option 2 supervised walkthrough runbook (no public local-stack exposure)
-7. [ ] **Owner authorization** → public Cloudflare Pages (or approved fallback) deploy
+7. [x] Public Cloudflare Pages free deploy (`https://nexus-ops-xf9.pages.dev`); workers.dev fallback retained
 8. [ ] Sustained-ops backlog (soak/DR/RTO) remains tracked for live-API scopes — incomplete from 9E
 
 ### Exit criteria
 
 - [x] Interactive static showcase verified locally
-- [ ] Public HTTPS showcase URL live (blocked on authorization)
+- [x] Public HTTPS showcase URL live (`nexus-ops-xf9.pages.dev`)
 - [x] Scope distinction preserved (precomputed public demo ≠ production; Option 2 supervised only)
 - [ ] Live-API restricted showcase / soak/DR — still incomplete
+
+**Phase 9F closed** for Option 1+2 static showcase + supervised runbook. Proceed to 9G only under separate authorization.
 
 ### Exclusions
 

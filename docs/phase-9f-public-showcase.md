@@ -1,11 +1,12 @@
 # Phase 9F — Public interactive showcase
 
-**Status:** Publicly hosted on Cloudflare free tier (Workers Static Assets).  
-**Live URL:** https://nexus-ops.hurricane-velociraptor.workers.dev  
-**Companion design:** [showcase design](superpowers/specs/2026-12-04-phase-9f-showcase-design.md) · [plan](superpowers/plans/2026-12-04-phase-9f-showcase.md)  
+**Status:** Closed — permanent Cloudflare Pages free-tier hosting.  
+**Final URL:** https://nexus-ops-xf9.pages.dev  
+**Fallback (retained):** https://nexus-ops.hurricane-velociraptor.workers.dev  
+**Companion design:** [showcase design](superpowers/specs/2026-12-04-phase-9f-showcase-design.md) · [plan](superpowers/plans/2026-12-04-phase-9f-showcase.md) · [ownership](phase-9f-cloudflare-ownership.md)  
 **Option 2:** [Supervised walkthrough](phase-9f-supervised-walkthrough.md)
 
-> Cloudflare free-tier Workers Static Assets URL above is live. Prefer `nexus-ops.pages.dev` after claiming the temporary Cloudflare preview account and creating a free Pages project. **Claim promptly** or the temporary preview expires.
+> `nexus-ops.pages.dev` is not available (name conflict on Cloudflare’s shared `pages.dev` zone). Project `nexus-ops` is served at **`nexus-ops-xf9.pages.dev`** under free Cloudflare Pages. No paid plan or custom domain.
 
 ## What it is
 

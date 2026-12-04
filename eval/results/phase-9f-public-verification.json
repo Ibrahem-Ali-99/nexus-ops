@@ -1,29 +1,29 @@
 {
   "phase": "9F",
   "kind": "public_deploy_verification",
-  "generated_at": "2026-12-04T20:17:03.858Z",
-  "url": "https://nexus-ops.hurricane-velociraptor.workers.dev",
+  "generated_at": "2026-12-04T20:48:21.392Z",
+  "url": "https://nexus-ops-xf9.pages.dev",
   "ok": true,
   "passed": 28,
   "failed": 0,
   "performance": {
-    "home_networkidle_ms": 5557,
+    "home_networkidle_ms": 4978,
     "home_status": 200,
-    "route_inbox_ms": 1296,
-    "route_finance_ms": 1115,
-    "route_sales_ms": 1062,
-    "route_support_ms": 1124,
-    "route_review_ms": 1101,
-    "route_monitoring_ms": 1176,
-    "route_audit_ms": 1079,
-    "mobile_home_networkidle_ms": 1678
+    "route_inbox_ms": 1186,
+    "route_finance_ms": 1192,
+    "route_sales_ms": 1143,
+    "route_support_ms": 1158,
+    "route_review_ms": 1331,
+    "route_monitoring_ms": 1112,
+    "route_audit_ms": 1165,
+    "mobile_home_networkidle_ms": 1401
   },
   "screenshots_dir": "eval/results/phase-9f-public-screenshots",
   "checks": [
     {
       "name": "https_home",
       "ok": true,
-      "detail": "200 in 5557ms"
+      "detail": "200 in 4978ms"
     },
     {
       "name": "disclosure_banner",
@@ -63,42 +63,42 @@
     {
       "name": "route_inbox",
       "ok": true,
-      "detail": "200 shell=1 1296ms"
+      "detail": "200 shell=1 1186ms"
     },
     {
       "name": "route_finance",
       "ok": true,
-      "detail": "200 shell=1 1115ms"
+      "detail": "200 shell=1 1192ms"
     },
     {
       "name": "route_sales",
       "ok": true,
-      "detail": "200 shell=1 1062ms"
+      "detail": "200 shell=1 1143ms"
     },
     {
       "name": "route_support",
       "ok": true,
-      "detail": "200 shell=1 1124ms"
+      "detail": "200 shell=1 1158ms"
     },
     {
       "name": "route_review",
       "ok": true,
-      "detail": "200 shell=1 1101ms"
+      "detail": "200 shell=1 1331ms"
     },
     {
       "name": "route_monitoring",
       "ok": true,
-      "detail": "200 shell=1 1176ms"
+      "detail": "200 shell=1 1112ms"
     },
     {
       "name": "route_audit",
       "ok": true,
-      "detail": "200 shell=1 1079ms"
+      "detail": "200 shell=1 1165ms"
     },
     {
       "name": "record_detail",
       "ok": true,
-      "detail": "https://nexus-ops.hurricane-velociraptor.workers.dev/finance/48"
+      "detail": "https://nexus-ops-xf9.pages.dev/finance/48"
     },
     {
       "name": "monitoring_panels",
@@ -108,12 +108,12 @@
     {
       "name": "mobile_responsive",
       "ok": true,
-      "detail": "200 1678ms"
+      "detail": "200 1401ms"
     },
     {
       "name": "mobile_route_inbox",
       "ok": true,
-      "detail": "https://nexus-ops.hurricane-velociraptor.workers.dev/inbox"
+      "detail": "https://nexus-ops-xf9.pages.dev/inbox"
     },
     {
       "name": "asset_meta.json",
@@ -143,7 +143,7 @@
     {
       "name": "public_deploy_authorized_runtime",
       "ok": true,
-      "detail": "https://nexus-ops.hurricane-velociraptor.workers.dev"
+      "detail": "https://nexus-ops-xf9.pages.dev"
     },
     {
       "name": "live_ai_flag_meta",
