@@ -178,6 +178,23 @@ def main() -> int:
         commands.append(" ".join(cmd))
         return run(cmd, **kwargs)
 
+    def tracked_with_retries(cmd: list[str], *, attempts: int = 5, sleep_s: float = 20.0, **kwargs) -> subprocess.CompletedProcess:
+        """Retry transient registry failures (e.g. HTTP 429) without weakening assertions."""
+        last_exc: Exception | None = None
+        for attempt in range(1, attempts + 1):
+            try:
+                return tracked(cmd, **kwargs)
+            except Exception as exc:  # noqa: BLE001 - retry gate for compose/build only
+                last_exc = exc
+                text = str(exc)
+                transient = any(token in text for token in ("429", "Too Many Requests", "toomanyrequests", "EOF", "connection reset"))
+                if not transient or attempt >= attempts:
+                    raise
+                print(f"transient build/pull failure (attempt {attempt}/{attempts}); sleeping {sleep_s}s", flush=True)
+                time.sleep(sleep_s)
+        assert last_exc is not None
+        raise last_exc
+
     try:
         t0 = time.time()
         tracked([sys.executable, str(ROOT / "scripts" / "ci" / "init_ci_env.py"), "--force"])
@@ -279,7 +296,7 @@ def main() -> int:
             dash_port = env.get("DASHBOARD_HOST_PORT", "5890")
 
             t0 = time.time()
-            tracked(compose("up", "-d", "--build", "n8n"), timeout=2400)
+            tracked_with_retries(compose("up", "-d", "--build", "n8n"), timeout=2400)
             wait_compose_healthy("n8n", 900)
             healthy = False
             for _ in range(90):
@@ -292,7 +309,7 @@ def main() -> int:
                 raise RuntimeError("n8n healthz failed")
 
             t0 = time.time()
-            tracked(compose("--profile", "crm", "up", "-d", "--build", "espocrm-db", "espocrm"), timeout=2400)
+            tracked_with_retries(compose("--profile", "crm", "up", "-d", "--build", "espocrm-db", "espocrm"), timeout=2400)
             wait_compose_healthy("espocrm-db", 600)
             wait_compose_healthy("espocrm", 900)
             espo_ok = False
@@ -308,7 +325,7 @@ def main() -> int:
             t0 = time.time()
             (ROOT / ".dashboard-local-9d" / "runtime").mkdir(parents=True, exist_ok=True)
             dash_init = init_dashboard_local(env)
-            tracked(compose("--profile", "dashboard", "up", "-d", "--build", "dashboard"), timeout=1800)
+            tracked_with_retries(compose("--profile", "dashboard", "up", "-d", "--build", "dashboard"), timeout=1800)
             dash_ok = False
             for _ in range(90):
                 if http_ok(f"http://127.0.0.1:{dash_port}/healthz"):

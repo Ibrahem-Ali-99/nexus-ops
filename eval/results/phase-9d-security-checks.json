@@ -11,7 +11,7 @@
     ]
   },
   "tree_scan": {
-    "scanned_files": 3471,
+    "scanned_files": 3473,
     "critical": [],
     "all_findings": [
       {
@@ -65,7 +65,7 @@
   "git_blob_audit": {
     "ok": true,
     "exit_code": 0,
-    "stdout_tail": "{\n  \"reachable_blobs\": 1477,\n  \"configured_secrets_checked\": 13,\n  \"findings\": [],\n  \"runtime\": {}\n}\n",
+    "stdout_tail": "{\n  \"reachable_blobs\": 1489,\n  \"configured_secrets_checked\": 13,\n  \"findings\": [],\n  \"runtime\": {}\n}\n",
     "stderr_tail": ""
   },
   "dependency_advisories": {

@@ -1,9 +1,9 @@
 {
   "kind": "phase_9d_release_candidate",
-  "created_at": "2026-12-04T16:16:02.873216+00:00",
-  "source_commit": "4ce1f6d420e1f42c8a7fa817794c4fcd6e954bcf",
+  "created_at": "2026-12-04T16:23:09.574593+00:00",
+  "source_commit": "3618b334da708ce4972f618aef2f34cbf0bba8a3",
   "output": "release/phase-9d-candidate",
-  "file_count": 568,
+  "file_count": 580,
   "personal_mail_remaining_in_candidate": [],
   "publication_pushed": false,
   "github_hosted_verification_passed": false,
@@ -26,7 +26,7 @@
     },
     {
       "path": ".github/workflows/ci-verify.yml",
-      "sha256": "50b73a144064064d37890b0cb89bc58fb6426a74c4b6f2c756b6512ebe8b17dc",
+      "sha256": "0a0ff2ab9e616915b30ed8b8fde461d59916e1310b5eb8b3e4edf2253a9aefa8",
       "personal_mail_hits": 0
     },
     {
@@ -46,7 +46,7 @@
     },
     {
       "path": "Dockerfile.n8n",
-      "sha256": "64bd395aadb6058ee546b32ce97aeb831757e58433aef8c1100796367ce2fbc0",
+      "sha256": "e498ee6269bd0ac8ec58b2b5f10e26b94636e8636c4bf36043eebfdee0cd8c15",
       "personal_mail_hits": 0
     },
     {
@@ -1225,6 +1225,56 @@
       "personal_mail_hits": 0
     },
     {
+      "path": "eval/__init__.py",
+      "sha256": "96de25a147a71e482310b43a3671d3864c4a8645368e8f083893c48b51933e08",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/__init__.py",
+      "sha256": "fd29aa2d9986db29a4d1aa9d298c111c00997d0e5e00a54300ed9c4adaf3e698",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/calculator.py",
+      "sha256": "4fa64508d1fce814410eb92c52ad6ade0b3e7c317be1fd21d925860a597ae268",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/evidence/measured-evidence-7b3f.json",
+      "sha256": "ae462177b0b79af513c4d007b979e42baab362edfed5350715383065ef9fdb2f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/run_calculator.py",
+      "sha256": "e512f61ca354eb121f5f0821e916b24f1e4c480712fa053d68262d08c7f67bba",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/scenarios/conservative.illustrative.json",
+      "sha256": "85ff186e69b13d40876b467dfa58fa1f151a94408a669aca81298da13b2f08e8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/scenarios/moderate.illustrative.json",
+      "sha256": "79e1917bd667aa13d2399f30237518ceabcacda6ea38205db77cc7aa3184b2bf",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/scenarios/optimistic.illustrative.json",
+      "sha256": "0aef872dadc91769438f91791504c9b77d450eab3788379cdafc97d9aa8ebc9c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/scenarios/unmeasured.template.json",
+      "sha256": "55013572722e312becace79457cd021eb4e8cf3ef11e9b833527d2908152240e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/commercial/templates/manual-time-study-template.csv",
+      "sha256": "42c233001205f1869986b7a38a37b0cce84443184f2ff9b3ee4d8337ab35abef",
+      "personal_mail_hits": 0
+    },
+    {
       "path": "eval/results/phase-7b-5-final-scorecard.json",
       "sha256": "a130bf8fc69915acccf2d31b6d4c68b3f5c20c2b87181f018c05721e69bdac4d",
       "personal_mail_hits": 0
@@ -1306,12 +1356,12 @@
     },
     {
       "path": "eval/results/phase-9d-release-candidate.json",
-      "sha256": "b22fb3b5ede30301021fcbae420f2319a006780c6ee57047de01bc62c6c7636c",
+      "sha256": "996dfddad35b48b627e90193690670da63876af27c7e795b8d333141df1130e6",
       "personal_mail_hits": 0
     },
     {
       "path": "eval/results/phase-9d-security-checks.json",
-      "sha256": "3a47af6968801f205a935dff19cfccd3e544026a7ca93c602eed29a5ea0002b1",
+      "sha256": "6ec9b0eb6c0292c4993e56e59bcd0d62b244f3d5b5cf9e78d655f97a832c4b3b",
       "personal_mail_hits": 0
     },
     {
@@ -1321,12 +1371,22 @@
     },
     {
       "path": "eval/results/phase-9d-unit-checks.json",
-      "sha256": "9b08055df937073319442d0011eac28be18ee171120d0c09c383e20bf573b123",
+      "sha256": "2c216d49d4adc3ffce4fdeefae3bf4b18c84d5f5db36dd7282668478edded6fe",
       "personal_mail_hits": 0
     },
     {
       "path": "eval/results/phase-9d-workflow-graph.json",
       "sha256": "21a638a75d79fbdbebfc3697a994e749116bfc458427560b1571f82a6322e7f9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "lib/nexus_ops_email_routing.js",
+      "sha256": "8bf56e026395278baecac84653e5e01b81210d61a3adf7b9bb51322c5d7804cb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "lib/nexus_ops_untrusted_text.js",
+      "sha256": "10dd4fb19d587531e2357d55c93473b96bd06424fc50213641761b20f736b4e7",
       "personal_mail_hits": 0
     },
     {
@@ -1601,7 +1661,7 @@
     },
     {
       "path": "scripts/ci/run_linux_iq.py",
-      "sha256": "666647aee48cb56788be5e588c33da66bdeb4b728fffaf6a25d1f807116059ec",
+      "sha256": "681de9035dea0efaae8e86c3b76dc1de4fe4f5c6c77a2d5c76fa33eb3cd17ccb",
       "personal_mail_hits": 0
     },
     {
@@ -1746,7 +1806,7 @@
     },
     {
       "path": "scripts/package_phase_9d_release.py",
-      "sha256": "9f610ba71362c00e9f366d91e2e75510629c17915ce947469c5dbe7ba8c209d7",
+      "sha256": "84b178c6cb54bfdac310789e63e46eb1bf8a72e0fbebb8b11a09157003c8c696",
       "personal_mail_hits": 0
     },
     {

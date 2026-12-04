@@ -1,7 +1,9 @@
 FROM alpine:3.24 AS ocr-runtime
 RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-eng poppler-utils
 
-FROM docker.n8n.io/n8nio/n8n:2.49.8
+# Prefer Docker Hub for CI/GitHub-hosted runners (docker.n8n.io is prone to shared-IP 429s).
+ARG N8N_BASE_IMAGE=docker.io/n8nio/n8n:2.49.8
+FROM ${N8N_BASE_IMAGE}
 
 USER root
 COPY --from=ocr-runtime /usr/bin/tesseract /usr/bin/tesseract
