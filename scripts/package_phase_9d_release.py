@@ -51,6 +51,7 @@ INCLUDE_GLOBS = [
     "eval/__init__.py",
     "eval/metrics.py",
     "eval/invoice_trust_boundary.cjs",
+    "eval/datasets/commercial-assumptions.example.json",
     "eval/commercial/**",
     "eval/results/phase-7b-5-final-scorecard.json",
     "eval/results/phase-9b-*.json",
