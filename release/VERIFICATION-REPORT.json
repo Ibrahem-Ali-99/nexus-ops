@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "release_root": "D:\\nexus-ops-release",
+  "file_count": 669,
+  "security_summary": {
+    "files": 666,
+    "non_example_email_files": 0,
+    "gmail_files": 0,
+    "secret_marker_files": 0,
+    "home_path_files": 0,
+    "disallowed_terminology_files": 0,
+    "screenshots_reviewed": 7,
+    "screenshot_embedded_email_hits": 0
+  },
+  "publication_ready": false,
+  "blockers": [
+    "Clean-machine installation was not tested by packaging"
+  ]
+}

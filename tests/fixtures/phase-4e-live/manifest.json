@@ -1,0 +1,18 @@
+{
+  "schema_version": "4E",
+  "file_name": "phase-4e-live-matched-invoice.pdf",
+  "invoice_number": "INV-4E-LIVE-0001",
+  "supplier": "ACME Industrial Supplies Ltd",
+  "supplier_tax_identifier": "TAX-ACME-001",
+  "invoice_date": "2026-11-29",
+  "due_date": "2026-12-29",
+  "currency": "USD",
+  "purchase_order_reference": "PO-4D1-1001",
+  "subtotal": "225.00",
+  "tax": "40.50",
+  "discounts": "0.00",
+  "total_amount": "265.50",
+  "expected_reconciliation": "matched",
+  "expected_approval_state": "pending",
+  "sha256": "651182209f311526059b5e8300af0ce208351e5d2ac5e2dcd7f80183fe0e70bf"
+}

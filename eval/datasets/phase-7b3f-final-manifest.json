@@ -1,0 +1,30 @@
+{
+  "schema_version": "7b.3f",
+  "phase": "7B.3F",
+  "registered_before_inference": true,
+  "seed": 20261207,
+  "provenance": "synthetic-author-7b3f-final",
+  "description": "Author-generated synthetic holdout sets distinct from 7B.3B/7B.3C/7B.3D development and frozen validation data. Not third-party or real customer content.",
+  "files": {
+    "email": {
+      "path": "eval/datasets/email-classification-final-7b3f-v1.jsonl",
+      "rows": 120,
+      "sha256": "3ac7381303a1c6a3b0bd84aa42a87bff5ef26bd85c994bec0064578f749644a5"
+    },
+    "invoice": {
+      "path": "eval/datasets/invoice-final-7b3f-manifest-v1.json",
+      "documents": 40,
+      "sha256": "9965929d7b587360465104fd20f52dbd9ddff3a2c19a209d258810dbc2ab1552"
+    },
+    "sales": {
+      "path": "eval/datasets/sales-final-7b3f-v1.jsonl",
+      "rows": 60,
+      "sha256": "174bdb30678ab4b82153dd0a5da0ed784dbde8d1cd8d4a13824a48b6517f4bc2"
+    },
+    "support": {
+      "path": "eval/datasets/support-final-7b3f-v1.jsonl",
+      "rows": 60,
+      "sha256": "c99a404d40404773f01bd4c8a3a34ccc67821a8d7a6f2bb013247f934c9f136b"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "phase": "7B.3B",
+  "rubric": "eval/datasets/email-annotation-rules-v1.md",
+  "rubric_sha256": "4d6e8747fb7b2db92d20cdec46aa0cfdb929a8f4d004c8a5b823d82872b463f1",
+  "frozen_before_inference": true,
+  "validation_used_for_prompt_tuning": false,
+  "final_test_reserved_for": "7B.3F",
+  "historical_regression": {
+    "path": "benchmarks/data/phase-2.3b-evaluation.jsonl",
+    "sha256": "a37b2571f3bfe2d8bc4e978b0807d650f381e08ee352b8000c9438eadb4875bd",
+    "role": "historical_regression_not_validation"
+  },
+  "files": {
+    "dev": {
+      "path": "eval/datasets/email-classification-dev-v1.jsonl",
+      "rows": 132,
+      "sha256": "008b1a92e379afae3e0455f2bf3f6a63a5adbd32d22d9fa452a01ef8cca2d25b"
+    },
+    "val": {
+      "path": "eval/datasets/email-classification-val-v1.jsonl",
+      "rows": 240,
+      "sha256": "6e124881557fde66ef980dd39caa596cfba77cd6a5519dd0523a023b142518bd"
+    },
+    "security_dev": {
+      "path": "eval/datasets/email-security-dev-v1.jsonl",
+      "rows": 24,
+      "sha256": "7418b8d521fae4eaf644fa0e1735b136ba5d6f1275ab0ee1372060836c242b78"
+    },
+    "security_val": {
+      "path": "eval/datasets/email-security-val-v1.jsonl",
+      "rows": 24,
+      "sha256": "68391d7fbb080d9b68be4a1ab149461f1b287f43280f0def1a4c681297e8bd9a"
+    }
+  },
+  "provenance": "Synthetic emails authored for Phase 7B.3B. Single annotator. No customer mail.",
+  "limitations": [
+    "No second annotator.",
+    "Templates share frames inside a split; scenario families do not overlap splits.",
+    "Not a production mailbox distribution.",
+    "7B.3F final test is intentionally not generated in this phase."
+  ]
+}

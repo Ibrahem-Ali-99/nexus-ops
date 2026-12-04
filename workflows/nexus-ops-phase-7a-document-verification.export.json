@@ -1,0 +1,133 @@
+{
+  "id": "NxOpsPh7ADoc",
+  "name": "NEXUS OPS | Phase 7A Synthetic Document Verification",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "id": "p7a-doc-0",
+      "name": "Manual Release Document Check",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "p7a-doc-1",
+      "name": "Read Tracked Synthetic Scanned PDF",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/opt/nexus-ops/test-fixtures/phase-4a/scanned-invoice.pdf",
+        "options": {
+          "dataPropertyName": "data",
+          "fileName": "scanned-invoice.pdf",
+          "fileExtension": "pdf",
+          "mimeType": "application/pdf",
+          "literalBrackets": true
+        }
+      }
+    },
+    {
+      "id": "p7a-doc-2",
+      "name": "Validate Bounded PDF",
+      "type": "CUSTOM.nexusOpsDocumentGuard",
+      "typeVersion": 1,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "binaryProperty": "data",
+        "maxBytes": 10485760,
+        "maxPages": 20
+      }
+    },
+    {
+      "id": "p7a-doc-3",
+      "name": "Run Bounded OCR",
+      "type": "CUSTOM.nexusOpsTesseract",
+      "typeVersion": 1,
+      "position": [
+        750,
+        0
+      ],
+      "parameters": {
+        "binaryProperty": "data",
+        "language": "eng",
+        "dpi": 220,
+        "maxPages": 20
+      }
+    },
+    {
+      "id": "p7a-doc-4",
+      "name": "Assert Sanitized Release Evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const {document_guard: guard,ocr}=$input.first().json;\nif (guard?.integrity_status !== 'valid' || ocr?.status !== 'succeeded' || ocr.page_count !== 1 || !ocr.text?.trim()) throw new Error('Synthetic document release verification failed');\nreturn [{json:{integrity:guard.integrity_status,guard_pages:guard.page_count,ocr_pages:ocr.page_count,ocr:ocr.status,text_present:true}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Release Document Check": {
+      "main": [
+        [
+          {
+            "node": "Read Tracked Synthetic Scanned PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tracked Synthetic Scanned PDF": {
+      "main": [
+        [
+          {
+            "node": "Validate Bounded PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Bounded PDF": {
+      "main": [
+        [
+          {
+            "node": "Run Bounded OCR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Bounded OCR": {
+      "main": [
+        [
+          {
+            "node": "Assert Sanitized Release Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

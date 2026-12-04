@@ -1,0 +1,204 @@
+{
+  "id": "ZDvHW4zG468L0mBX",
+  "name": "NEXUS OPS | Phase 4D Approval Smoke Parent",
+  "active": false,
+  "versionId": "31729c17-6bc3-413e-8716-cae3ae7adfd4",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "description": "Manual-only synthetic native invocation of the invoice approval integration for idempotency verification.",
+  "nodes": [
+    {
+      "id": "57648d1d-c355-421e-bad2-09a0bcfab309",
+      "name": "Manual Phase 4D Approval Smoke",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "6648e917-1006-4847-8813-7bb1da275bae",
+      "name": "Invoke Invoice Approval Integration",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -240,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "RliG6pts2IH7Dmjq"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "invoice_id": "={{ 67 }}",
+            "reconciliation_status": "matched",
+            "correlation_id": "phase-4d-approval-smoke:invoice:67",
+            "mode": "create",
+            "decision_state": ""
+          },
+          "schema": [
+            {
+              "id": "invoice_id",
+              "displayName": "invoice_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "reconciliation_status",
+              "displayName": "reconciliation_status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "correlation_id",
+              "displayName": "correlation_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "mode",
+              "displayName": "mode",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "decision_state",
+              "displayName": "decision_state",
+              "required": true,
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "stopWorkflow"
+    },
+    {
+      "id": "5b3e8fcb-8c82-4c8c-ae1a-5bfef4669f05",
+      "name": "Format Approval Smoke Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        40,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "return { json: { synthetic: true, approval_integration: $json, no_external_action: true } };"
+      }
+    },
+    {
+      "id": "d1a86026-2abd-4170-9282-0e4d5f7a9ff6",
+      "name": "Apply Synthetic Approval Decision",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        40,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "RliG6pts2IH7Dmjq"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "invoice_id": "={{ 67 }}",
+            "reconciliation_status": "matched",
+            "correlation_id": "phase-4d-approval-smoke:invoice:67",
+            "mode": "apply",
+            "decision_state": "approved"
+          },
+          "schema": [
+            {
+              "id": "invoice_id",
+              "displayName": "invoice_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "reconciliation_status",
+              "displayName": "reconciliation_status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "correlation_id",
+              "displayName": "correlation_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "mode",
+              "displayName": "mode",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "decision_state",
+              "displayName": "decision_state",
+              "required": true,
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Phase 4D Approval Smoke": {
+      "main": [
+        [
+          {
+            "node": "Invoke Invoice Approval Integration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invoke Invoice Approval Integration": {
+      "main": [
+        [
+          {
+            "node": "Apply Synthetic Approval Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply Synthetic Approval Decision": {
+      "main": [
+        [
+          {
+            "node": "Format Approval Smoke Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": []
+}

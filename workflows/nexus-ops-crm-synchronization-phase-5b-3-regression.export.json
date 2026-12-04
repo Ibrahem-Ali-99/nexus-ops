@@ -1,0 +1,531 @@
+{
+  "id": "NxOpsPh5B3Test01",
+  "name": "NEXUS OPS | Phase 5B.3 Native Sales CRM Regression",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "id": "30b89657-c90e-4fa5-be15-4358ce96bef8",
+      "name": "Manual Phase 5A Sales Lead Regression",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "0025e6d6-3046-4c59-a168-da4936a1f24c",
+      "name": "Build Synthetic Sales Cases",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $input.first().json;\nconst prefix = input.fixture ?? 'b3' + $execution.id;\nif (!/^b3[a-z0-9]{2,30}$/.test(prefix)) throw new Error('Invalid synthetic fixture key');\nconst variant = input.variant ?? 'new';\nif (!['new', 'returning', 'alternate'].includes(variant)) throw new Error('Invalid synthetic variant');\nconst sameCustomer = variant !== 'alternate';\nconst company = 'Meridian B3 ' + prefix + (sameCustomer ? '' : ' Alternate');\nconst sender = 'alex@' + prefix + (sameCustomer ? '' : '-alt') + '.example.test';\nreturn [{ json: {\n  case_id: 'crm-' + prefix + '-' + variant,\n  sender, subject: variant === 'returning' ? 'Request for a second analytics deployment' : 'Request for analytics implementation pricing',\n  body: 'Hello, my name is Alex ' + prefix + ' from ' + company +\n    '. Please quote analytics dashboards and implementation for 25 users. We have an approved budget of USD 12000 and need delivery within 60 days.',\n  priority: 'normal', received_at: new Date().toISOString(),\n} }];"
+      }
+    },
+    {
+      "id": "1f4475b9-5391-4ea6-b478-739f7c669ecb",
+      "name": "Seed Synthetic Accepted Sales Route",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "WITH e AS (SELECT * FROM nexus_ops.persist_valid_email('phase5a','phase5a:' || $1,$2,$3,$4,$5::timestamptz,FALSE)), c AS (SELECT * FROM nexus_ops.claim_email_classification((SELECT incoming_email_id FROM e),'qwen3:8b','sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41','phase5a-classification',3)), p AS (SELECT * FROM nexus_ops.persist_classification_result((SELECT attempt_id FROM c),(SELECT incoming_email_id FROM e),'sales',$6,'Synthetic sales classification','Synthetic regression fixture',0.95,'model_reported',NULL,'qwen3:8b','sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41','phase5a-classification',0)), r AS (SELECT * FROM nexus_ops.claim_business_routing((SELECT incoming_email_id FROM e),(SELECT classification_result_id FROM p),'sales',$6,3)), a AS (SELECT * FROM nexus_ops.persist_business_action((SELECT routing_attempt_id FROM r),(SELECT incoming_email_id FROM e),(SELECT classification_result_id FROM p),'sales',$6,'Synthetic Phase 5A lead','other',FALSE,NULL,NULL)) SELECT (SELECT incoming_email_id FROM e) AS email_id,(SELECT classification_result_id FROM p),(SELECT routing_attempt_id FROM r),(SELECT action_record_id FROM a) AS sales_lead_id,'phase5a:' || $1 AS message_id,$2 AS sender,$3 AS subject,$4 AS body,$5::timestamptz AS received_at;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $json.case_id, $json.sender, $json.subject, $json.body, $json.received_at, $json.priority ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "86aac907-63b8-4ab7-b72b-9d815e8829a5",
+      "name": "Correlate Seeded Sales Route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const source = $('Build Synthetic Sales Cases').item.json || {};\nconst db = $json || {};\nreturn { json: { ...source, ...db } };"
+      }
+    },
+    {
+      "id": "4f0cfc3d-927a-4d04-a1bf-e0e361fd1588",
+      "name": "Invoke Native Sales Lead Processing",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "wLLm0dai2wxod7tN"
+        },
+        "mode": "each",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "incoming_email_id": "={{ Number($json.email_id) }}",
+            "routing_attempt_id": "={{ Number($json.routing_attempt_id) }}",
+            "classification_result_id": "={{ Number($json.classification_result_id) }}",
+            "sales_lead_id": "={{ Number($json.sales_lead_id) }}",
+            "classification_status": "succeeded",
+            "category": "sales",
+            "priority": "={{ $json.priority }}",
+            "sender": "={{ $json.sender }}",
+            "subject": "={{ $json.subject }}",
+            "body": "={{ $json.body }}",
+            "message_id": "={{ $json.message_id }}",
+            "source": "phase5a",
+            "received_at": "={{ $json.received_at }}",
+            "model_name": "qwen3:8b",
+            "model_digest": "",
+            "prompt_version": "phase-5a-sales-lead-v1"
+          },
+          "schema": [
+            {
+              "id": "incoming_email_id",
+              "displayName": "incoming_email_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "routing_attempt_id",
+              "displayName": "routing_attempt_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "classification_result_id",
+              "displayName": "classification_result_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "sales_lead_id",
+              "displayName": "sales_lead_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "classification_status",
+              "displayName": "classification_status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "sender",
+              "displayName": "sender",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "model_name",
+              "displayName": "model_name",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "model_digest",
+              "displayName": "model_digest",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "prompt_version",
+              "displayName": "prompt_version",
+              "required": true,
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "qualified-sales",
+      "name": "Require Qualified Synthetic Inquiry",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "if ($json.qualification_status !== 'qualified' || !Number.isSafeInteger(Number($json.inquiry_id))) {\n  throw new Error('Synthetic sales fixture did not qualify: ' + JSON.stringify($json));\n}\nreturn { json: $json };"
+      },
+      "position": [
+        1100,
+        0
+      ]
+    },
+    {
+      "id": "crm-pass-1",
+      "name": "Run Scoped CRM Pass 1",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "NxOpsPh5B3CrmSync"
+        },
+        "mode": "each",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "id": "inquiry_id",
+              "displayName": "inquiry_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "worker_id",
+              "displayName": "worker_id",
+              "type": "string"
+            }
+          ],
+          "value": {
+            "inquiry_id": "={{ Number($(\"Require Qualified Synthetic Inquiry\").first().json.inquiry_id) }}",
+            "worker_id": "phase5b3-native-regression"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "position": [
+        1320,
+        0
+      ]
+    },
+    {
+      "id": "crm-pass-2",
+      "name": "Run Scoped CRM Pass 2",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "NxOpsPh5B3CrmSync"
+        },
+        "mode": "each",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "id": "inquiry_id",
+              "displayName": "inquiry_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "worker_id",
+              "displayName": "worker_id",
+              "type": "string"
+            }
+          ],
+          "value": {
+            "inquiry_id": "={{ Number($(\"Require Qualified Synthetic Inquiry\").first().json.inquiry_id) }}",
+            "worker_id": "phase5b3-native-regression"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "position": [
+        1540,
+        0
+      ]
+    },
+    {
+      "id": "crm-pass-3",
+      "name": "Run Scoped CRM Pass 3",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "NxOpsPh5B3CrmSync"
+        },
+        "mode": "each",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "id": "inquiry_id",
+              "displayName": "inquiry_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "worker_id",
+              "displayName": "worker_id",
+              "type": "string"
+            }
+          ],
+          "value": {
+            "inquiry_id": "={{ Number($(\"Require Qualified Synthetic Inquiry\").first().json.inquiry_id) }}",
+            "worker_id": "phase5b3-native-regression"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "position": [
+        1760,
+        0
+      ]
+    },
+    {
+      "id": "crm-pass-4",
+      "name": "Run Scoped CRM Pass 4",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "NxOpsPh5B3CrmSync"
+        },
+        "mode": "each",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "id": "inquiry_id",
+              "displayName": "inquiry_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "worker_id",
+              "displayName": "worker_id",
+              "type": "string"
+            }
+          ],
+          "value": {
+            "inquiry_id": "={{ Number($(\"Require Qualified Synthetic Inquiry\").first().json.inquiry_id) }}",
+            "worker_id": "phase5b3-native-regression"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "position": [
+        1980,
+        0
+      ]
+    },
+    {
+      "id": "native-summary",
+      "name": "Report Native Sales and CRM Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const sales = $('Require Qualified Synthetic Inquiry').first().json;\nconst passes = [1, 2, 3, 4].map((i) => $('Run Scoped CRM Pass ' + i).first().json);\nreturn [{ json: {\n  fixture: $('Build Synthetic Sales Cases').first().json.case_id,\n  inquiry_id: sales.inquiry_id, sales_lead_id: sales.sales_lead_id,\n  contact_id: sales.contact_id, qualification_status: sales.qualification_status,\n  passes,\n} }];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Phase 5A Sales Lead Regression": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "type": "main",
+            "node": "Build Synthetic Sales Cases"
+          }
+        ]
+      ]
+    },
+    "Build Synthetic Sales Cases": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "type": "main",
+            "node": "Seed Synthetic Accepted Sales Route"
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic Accepted Sales Route": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "type": "main",
+            "node": "Correlate Seeded Sales Route"
+          }
+        ]
+      ]
+    },
+    "Correlate Seeded Sales Route": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "type": "main",
+            "node": "Invoke Native Sales Lead Processing"
+          }
+        ]
+      ]
+    },
+    "Invoke Native Sales Lead Processing": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "type": "main",
+            "node": "Require Qualified Synthetic Inquiry"
+          }
+        ]
+      ]
+    },
+    "Require Qualified Synthetic Inquiry": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "type": "main",
+            "node": "Run Scoped CRM Pass 1"
+          }
+        ]
+      ]
+    },
+    "Run Scoped CRM Pass 1": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "type": "main",
+            "node": "Run Scoped CRM Pass 2"
+          }
+        ]
+      ]
+    },
+    "Run Scoped CRM Pass 2": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "type": "main",
+            "node": "Run Scoped CRM Pass 3"
+          }
+        ]
+      ]
+    },
+    "Run Scoped CRM Pass 3": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "type": "main",
+            "node": "Run Scoped CRM Pass 4"
+          }
+        ]
+      ]
+    },
+    "Run Scoped CRM Pass 4": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "type": "main",
+            "node": "Report Native Sales and CRM Results"
+          }
+        ]
+      ]
+    }
+  }
+}

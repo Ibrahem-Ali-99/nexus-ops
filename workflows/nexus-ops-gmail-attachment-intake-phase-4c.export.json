@@ -1,0 +1,461 @@
+{
+  "id": "FCYxU2nBBba7BxZR",
+  "name": "NEXUS OPS | Gmail Attachment Intake",
+  "active": false,
+  "versionId": "6c430eeb-d407-44fd-830c-202482dc9fe9",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "id": "a87d2708-ca9c-4518-958b-23bc5fa8f12b",
+      "name": "Receive Gmail Invoice Attachment",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1500,
+        0
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "gmail_message_id",
+              "type": "string"
+            },
+            {
+              "name": "gmail_thread_id",
+              "type": "string"
+            },
+            {
+              "name": "label_name",
+              "type": "string"
+            },
+            {
+              "name": "provider_attachment_id",
+              "type": "string"
+            },
+            {
+              "name": "file_name",
+              "type": "string"
+            },
+            {
+              "name": "claimed_mime_type",
+              "type": "string"
+            },
+            {
+              "name": "correlation_id",
+              "type": "string"
+            },
+            {
+              "name": "received_at",
+              "type": "string"
+            },
+            {
+              "name": "max_bytes",
+              "type": "string"
+            },
+            {
+              "name": "max_pages",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "755de7d2-e2fd-4b71-99f8-84e687db2ade",
+      "name": "NEXUS OPS Attachment Guard",
+      "type": "CUSTOM.nexusOpsDocumentGuard",
+      "typeVersion": 1,
+      "position": [
+        -1240,
+        0
+      ],
+      "parameters": {
+        "binaryProperty": "data",
+        "maxBytes": "={{ Number($json.max_bytes || 10485760) }}",
+        "maxPages": "={{ Number($json.max_pages || 20) }}"
+      }
+    },
+    {
+      "id": "d6e5b0bb-7a84-4eb2-9598-f59a19d06e07",
+      "name": "Prepare Gmail Attachment Intake",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1010,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const input = $json || {};\nconst guard = input.document_guard || {};\nconst fileName = String(input.file_name || guard.file_name || '');\nconst safeName = fileName.length > 512 || /[\\x00-\\x1f\\x7f]/.test(fileName) || fileName.includes('..') || /[\\\\/]/.test(fileName);\nconst labelAllowed = input.label_name === 'NEXUS_OPS_TEST';\nconst valid = guard.integrity_status === 'valid' && labelAllowed && !safeName;\nconst errorCode = !labelAllowed ? 'GMAIL_LABEL_NOT_ALLOWED' : (safeName ? 'UNSAFE_ATTACHMENT_FILENAME' : (guard.error_code || null));\nreturn { json: { ...input, source: 'gmail_attachment', source_document_id: String(input.gmail_message_id || '') + ':' + String(input.provider_attachment_id || ''), file_name: fileName.slice(0, 512), mime_type: guard.mime_type || input.claimed_mime_type || '', size_bytes: Number(guard.size_bytes || 0), sha256: guard.sha256 || null, integrity_status: guard.integrity_status || 'invalid', signature_status: guard.integrity_status === 'valid' ? 'valid' : 'invalid', attachment_eligible: valid, attachment_error_code: errorCode, processing_status: valid ? 'queued' : 'rejected', attachment_limit: { max_bytes: 10485760, max_pages: 20, max_attachments_per_message: 10 } }, binary: $binary };"
+      }
+    },
+    {
+      "id": "7232d387-6b87-4110-bc24-969eb91cdca3",
+      "name": "Persist Gmail Attachment Intake",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -760,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.persist_gmail_attachment_intake($1::text,$2::text,$3::text,$4::text,$5::text,$6::text,$7::bigint,$8::text,$9::text,$10::text,$11::text,$12::text,$13::jsonb);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Prepare Gmail Attachment Intake\").item.json.gmail_message_id, $(\"Prepare Gmail Attachment Intake\").item.json.gmail_thread_id, $(\"Prepare Gmail Attachment Intake\").item.json.label_name, $(\"Prepare Gmail Attachment Intake\").item.json.provider_attachment_id, $(\"Prepare Gmail Attachment Intake\").item.json.file_name, $(\"Prepare Gmail Attachment Intake\").item.json.mime_type, $(\"Prepare Gmail Attachment Intake\").item.json.size_bytes, $(\"Prepare Gmail Attachment Intake\").item.json.sha256, $(\"Prepare Gmail Attachment Intake\").item.json.signature_status, $(\"Prepare Gmail Attachment Intake\").item.json.processing_status, $(\"Prepare Gmail Attachment Intake\").item.json.correlation_id, $(\"Prepare Gmail Attachment Intake\").item.json.attachment_error_code, JSON.stringify({ source: \"gmail_attachment\", received_at: $(\"Prepare Gmail Attachment Intake\").item.json.received_at, page_count: $(\"Prepare Gmail Attachment Intake\").item.json.document_guard?.page_count || null }) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "4c5949c7-7969-4ed1-a559-0b221b309c10",
+      "name": "Correlate Attachment Persistence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -520,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const source = $('Prepare Gmail Attachment Intake').item.json || {};\nconst db = $json || {};\nreturn { json: { ...source, attachment_record: { gmail_attachment_id: db.gmail_attachment_id || null, document_id: db.document_id || null, processing_status: db.processing_status || 'failed', result: db.result || (db.error ? 'database_failure' : 'unknown'), duplicate: db.duplicate === true, retryable: db.retryable === true } }, binary: $('Prepare Gmail Attachment Intake').item.binary };"
+      }
+    },
+    {
+      "id": "0ac4bfd4-25bd-4488-ae01-b57b111f3dd4",
+      "name": "Route Queued Gmail Attachment",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -280,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.attachment_record.processing_status }}",
+              "rightValue": "queued",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "e2ae5280-755c-4cc2-95c7-479e0f4c1c06",
+      "name": "Run Invoice Processing For Attachment",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -20,
+        -120
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "mQY0O3HhkFk2mtfG"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "source": "={{ $('Correlate Attachment Persistence').item.json.source }}",
+            "source_document_id": "={{ $('Correlate Attachment Persistence').item.json.source_document_id }}",
+            "file_name": "={{ $('Correlate Attachment Persistence').item.json.file_name }}",
+            "mime_type": "={{ $('Correlate Attachment Persistence').item.json.mime_type }}",
+            "received_at": "={{ $('Correlate Attachment Persistence').item.json.received_at }}"
+          },
+          "schema": [
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "source_document_id",
+              "displayName": "source_document_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "file_name",
+              "displayName": "file_name",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "mime_type",
+              "displayName": "mime_type",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": true,
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "3fd41c30-3329-4f9c-9d69-28b256601e2b",
+      "name": "Prepare Gmail Attachment Completion",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        -120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const source = $('Correlate Attachment Persistence').item.json || {};\nconst invoice = $json || {};\nconst status = invoice.result === 'database_failure' ? 'retryable' : (invoice.duplicate ? 'duplicate' : (invoice.validation_status === 'valid' && invoice.processing_status === 'validated' ? 'completed' : 'review'));\nreturn { json: { gmail_attachment_id: source.attachment_record?.gmail_attachment_id || null, document_id: invoice.document_id || source.attachment_record?.document_id || null, completion_status: status, error_code: invoice.error_code || null, completion_metadata: { invoice_id: invoice.invoice_id || null, result: invoice.result || null, correlation_id: source.correlation_id } } };"
+      }
+    },
+    {
+      "id": "456853e9-8f1c-4aca-825d-a79f4c64ece8",
+      "name": "Complete Gmail Attachment Processing",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        460,
+        -120
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.complete_gmail_attachment_processing($1::bigint,$2::bigint,$3::text,$4::text,$5::jsonb);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Prepare Gmail Attachment Completion\").item.json.gmail_attachment_id, $(\"Prepare Gmail Attachment Completion\").item.json.document_id, $(\"Prepare Gmail Attachment Completion\").item.json.completion_status, $(\"Prepare Gmail Attachment Completion\").item.json.error_code, JSON.stringify($(\"Prepare Gmail Attachment Completion\").item.json.completion_metadata || {}) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "a2d19e9e-4306-4351-9f41-b4f07f18c02b",
+      "name": "Format Gmail Attachment Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        -120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const source = $('Correlate Attachment Persistence').item.json || {};\nconst invoice = $('Run Invoice Processing For Attachment').item.json || {};\nconst completion = $json || {};\nreturn { json: { schema_version: '4C', result: completion.result || invoice.result || 'completion_recorded', gmail_attachment_id: completion.gmail_attachment_id || source.attachment_record?.gmail_attachment_id || null, document_id: completion.document_id || invoice.document_id || null, invoice_id: invoice.invoice_id || null, processing_status: completion.processing_status || 'completed', invoice_result: invoice.result || null, duplicate: invoice.duplicate === true || invoice.result === 'duplicate', correlation_id: source.correlation_id, gmail_message_id: source.gmail_message_id, provider_attachment_id: source.provider_attachment_id, sha256: source.sha256, no_external_action: true } };"
+      }
+    },
+    {
+      "id": "12af34ea-d620-4905-a978-a3c3c5b68df7",
+      "name": "Format Rejected Gmail Attachment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        20,
+        180
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const source = $json || {};\nreturn { json: { schema_version: '4C', result: source.attachment_record?.result || 'rejected_attachment', gmail_attachment_id: source.attachment_record?.gmail_attachment_id || null, document_id: source.attachment_record?.document_id || null, invoice_id: null, processing_status: source.attachment_record?.processing_status || 'rejected', duplicate: source.attachment_record?.duplicate === true, correlation_id: source.correlation_id, gmail_message_id: source.gmail_message_id, provider_attachment_id: source.provider_attachment_id, sha256: source.sha256 || null, error_code: source.attachment_error_code || null, no_external_action: true } };"
+      }
+    },
+    {
+      "id": "7f1b5fdd-1a00-4266-b5e5-f49b2aebc20c",
+      "name": "Phase 4C Attachment Safety Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1500,
+        -380
+      ],
+      "parameters": {
+        "content": "## Phase 4C — Secure Gmail attachment handoff\n\nThe Execute Workflow Trigger is the reusable attachment boundary. The parent supplies a label-constrained Gmail message identity and one binary attachment. The guard verifies the PDF signature, SHA-256, size and page ceiling without logging contents. PostgreSQL records attachment-level and document-level idempotency, bounded retry state, correlation IDs and immutable audit events. Only a valid, non-duplicate PDF reaches Invoice Processing and its existing Reconciliation subworkflow. No Gmail mutation, notification, payment or external action is performed.",
+        "width": 720,
+        "height": 330,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Receive Gmail Invoice Attachment": {
+      "main": [
+        [
+          {
+            "node": "NEXUS OPS Attachment Guard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NEXUS OPS Attachment Guard": {
+      "main": [
+        [
+          {
+            "node": "Prepare Gmail Attachment Intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Gmail Attachment Intake": {
+      "main": [
+        [
+          {
+            "node": "Persist Gmail Attachment Intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Persist Gmail Attachment Intake": {
+      "main": [
+        [
+          {
+            "node": "Correlate Attachment Persistence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Correlate Attachment Persistence": {
+      "main": [
+        [
+          {
+            "node": "Route Queued Gmail Attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Queued Gmail Attachment": {
+      "main": [
+        [
+          {
+            "node": "Run Invoice Processing For Attachment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Rejected Gmail Attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Invoice Processing For Attachment": {
+      "main": [
+        [
+          {
+            "node": "Prepare Gmail Attachment Completion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Gmail Attachment Completion": {
+      "main": [
+        [
+          {
+            "node": "Complete Gmail Attachment Processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Complete Gmail Attachment Processing": {
+      "main": [
+        [
+          {
+            "node": "Format Gmail Attachment Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [
+    {
+      "id": "d54a4b37-2c55-4372-aafc-125b6c327f6b",
+      "name": "Attachment Intake Guard",
+      "nodeNames": [
+        "NEXUS OPS Attachment Guard",
+        "Prepare Gmail Attachment Intake",
+        "Persist Gmail Attachment Intake",
+        "Correlate Attachment Persistence",
+        "Route Queued Gmail Attachment"
+      ],
+      "description": "Validates the binary and durably records attachment identity, hash and retry state."
+    },
+    {
+      "id": "c8454bd3-98e6-4956-81fe-19b3ee7313fe",
+      "name": "Invoice Handoff",
+      "nodeNames": [
+        "Run Invoice Processing For Attachment",
+        "Prepare Gmail Attachment Completion",
+        "Complete Gmail Attachment Processing",
+        "Format Gmail Attachment Outcome"
+      ],
+      "description": "Calls the existing invoice processing and reconciliation chain, then records the outcome."
+    }
+  ]
+}

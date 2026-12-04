@@ -1,0 +1,45 @@
+{
+  "schema_version": "4D",
+  "fixtures": [
+    {
+      "file_name": "phase-4d-matched-invoice.pdf",
+      "expected_outcome": "matched",
+      "ground_truth": {
+        "invoice_number": "INV-4D-MATCH-0001",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4B-1001",
+        "subtotal": "225.00",
+        "tax": "40.50",
+        "total_amount": "265.50",
+        "status": "matched"
+      }
+    },
+    {
+      "file_name": "phase-4d-matched-retry-invoice.pdf",
+      "expected_outcome": "matched",
+      "ground_truth": {
+        "invoice_number": "INV-4D-MATCH-0002",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4B-1001",
+        "subtotal": "225.00",
+        "tax": "40.50",
+        "total_amount": "265.50",
+        "status": "matched"
+      }
+    },
+    {
+      "file_name": "phase-4d-discrepant-invoice.pdf",
+      "expected_outcome": "price_mismatch",
+      "ground_truth": {
+        "invoice_number": "INV-4D-DISCREPANCY-0001",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4B-1001",
+        "subtotal": "230.00",
+        "tax": "41.40",
+        "total_amount": "271.40",
+        "status": "price_mismatch",
+        "review": true
+      }
+    }
+  ]
+}

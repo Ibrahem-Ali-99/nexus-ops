@@ -1,0 +1,7 @@
+FROM espocrm:10.0.11@sha256:f20fbaad7d54771c1b6062bd6946d5cb50f4eb4cce232b8c7c4e08789f860e41
+
+# Keep the application version fixed while applying the Debian security updates.
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' apache2-bin)" ge '2.4.71-1~deb13u1' \
+    && rm -rf /var/lib/apt/lists/*

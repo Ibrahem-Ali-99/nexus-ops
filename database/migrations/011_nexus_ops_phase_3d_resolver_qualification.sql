@@ -1,0 +1,105 @@
+\set ON_ERROR_STOP on
+\set QUIET 1
+\getenv nexus_ops_app_role NEXUS_OPS_DB_ROLE
+\if :{?nexus_ops_app_role}
+\else
+\quit 3
+\endif
+BEGIN;
+
+-- Qualify audit-event columns in the Phase 3D resolver. The RETURNS TABLE
+-- field approval_event_id is also a PL/pgSQL variable, so unqualified
+-- RETURNING approval_event_id is ambiguous on PostgreSQL.
+CREATE OR REPLACE FUNCTION nexus_ops.resolve_approval_for_telegram(
+  p_approval_id BIGINT,
+  p_token_hash TEXT,
+  p_decision TEXT,
+  p_actor_user_id BIGINT,
+  p_chat_id BIGINT,
+  p_replay_key TEXT,
+  p_reason TEXT DEFAULT NULL
+)
+RETURNS TABLE (resolution TEXT, resulting_state TEXT, approval_event_id BIGINT)
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = nexus_ops, pg_catalog
+AS $$
+DECLARE
+  v_request nexus_ops.approval_requests%ROWTYPE;
+  v_event_id BIGINT;
+  v_state TEXT;
+BEGIN
+  IF p_token_hash IS NULL OR btrim(p_token_hash) = ''
+     OR p_decision NOT IN ('approve', 'reject', 'review')
+     OR p_actor_user_id IS NULL OR p_chat_id IS NULL
+     OR p_replay_key IS NULL OR btrim(p_replay_key) = '' THEN
+    RETURN QUERY SELECT 'invalid'::TEXT, NULL::TEXT, NULL::BIGINT;
+    RETURN;
+  END IF;
+
+  SELECT * INTO v_request FROM nexus_ops.approval_requests WHERE approval_id = p_approval_id FOR UPDATE;
+  IF NOT FOUND THEN
+    RETURN QUERY SELECT 'not_found'::TEXT, NULL::TEXT, NULL::BIGINT;
+    RETURN;
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM nexus_ops.approval_events WHERE approval_id = p_approval_id AND replay_key = p_replay_key) THEN
+    RETURN QUERY SELECT 'replayed'::TEXT, v_request.state, NULL::BIGINT;
+    RETURN;
+  END IF;
+
+  IF v_request.callback_token <> p_token_hash THEN
+    INSERT INTO nexus_ops.approval_events AS ae (approval_id, event_type, actor_user_id, replay_key, response_source, metadata)
+    VALUES (p_approval_id, 'invalid_token', p_actor_user_id, p_replay_key, 'telegram', jsonb_build_object('decision', p_decision, 'chat_id', p_chat_id))
+    RETURNING ae.approval_event_id INTO v_event_id;
+    RETURN QUERY SELECT 'invalid_token'::TEXT, v_request.state, v_event_id;
+    RETURN;
+  END IF;
+
+  IF NOT (p_actor_user_id = ANY(v_request.authorized_user_ids)) OR p_chat_id <> v_request.expected_chat_id THEN
+    INSERT INTO nexus_ops.approval_events AS ae (approval_id, event_type, actor_user_id, replay_key, response_source, metadata)
+    VALUES (p_approval_id, 'unauthorized', p_actor_user_id, p_replay_key, 'telegram', jsonb_build_object('decision', p_decision, 'chat_id', p_chat_id, 'chat_matches', p_chat_id = v_request.expected_chat_id, 'user_authorized', p_actor_user_id = ANY(v_request.authorized_user_ids)))
+    RETURNING ae.approval_event_id INTO v_event_id;
+    RETURN QUERY SELECT 'unauthorized'::TEXT, v_request.state, v_event_id;
+    RETURN;
+  END IF;
+
+  IF v_request.state <> 'pending' THEN
+    INSERT INTO nexus_ops.approval_events AS ae (approval_id, event_type, actor_user_id, replay_key, response_source, metadata)
+    VALUES (p_approval_id, 'replayed', p_actor_user_id, p_replay_key, 'telegram', jsonb_build_object('state', v_request.state))
+    RETURNING ae.approval_event_id INTO v_event_id;
+    RETURN QUERY SELECT 'terminal'::TEXT, v_request.state, v_event_id;
+    RETURN;
+  END IF;
+
+  IF v_request.expires_at <= CURRENT_TIMESTAMP THEN
+    UPDATE nexus_ops.approval_requests SET state = 'expired', updated_at = CURRENT_TIMESTAMP WHERE approval_id = p_approval_id;
+    INSERT INTO nexus_ops.approval_events AS ae (approval_id, event_type, actor_user_id, replay_key, response_source, metadata)
+    VALUES (p_approval_id, 'expired', p_actor_user_id, p_replay_key, 'telegram', jsonb_build_object('decision', p_decision))
+    RETURNING ae.approval_event_id INTO v_event_id;
+    UPDATE nexus_ops.notification_outbox SET payload = payload || jsonb_build_object('resolved_status', 'expired'), updated_at = CURRENT_TIMESTAMP WHERE approval_id = p_approval_id;
+    RETURN QUERY SELECT 'expired'::TEXT, 'expired'::TEXT, v_event_id;
+    RETURN;
+  END IF;
+
+  v_state := CASE p_decision WHEN 'approve' THEN 'approved' WHEN 'reject' THEN 'rejected' ELSE 'review' END;
+  UPDATE nexus_ops.approval_requests
+     SET state = v_state, responded_at = CURRENT_TIMESTAMP, responded_by_user_id = p_actor_user_id,
+         response_source = 'telegram', decision_reason = p_reason, updated_at = CURRENT_TIMESTAMP
+   WHERE approval_id = p_approval_id AND state = 'pending';
+
+  PERFORM nexus_ops.apply_business_approval_decision(p_approval_id, v_state);
+
+  INSERT INTO nexus_ops.approval_events AS ae (approval_id, event_type, actor_user_id, replay_key, response_source, metadata)
+  VALUES (p_approval_id, v_state, p_actor_user_id, p_replay_key, 'telegram', jsonb_build_object('reason_present', p_reason IS NOT NULL, 'business_record_applied', TRUE))
+  RETURNING ae.approval_event_id INTO v_event_id;
+  UPDATE nexus_ops.notification_outbox SET payload = payload || jsonb_build_object('resolved_status', v_state, 'resolved_at', CURRENT_TIMESTAMP), updated_at = CURRENT_TIMESTAMP WHERE approval_id = p_approval_id;
+
+  RETURN QUERY SELECT 'accepted'::TEXT, v_state, v_event_id;
+END;
+$$;
+
+REVOKE ALL PRIVILEGES ON FUNCTION nexus_ops.resolve_approval_for_telegram(BIGINT, TEXT, TEXT, BIGINT, BIGINT, TEXT, TEXT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION nexus_ops.resolve_approval_for_telegram(BIGINT, TEXT, TEXT, BIGINT, BIGINT, TEXT, TEXT) TO :"nexus_ops_app_role";
+
+COMMIT;

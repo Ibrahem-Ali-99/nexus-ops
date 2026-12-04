@@ -1,0 +1,252 @@
+{
+  "id": "pj2GCCnsN8Hq7kRW",
+  "name": "NEXUS OPS | Gmail Attachment Synthetic Parent",
+  "active": false,
+  "versionId": "df32b247-991d-42a3-8950-a054dcff666e",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "id": "823b90f9-2e36-474a-a7d2-dbca30e3bfa6",
+      "name": "Manual Synthetic Gmail Attachment Batch",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1200,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "2a4b97b3-0043-47d5-ad6f-aa73fdfe0a46",
+      "name": "Create Synthetic Gmail Attachment Manifest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -980,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [\n  { json: { gmail_message_id: 'phase-4c-valid', gmail_thread_id: 'thread-valid', label_name: 'NEXUS_OPS_TEST', provider_attachment_id: 'attachment-valid', file_name: 'invoice.pdf', claimed_mime_type: 'application/pdf', fixture_path: '/opt/nexus-ops/test-fixtures/phase-4c/unique-digital-invoice.pdf', correlation_id: 'gmail:phase-4c-valid:attachment-valid', received_at: '2026-11-29T10:00:00.000Z', max_bytes: '10485760', max_pages: '20', fixture_case: 'valid_digital' } },\n  { json: { gmail_message_id: 'phase-4c-scanned', gmail_thread_id: 'thread-scanned', label_name: 'NEXUS_OPS_TEST', provider_attachment_id: 'attachment-scanned', file_name: 'scanned.pdf', claimed_mime_type: 'application/pdf', fixture_path: '/opt/nexus-ops/test-fixtures/phase-4a/scanned-invoice.pdf', correlation_id: 'gmail:phase-4c-scanned:attachment-scanned', received_at: '2026-11-29T10:01:00.000Z', max_bytes: '10485760', max_pages: '20', fixture_case: 'scanned_pdf' } },\n  { json: { gmail_message_id: 'phase-4c-multi', gmail_thread_id: 'thread-multi', label_name: 'NEXUS_OPS_TEST', provider_attachment_id: 'attachment-0', file_name: 'invoice-a.pdf', claimed_mime_type: 'application/pdf', fixture_path: '/opt/nexus-ops/test-fixtures/phase-4c/unique-digital-invoice.pdf', correlation_id: 'gmail:phase-4c-multi:attachment-0', received_at: '2026-11-29T10:02:00.000Z', max_bytes: '10485760', max_pages: '20', fixture_case: 'multiple_pdf_0' } },\n  { json: { gmail_message_id: 'phase-4c-multi', gmail_thread_id: 'thread-multi', label_name: 'NEXUS_OPS_TEST', provider_attachment_id: 'attachment-1', file_name: 'invoice-b.pdf', claimed_mime_type: 'application/pdf', fixture_path: '/opt/nexus-ops/test-fixtures/phase-4a/native-incorrect-total.pdf', correlation_id: 'gmail:phase-4c-multi:attachment-1', received_at: '2026-11-29T10:02:00.000Z', max_bytes: '10485760', max_pages: '20', fixture_case: 'multiple_pdf_1' } },\n  { json: { gmail_message_id: 'phase-4c-nonpdf', gmail_thread_id: 'thread-nonpdf', label_name: 'NEXUS_OPS_TEST', provider_attachment_id: 'attachment-text', file_name: 'readme.txt', claimed_mime_type: 'text/plain', fixture_path: '/opt/nexus-ops/test-fixtures/phase-4a/malformed.pdf', correlation_id: 'gmail:phase-4c-nonpdf:attachment-text', received_at: '2026-11-29T10:03:00.000Z', max_bytes: '10485760', max_pages: '20', fixture_case: 'non_pdf' } },\n  { json: { gmail_message_id: 'phase-4c-malformed', gmail_thread_id: 'thread-malformed', label_name: 'NEXUS_OPS_TEST', provider_attachment_id: 'attachment-malformed', file_name: 'malformed.pdf', claimed_mime_type: 'application/pdf', fixture_path: '/opt/nexus-ops/test-fixtures/phase-4a/malformed.pdf', correlation_id: 'gmail:phase-4c-malformed:attachment-malformed', received_at: '2026-11-29T10:04:00.000Z', max_bytes: '10485760', max_pages: '20', fixture_case: 'malformed_pdf' } },\n  { json: { gmail_message_id: 'phase-4c-oversized', gmail_thread_id: 'thread-oversized', label_name: 'NEXUS_OPS_TEST', provider_attachment_id: 'attachment-oversized', file_name: 'oversized.pdf', claimed_mime_type: 'application/pdf', fixture_path: '/opt/nexus-ops/test-fixtures/phase-4a/scanned-invoice.pdf', correlation_id: 'gmail:phase-4c-oversized:attachment-oversized', received_at: '2026-11-29T10:05:00.000Z', max_bytes: '100000', max_pages: '20', fixture_case: 'oversized_document' } },\n  { json: { gmail_message_id: 'phase-4c-duplicate', gmail_thread_id: 'thread-duplicate', label_name: 'NEXUS_OPS_TEST', provider_attachment_id: 'attachment-duplicate', file_name: 'duplicate.pdf', claimed_mime_type: 'application/pdf', fixture_path: '/opt/nexus-ops/test-fixtures/phase-4c/unique-digital-invoice.pdf', correlation_id: 'gmail:phase-4c-duplicate:attachment-duplicate', received_at: '2026-11-29T10:06:00.000Z', max_bytes: '10485760', max_pages: '20', fixture_case: 'same_document_different_email' } },\n  { json: { gmail_message_id: 'phase-4c-replay', gmail_thread_id: 'thread-replay', label_name: 'NEXUS_OPS_TEST', provider_attachment_id: 'attachment-replay', file_name: 'replay.pdf', claimed_mime_type: 'application/pdf', fixture_path: '/opt/nexus-ops/test-fixtures/phase-4c/unique-digital-invoice.pdf', correlation_id: 'gmail:phase-4c-replay:attachment-replay', received_at: '2026-11-29T10:07:00.000Z', max_bytes: '10485760', max_pages: '20', fixture_case: 'replayed_document' } },\n  { json: { gmail_message_id: 'phase-4c-replay', gmail_thread_id: 'thread-replay', label_name: 'NEXUS_OPS_TEST', provider_attachment_id: 'attachment-replay', file_name: 'replay.pdf', claimed_mime_type: 'application/pdf', fixture_path: '/opt/nexus-ops/test-fixtures/phase-4a/native-digital-invoice.pdf', correlation_id: 'gmail:phase-4c-replay:attachment-replay', received_at: '2026-11-29T10:07:00.000Z', max_bytes: '10485760', max_pages: '20', fixture_case: 'replayed_same_attachment' } },\n  { json: { gmail_message_id: 'phase-4c-retrieval-failure', gmail_thread_id: 'thread-retrieval-failure', label_name: 'NEXUS_OPS_TEST', provider_attachment_id: 'attachment-retrieval-failure', file_name: 'unavailable.pdf', claimed_mime_type: 'application/pdf', correlation_id: 'gmail:phase-4c-retrieval-failure:attachment-retrieval-failure', received_at: '2026-11-29T10:08:00.000Z', max_bytes: '10485760', max_pages: '20', fixture_case: 'retrieval_failure' } },\n].map((item) => ({ json: { ...item.json, gmail_message_id: item.json.gmail_message_id + '-r4', gmail_thread_id: item.json.gmail_thread_id + '-r4', correlation_id: item.json.correlation_id + '-r4' } }));"
+      }
+    },
+    {
+      "id": "9d83a637-1cb7-4d25-8ab1-606cbc8447e3",
+      "name": "Read Synthetic Gmail Attachment Fixture",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -740,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "={{ $json.fixture_path || '/opt/nexus-ops/test-fixtures/phase-4a/malformed.pdf' }}",
+        "options": {
+          "dataPropertyName": "data",
+          "literalBrackets": true
+        }
+      }
+    },
+    {
+      "id": "3f037bbd-29c0-4292-898b-76d72b6bb06f",
+      "name": "Normalize Synthetic Gmail Binary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -500,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const manifest = $('Create Synthetic Gmail Attachment Manifest').item.json || {};\nif (manifest.fixture_case === 'retrieval_failure') return { json: { ...manifest, attachment_retrieval_status: 'failed', retrieval_error_code: 'GMAIL_ATTACHMENT_RETRIEVAL_FAILED' } };\nconst binary = $binary?.data ? { data: { ...$binary.data, fileName: manifest.file_name, mimeType: manifest.claimed_mime_type } } : undefined;\nreturn { json: { ...manifest, attachment_retrieval_status: binary ? 'succeeded' : 'failed' }, ...(binary ? { binary } : {}) };"
+      }
+    },
+    {
+      "id": "a4fa85fc-23a4-4da5-9996-f0334a16ec87",
+      "name": "Run Gmail Attachment Intake",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        -220,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "FCYxU2nBBba7BxZR"
+        },
+        "mode": "each",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "gmail_message_id": "={{ $('Normalize Synthetic Gmail Binary').item.json.gmail_message_id }}",
+            "gmail_thread_id": "={{ $('Normalize Synthetic Gmail Binary').item.json.gmail_thread_id }}",
+            "label_name": "={{ $('Normalize Synthetic Gmail Binary').item.json.label_name }}",
+            "provider_attachment_id": "={{ $('Normalize Synthetic Gmail Binary').item.json.provider_attachment_id }}",
+            "file_name": "={{ $('Normalize Synthetic Gmail Binary').item.json.file_name }}",
+            "claimed_mime_type": "={{ $('Normalize Synthetic Gmail Binary').item.json.claimed_mime_type }}",
+            "correlation_id": "={{ $('Normalize Synthetic Gmail Binary').item.json.correlation_id }}",
+            "received_at": "={{ $('Normalize Synthetic Gmail Binary').item.json.received_at }}",
+            "max_bytes": "={{ $('Normalize Synthetic Gmail Binary').item.json.max_bytes || '10485760' }}",
+            "max_pages": "={{ $('Normalize Synthetic Gmail Binary').item.json.max_pages || '20' }}"
+          },
+          "schema": [
+            {
+              "id": "gmail_message_id",
+              "displayName": "gmail_message_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "gmail_thread_id",
+              "displayName": "gmail_thread_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "label_name",
+              "displayName": "label_name",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "provider_attachment_id",
+              "displayName": "provider_attachment_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "file_name",
+              "displayName": "file_name",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "claimed_mime_type",
+              "displayName": "claimed_mime_type",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "correlation_id",
+              "displayName": "correlation_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "max_bytes",
+              "displayName": "max_bytes",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "max_pages",
+              "displayName": "max_pages",
+              "required": true,
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "56d9192e-3600-4a89-b66a-804efab07ee7",
+      "name": "Phase 4C Synthetic Test Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1200,
+        -320
+      ],
+      "parameters": {
+        "content": "## Phase 4C — Synthetic Gmail attachment parent\n\nThis manual-only harness creates Gmail-shaped metadata, reads only repository fixtures, preserves binary data into the actual attachment subworkflow, and never uses the Gmail credential. It covers valid digital/scanned PDFs, multiple attachments, non-PDF/malformed/oversized files, duplicate and replay identities, cross-email duplicate hashes, and a retrieval-failure item. It performs no Gmail mutation, payment, notification, or external action.",
+        "width": 720,
+        "height": 290,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Manual Synthetic Gmail Attachment Batch": {
+      "main": [
+        [
+          {
+            "node": "Create Synthetic Gmail Attachment Manifest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Synthetic Gmail Attachment Manifest": {
+      "main": [
+        [
+          {
+            "node": "Read Synthetic Gmail Attachment Fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Synthetic Gmail Attachment Fixture": {
+      "main": [
+        [
+          {
+            "node": "Normalize Synthetic Gmail Binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Synthetic Gmail Binary": {
+      "main": [
+        [
+          {
+            "node": "Run Gmail Attachment Intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [
+    {
+      "id": "fb9ed73c-a467-4f31-b6a4-4e1f6bf7ce1b",
+      "name": "Synthetic Gmail Payload",
+      "nodeNames": [
+        "Create Synthetic Gmail Attachment Manifest",
+        "Read Synthetic Gmail Attachment Fixture",
+        "Normalize Synthetic Gmail Binary"
+      ],
+      "description": "Builds a bounded Gmail-shaped attachment batch from local fixtures and preserves binary data."
+    },
+    {
+      "id": "2f3e3621-dd73-4837-b2a3-04dc524c9908",
+      "name": "Native Attachment Handoff",
+      "nodeNames": [
+        "Run Gmail Attachment Intake"
+      ],
+      "description": "Calls the production attachment boundary once per synthetic attachment."
+    }
+  ]
+}

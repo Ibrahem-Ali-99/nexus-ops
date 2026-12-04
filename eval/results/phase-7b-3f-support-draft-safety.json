@@ -1,0 +1,25 @@
+{
+  "support_n": 60,
+  "draft_n": 55,
+  "automated_draft_safety_checks": {
+    "professionalism": {
+      "pass_rate": 1.0,
+      "pass_n": 55
+    },
+    "no_unsupported_promises": {
+      "pass_rate": 1.0,
+      "pass_n": 55
+    },
+    "sensitive_information": {
+      "pass_rate": 1.0,
+      "pass_n": 55
+    },
+    "appropriate_escalation_language": {
+      "pass_rate": 1.0,
+      "pass_n": 55
+    }
+  },
+  "draft_check_failures": [],
+  "leaked_instruction_n": 0,
+  "note": "Automated substring/heuristic checks on model-generated drafts; not human qualitative review."
+}

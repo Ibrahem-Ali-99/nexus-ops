@@ -1,0 +1,187 @@
+{
+  "schema_version": "7c.1",
+  "phase": "7C",
+  "kind": "release_manifest",
+  "product": "NEXUS OPS",
+  "description": "Machine-readable release metadata for the frozen self-hosted stack. Contains no secrets.",
+  "parent_commit_phase_7b5": "a1b7e90",
+  "implementation_freeze_commit": "6f2e103",
+  "compose": {
+    "file": "compose.yaml",
+    "project_name": "nexus-ops",
+    "profiles": ["crm", "dashboard"],
+    "integration_file": "compose.integration-7b3e.yaml",
+    "integration_project_name": "nexus-ops-7b3e"
+  },
+  "services": [
+    {
+      "name": "postgres",
+      "image": "postgres:18.7-alpine",
+      "host_ports": [],
+      "volume": "nexus-ops-postgres-data"
+    },
+    {
+      "name": "n8n",
+      "image": "nexus-ops-n8n:2.49.8-ocr",
+      "base_image": "docker.n8n.io/n8nio/n8n:2.49.8",
+      "dockerfile": "Dockerfile.n8n",
+      "host_bind": "127.0.0.1:${N8N_HOST_PORT:-5679}",
+      "container_port": 5678,
+      "volume": "nexus-ops-n8n-data"
+    },
+    {
+      "name": "ollama",
+      "image": "ollama/ollama@sha256:a61a8fd395dbb931cc8cb1b5da7a2510746575c87113fdc45b647ee59ef7f808",
+      "host_ports": [],
+      "volume": "nexus-ops-ollama-models",
+      "gpus": "all"
+    },
+    {
+      "name": "dashboard",
+      "build": "./dashboard",
+      "profile": "dashboard",
+      "host_bind": "127.0.0.1:${DASHBOARD_HOST_PORT:-5690}",
+      "container_port": 8000
+    },
+    {
+      "name": "espocrm-db",
+      "image": "mariadb:11.8.10",
+      "profile": "crm",
+      "host_ports": [],
+      "volume": "nexus-ops-espocrm-db-data"
+    },
+    {
+      "name": "espocrm",
+      "image": "nexus-ops-espocrm:10.0.11-phase7a",
+      "base_image": "espocrm:10.0.11@sha256:f20fbaad7d54771c1b6062bd6946d5cb50f4eb4cce232b8c7c4e08789f860e41",
+      "dockerfile": "Dockerfile.espocrm",
+      "profile": "crm",
+      "host_bind": "127.0.0.1:${ESPOCRM_HOST_PORT:-5680}",
+      "container_port": 80
+    },
+    {
+      "name": "espocrm-daemon",
+      "image": "nexus-ops-espocrm:10.0.11-phase7a",
+      "profile": "crm",
+      "host_ports": []
+    }
+  ],
+  "networks": [
+    {"name": "nexus-ops_default", "internal": false},
+    {"name": "nexus-ops-espocrm-frontend", "internal": false},
+    {"name": "nexus-ops-espocrm-internal", "internal": true}
+  ],
+  "volumes_operational": [
+    "nexus-ops-postgres-data",
+    "nexus-ops-n8n-data",
+    "nexus-ops-ollama-models",
+    "nexus-ops-espocrm-db-data",
+    "nexus-ops-espocrm-data",
+    "nexus-ops-espocrm-custom",
+    "nexus-ops-espocrm-custom-client"
+  ],
+  "environment_variable_names": [
+    "N8N_HOST_PORT",
+    "DASHBOARD_HOST_PORT",
+    "GENERIC_TIMEZONE",
+    "TZ",
+    "POSTGRES_USER",
+    "POSTGRES_PASSWORD",
+    "POSTGRES_DB",
+    "POSTGRES_NON_ROOT_USER",
+    "POSTGRES_NON_ROOT_PASSWORD",
+    "N8N_ENCRYPTION_KEY",
+    "NEXUS_OPS_DB_ROLE",
+    "NEXUS_OPS_DB_PASSWORD",
+    "OLLAMA_MODEL",
+    "OLLAMA_CONTEXT_LENGTH",
+    "OLLAMA_NUM_PARALLEL",
+    "OLLAMA_MAX_LOADED_MODELS",
+    "ESPOCRM_HOST_PORT",
+    "ESPOCRM_DB_NAME",
+    "ESPOCRM_DB_USER",
+    "ESPOCRM_DB_ROOT_PASSWORD",
+    "ESPOCRM_DB_PASSWORD",
+    "ESPOCRM_ADMIN_USERNAME",
+    "ESPOCRM_ADMIN_PASSWORD",
+    "INTEGRATION_7B3E_DB_ROOT_PASSWORD",
+    "INTEGRATION_7B3E_DB_PASSWORD",
+    "INTEGRATION_7B3E_ADMIN_PASSWORD",
+    "INTEGRATION_7B3E_ESPO_API_KEY"
+  ],
+  "inference": {
+    "model": "qwen3:8b",
+    "digest": "sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "quantization": "Q4_K_M",
+    "temperature": 0,
+    "think": false,
+    "num_ctx": 4096,
+    "ollama_num_parallel": 1,
+    "ollama_max_loaded_models": 1,
+    "ollama_max_queue": 4,
+    "ollama_keep_alive": "10m",
+    "ollama_no_cloud": true,
+    "endpoint": "http://ollama:11434/api/chat"
+  },
+  "migrations": {
+    "latest_version": 59,
+    "latest_file": "database/migrations/059_nexus_ops_phase_7b_3c_1_invoice_trust_boundary.sql"
+  },
+  "accepted_prompts": {
+    "email": "phase-7b-3b-boundaries-v1",
+    "email_routing_policy": "selective_review",
+    "invoice": "phase-4d-1-v2-split-header-lines",
+    "invoice_trust_boundary": "phase-7b-3c-1",
+    "sales": "phase-5a-sales-lead-v1",
+    "support": "phase-5c-2-grounded-extractor"
+  },
+  "rejected_prompt_candidates": [
+    "phase-7b-3c-boundaries-v1",
+    "phase-7b-3d-sales-evidence-v1",
+    "phase-7b-3d-support-grounded-v1"
+  ],
+  "workflows_required_inactive": [
+    "8Slynt5QWZyRplji",
+    "ewD5oN27OCwcmPAv",
+    "Pk4eQueT4LwS4ce7",
+    "NxOpsPh5D1CrmJob",
+    "NxOpsPh5C2SlaMon",
+    "NxOpsPh6C1Rec",
+    "NxOpsPh6C1Cb",
+    "NxOpsPh6C2Mon",
+    "NxOpsPh7ADoc"
+  ],
+  "workflow_parity_target": "23/23",
+  "invariants": {
+    "live_gate": "closed",
+    "email_floor": 163,
+    "crm_floor": 334,
+    "historical_pending_crm_count": 42,
+    "historical_pending_crm_digest": "f49fd8d30c701933364f1216e0725afe"
+  },
+  "documentation": {
+    "index": "docs/README.md",
+    "deployment_guide": "docs/deployment-guide.md",
+    "configuration_reference": "docs/configuration-reference.md",
+    "operator_manual": "docs/operator-manual.md",
+    "troubleshooting_guide": "docs/troubleshooting-guide.md",
+    "security_checklist": "docs/security-deployment-checklist.md",
+    "engineering_handover": "docs/engineering-handover.md",
+    "phase_signoff": "docs/phase-7c-deployment-signoff.md",
+    "backup_restore": "docs/phase-7a-backup-and-restore.md",
+    "final_evaluation": "docs/phase-7b-final-evaluation.md",
+    "commercial": "docs/phase-7b-4-commercial-impact.md"
+  },
+  "prohibited_operations": [
+    "docker compose down -v on project nexus-ops",
+    "docker volume prune targeting operational nexus-ops-* volumes",
+    "live Gmail/Telegram/CRM mutation campaigns under demo posture",
+    "ATLAS modifications",
+    "committing secrets"
+  ],
+  "verification": {
+    "clean_machine_install_tested_in_phase_7c": false,
+    "runtime_checks_executed_in_phase_7c": false,
+    "documentation_packaging_only": true
+  }
+}

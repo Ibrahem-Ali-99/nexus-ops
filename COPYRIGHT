@@ -1,0 +1,16 @@
+NEXUS OPS
+Copyright (c) 2026 Ibrahem Ali
+
+All rights reserved.
+
+The original NEXUS OPS source code, workflows authored for this project, documentation,
+evaluation materials and product media in this repository are proprietary to the copyright
+holder unless a separate written license is expressly granted.
+
+This repository is published for inspection and self-hosted deployment by the copyright
+holder. It is not licensed under MIT, Apache, GPL, AGPL or any other open-source license
+unless and until the copyright holder publishes an explicit license grant.
+
+Third-party software referenced, depended on or packaged via container images remains the
+property of its respective owners and is governed by those owners’ licenses. See
+THIRD_PARTY_NOTICES.md.

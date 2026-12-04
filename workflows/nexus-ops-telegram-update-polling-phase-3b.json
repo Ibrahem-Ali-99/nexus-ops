@@ -1,0 +1,559 @@
+{
+  "id": "Pk4eQueT4LwS4ce7",
+  "name": "NEXUS OPS | Telegram Update Polling",
+  "active": false,
+  "isArchived": false,
+  "versionId": "639ef3c2-3c24-48a4-97d4-e51163789930",
+  "activeVersionId": null,
+  "triggerCount": 0,
+  "nodeCount": 13,
+  "createdAt": "2026-11-28T19:11:20.971Z",
+  "updatedAt": "2026-11-28T19:11:20.971Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "Inactive localhost-only getUpdates poller with durable offset, single-consumer lease, strict update validation, approval delegation, and post-handling monotonic offset advancement.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Poll Telegram Every 30 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Claim Telegram Polling Consumer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Telegram Polling Consumer": {
+      "main": [
+        [
+          {
+            "node": "Only One Poller May Continue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only One Poller May Continue": {
+      "main": [
+        [
+          {
+            "node": "Get Telegram Updates",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Release Polling Lease Without Advancing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Telegram Updates": {
+      "main": [
+        [
+          {
+            "node": "Telegram API Succeeded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram API Succeeded": {
+      "main": [
+        [
+          {
+            "node": "Updates Available",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Release Polling Lease Without Advancing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Updates Available": {
+      "main": [
+        [
+          {
+            "node": "Normalize and Order Telegram Updates",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Release Polling Lease Without Advancing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Telegram Updates": {
+      "main": [
+        [
+          {
+            "node": "Process Telegram Approval Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Telegram Approval Update": {
+      "main": [
+        [
+          {
+            "node": "Validate Durable Update Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize and Order Telegram Updates": {
+      "main": [
+        [
+          {
+            "node": "Split Telegram Updates",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Invalid Telegram Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Durable Update Batch": {
+      "main": [
+        [
+          {
+            "node": "Advance Offset After Durable Handling",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Invalid Telegram Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Invalid Telegram Update": {
+      "main": [
+        [
+          {
+            "node": "Release Polling Lease Without Advancing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "d47b79d2-057e-40ac-b172-baf8098b34c4",
+      "name": "Poll Telegram Every 30 Seconds",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1280,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 5
+            }
+          ]
+        },
+        "misfirePolicy": "skip"
+      }
+    },
+    {
+      "id": "18666e3a-f1e1-4dc0-9e1c-021551212492",
+      "name": "Claim Telegram Polling Consumer",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -1020,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.claim_telegram_polling_consumer($1::text, 15);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ \"telegram-approval-poller\" ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "e21a261d-276a-47a0-a56d-dc7256d68af6",
+      "name": "Only One Poller May Continue",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -780,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.claim_status }}",
+              "rightValue": "claimed",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      }
+    },
+    {
+      "id": "73c4b3d5-f0f3-4601-8d46-0ce85d31ce85",
+      "name": "Get Telegram Updates",
+      "type": "nexusOpsTelegramPolling",
+      "typeVersion": 1,
+      "position": [
+        -520,
+        -120
+      ],
+      "parameters": {
+        "operation": "getUpdates",
+        "offset": "={{ Number($(\"Claim Telegram Polling Consumer\").item.json.next_update_offset || 0) }}",
+        "limit": 100,
+        "pollTimeout": 4,
+        "allowedUpdates": "[\"callback_query\"]"
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "2zmwfUwK2OZkEcrX",
+          "name": "NEXUS OPS Telegram Bot"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "ea8e635c-6e69-47ef-8430-5b669635e34f",
+      "name": "Telegram API Succeeded",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -260,
+        -120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "name": "filter.operator.true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      }
+    },
+    {
+      "id": "a0b3cd88-07f7-47de-a4cd-238f2e50f857",
+      "name": "Updates Available",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        0,
+        -220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.result }}",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "name": "filter.operator.notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      }
+    },
+    {
+      "id": "02dac493-c521-4b87-bc2b-a8c592212971",
+      "name": "Split Telegram Updates",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        260,
+        -300
+      ],
+      "parameters": {
+        "fieldToSplitOut": "result",
+        "include": "allOtherFields"
+      }
+    },
+    {
+      "id": "479a6468-ea15-48fc-aea6-c31cc4af5cd9",
+      "name": "Process Telegram Approval Update",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        520,
+        -300
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YXWPCtTCxg4HuJe1"
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "86581b7e-e052-40a5-a66e-d4407eb9c89a",
+      "name": "Advance Offset After Durable Handling",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        800,
+        -300
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.advance_telegram_polling_offset($1::text, $2::text, $3::bigint);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ \"telegram-approval-poller\", $(\"Claim Telegram Polling Consumer\").item.json.lease_token, $(\"Validate Durable Update Batch\").item.json.next_update_offset ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "16a60026-e1af-4428-9efc-95ac3273a2d6",
+      "name": "Release Polling Lease Without Advancing",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        260,
+        -40
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.release_telegram_polling_consumer($1::text, $2::text);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ \"telegram-approval-poller\", $(\"Claim Telegram Polling Consumer\").item.json.lease_token ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "6b0b3d9b-13f4-44b6-a5af-9f8d20f3b2b7",
+      "name": "Normalize and Order Telegram Updates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        180,
+        -300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const input = $json || {};\nconst updates = Array.isArray(input.result) ? input.result : [];\nconst ordered = updates.map((update, index) => {\n  const raw = update && update.update_id;\n  const parsed = typeof raw === 'number' ? raw : (typeof raw === 'string' && /^\\\\d+$/.test(raw) ? Number(raw) : NaN);\n  if (!Number.isSafeInteger(parsed) || parsed < 0) throw new Error('INVALID_TELEGRAM_UPDATE_ID:' + String(index));\n  return { ...(update || {}), update_id: parsed };\n}).sort((left, right) => left.update_id - right.update_id);\nreturn { json: { ...input, result: ordered } };"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "a0d6f1e4-7e9e-45e9-9f8c-5b1e3c4d2a6f",
+      "name": "Validate Durable Update Batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        -300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const items = $input.all();\nconst originalItems = $(\"Split Telegram Updates\").all();\nif (items.length === 0 || originalItems.length === 0) throw new Error('EMPTY_DURABLE_UPDATE_BATCH');\nif (items.length !== originalItems.length) throw new Error('INCOMPLETE_DURABLE_UPDATE_BATCH');\nconst readUpdateId = (value, code, index) => {\n  const raw = Number(value);\n  if (!Number.isSafeInteger(raw) || raw < 0 || raw === Number.MAX_SAFE_INTEGER) throw new Error(code + ':' + String(index));\n  return raw;\n};\nconst originalIds = originalItems.map((item, index) => readUpdateId(item.json && item.json.result && item.json.result.update_id, 'INVALID_ORIGINAL_UPDATE_ID', index));\nconst returnedIds = items.map((item, index) => {\n  const envelope = item.json && item.json.event_envelope;\n  if (!envelope) throw new Error('MISSING_EVENT_ENVELOPE:' + String(index));\n  if (envelope.durability_status !== 'durable') throw new Error('UNRESOLVED_DURABLE_UPDATE:' + String(index));\n  if (typeof envelope.processing_outcome !== 'string' || envelope.processing_outcome.length === 0) throw new Error('MISSING_PROCESSING_OUTCOME:' + String(index));\n  return readUpdateId(envelope.update_id, 'INVALID_EVENT_ENVELOPE_UPDATE_ID', index);\n});\nconst sortIds = (ids) => ids.slice().sort((left, right) => left - right);\nif (JSON.stringify(sortIds(originalIds)) !== JSON.stringify(sortIds(returnedIds))) throw new Error('EVENT_ENVELOPE_CORRELATION_MISMATCH');\nconst maxUpdateId = Math.max(...originalIds);\nreturn [{ json: {\n  ...items[items.length - 1].json,\n  batch_envelope: {\n    schema_version: 'nexus.ops.telegram.event.v1',\n    event_type: 'telegram_callback_batch_processed',\n    update_ids: originalIds,\n    durable_update_id: maxUpdateId,\n    durability_status: 'durable',\n    event_count: items.length,\n  },\n  processed_update_ids: originalIds,\n  durable_update_id: maxUpdateId,\n  next_update_offset: maxUpdateId + 1,\n} }];"
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": false
+    },
+    {
+      "id": "c9e7d4a1-6b2f-4d8e-9c3a-1f5b7e2d4a6c",
+      "name": "Record Invalid Telegram Update",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        520,
+        -40
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.record_telegram_operational_event($1::text, $2::bigint, $3::text, $4::bigint, $5::text, $6::text, $7::jsonb);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ \"invalid_update\", null, null, null, \"INVALID_TELEGRAM_UPDATE_ID\", \"Telegram update rejected before processing.\", JSON.stringify({source: \"telegram_polling\", non_blocking: true}) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "feb3a215-46d4-48b2-91b9-b6e9ea4135a6",
+      "name": "Persistent Telegram Polling",
+      "nodeNames": [
+        "Claim Telegram Polling Consumer",
+        "Only One Poller May Continue",
+        "Get Telegram Updates",
+        "Telegram API Succeeded",
+        "Updates Available",
+        "Normalize and Order Telegram Updates",
+        "Split Telegram Updates",
+        "Process Telegram Approval Update",
+        "Validate Durable Update Batch",
+        "Advance Offset After Durable Handling",
+        "Record Invalid Telegram Update",
+        "Release Polling Lease Without Advancing"
+      ],
+      "description": "Uses a single database lease, validates and orders every update, delegates durable handling, and advances the offset monotonically only after successful handling."
+    }
+  ],
+  "activeVersion": null,
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

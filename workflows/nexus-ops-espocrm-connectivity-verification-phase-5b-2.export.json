@@ -1,0 +1,1127 @@
+{
+  "name": "NEXUS OPS | EspoCRM Connectivity Verification",
+  "nodes": [
+    {
+      "id": "ce6101ec-75fc-40cf-9272-f6a3eab93d30",
+      "name": "Manual CRM Connectivity Verification",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1200,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "36386e61-fb65-4152-8cc8-50abca764a5b",
+      "name": "Seed Synthetic CRM Test",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -980,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const run_id = 'p5b2-' + Date.now().toString(36); return [{ json: { run_id, created_at: new Date().toISOString(), test_scope: 'accounts_contacts_leads_tasks' } }];"
+      }
+    },
+    {
+      "id": "07aa6fd8-26fa-4eac-9a52-0f95f87cc03c",
+      "name": "Create Synthetic Account",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -760,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://espocrm/api/v1/Account' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"NEXUS OPS P5B2 Account \" + $(\"Seed Synthetic CRM Test\").first().json.run_id, description: \"Manual Phase 5B.2 connectivity verification\", assignedUserId: $(\"Get Current API User\").first().json.body?.user?.id ?? $(\"Get Current API User\").first().json.id }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "1c787ccd-ba57-4150-9d63-15ac42203326",
+      "name": "Read Own Account",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -540,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Account/\" + ($(\"Create Synthetic Account\").first().json.body?.id ?? $(\"Create Synthetic Account\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "82c4b402-6e2f-48c6-a376-e7e08e11143a",
+      "name": "Update Own Account",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -320,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Account/\" + ($(\"Create Synthetic Account\").first().json.body?.id ?? $(\"Create Synthetic Account\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ description: \"Updated by NEXUS OPS P5B2 verification\" }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "f8b244c7-28b8-4597-a077-eadc1018916b",
+      "name": "Attempt Account Delete",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -100,
+        0
+      ],
+      "parameters": {
+        "method": "DELETE",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Account/\" + ($(\"Create Synthetic Account\").first().json.body?.id ?? $(\"Create Synthetic Account\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "ce2b3740-dac8-4d50-95a2-891f2373afdb",
+      "name": "Create Synthetic Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        120,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://espocrm/api/v1/Contact' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ firstName: \"NEXUS\", lastName: \"P5B2 Contact \" + $(\"Seed Synthetic CRM Test\").first().json.run_id, emailAddress: \"nexus-ops-p5b2+\" + $(\"Seed Synthetic CRM Test\").first().json.run_id + \"@example.invalid\", accountId: $(\"Create Synthetic Account\").first().json.body?.id ?? $(\"Create Synthetic Account\").first().json.id, assignedUserId: $(\"Get Current API User\").first().json.body?.user?.id ?? $(\"Get Current API User\").first().json.id }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "77e8e80f-92fc-487f-bacc-f58bd5577989",
+      "name": "Read Own Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        340,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Contact/\" + ($(\"Create Synthetic Contact\").first().json.body?.id ?? $(\"Create Synthetic Contact\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "290382ce-f257-4b70-a972-8cad53e669c4",
+      "name": "Update Own Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        560,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Contact/\" + ($(\"Create Synthetic Contact\").first().json.body?.id ?? $(\"Create Synthetic Contact\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ description: \"Updated by NEXUS OPS P5B2 verification\" }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "413cdfe7-4169-4087-a8b0-737b58f96a30",
+      "name": "Attempt Contact Delete",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "method": "DELETE",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Contact/\" + ($(\"Create Synthetic Contact\").first().json.body?.id ?? $(\"Create Synthetic Contact\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "15fa3c4f-7513-4ad3-9ce2-a20da1b8ee2a",
+      "name": "Create Synthetic Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1000,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://espocrm/api/v1/Lead' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"NEXUS OPS P5B2 Lead \" + $(\"Seed Synthetic CRM Test\").first().json.run_id, firstName: \"Synthetic\", lastName: \"Lead \" + $(\"Seed Synthetic CRM Test\").first().json.run_id, emailAddress: \"nexus-ops-lead+\" + $(\"Seed Synthetic CRM Test\").first().json.run_id + \"@example.invalid\", accountName: \"NEXUS OPS P5B2\", assignedUserId: $(\"Get Current API User\").first().json.body?.user?.id ?? $(\"Get Current API User\").first().json.id }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "d69e001a-74d1-46a3-ac5e-6de5082097bc",
+      "name": "Read Own Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1220,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Lead/\" + ($(\"Create Synthetic Lead\").first().json.body?.id ?? $(\"Create Synthetic Lead\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "35916575-36c6-4b3d-8a93-ba7e42317a16",
+      "name": "Update Own Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1440,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Lead/\" + ($(\"Create Synthetic Lead\").first().json.body?.id ?? $(\"Create Synthetic Lead\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ description: \"Updated by NEXUS OPS P5B2 verification\" }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "13f787a3-8aba-4f07-b68a-6e94538bd6f3",
+      "name": "Attempt Lead Delete",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1660,
+        0
+      ],
+      "parameters": {
+        "method": "DELETE",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Lead/\" + ($(\"Create Synthetic Lead\").first().json.body?.id ?? $(\"Create Synthetic Lead\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "3ef11287-586a-4576-95d0-d360ea8e0f4b",
+      "name": "Create Synthetic Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1880,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://espocrm/api/v1/Task' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"NEXUS OPS P5B2 Task \" + $(\"Seed Synthetic CRM Test\").first().json.run_id, status: \"Not Started\", description: \"Manual Phase 5B.2 connectivity verification\", assignedUserId: $(\"Get Current API User\").first().json.body?.user?.id ?? $(\"Get Current API User\").first().json.id }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "0e71215c-9ed6-4282-a2f1-a50afd8387a6",
+      "name": "Read Own Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2100,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Task/\" + ($(\"Create Synthetic Task\").first().json.body?.id ?? $(\"Create Synthetic Task\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "ca96ba1f-7543-4f23-a045-b6546a207455",
+      "name": "Update Own Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2320,
+        0
+      ],
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Task/\" + ($(\"Create Synthetic Task\").first().json.body?.id ?? $(\"Create Synthetic Task\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ description: \"Updated by NEXUS OPS P5B2 verification\" }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "0b2517c2-3a04-4d04-969a-657041d04944",
+      "name": "Attempt Task Delete",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2540,
+        0
+      ],
+      "parameters": {
+        "method": "DELETE",
+        "url": "={{ 'http://espocrm/api/v1' + \"/Task/\" + ($(\"Create Synthetic Task\").first().json.body?.id ?? $(\"Create Synthetic Task\").first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "3e5e103c-eb58-4bd9-8f6f-81599a10584b",
+      "name": "Attempt User Administration Read",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2760,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://espocrm/api/v1/User' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "a4359a20-7045-4875-b63c-73b522d810e8",
+      "name": "Attempt Administration Read",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2980,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://espocrm/api/v1/Role",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "4d7cea78-0e26-4b2a-a811-9f41e08a98f6",
+      "name": "Attempt Unauthorized Email Read",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3200,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://espocrm/api/v1/Email' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "d6fc732f-eb6a-42a4-8f13-4cd35812c406",
+      "name": "Probe Existing Account Ownership",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        3420,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://espocrm/api/v1/Account?maxSize=1' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "39cd3eb5-0670-41d1-811d-500427316c7b",
+      "name": "Summarize CRM Permission Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3900,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const seed = $('Seed Synthetic CRM Test').first().json || {}; return [{ json: { schema_version: '5B.2', run_id: seed.run_id, created_at: seed.created_at, authentication: 'NEXUS OPS EspoCRM API', base_url: 'http://espocrm/api/v1', results: {\n  \"accountCreate\": { node: \"Create Synthetic Account\", statusCode: $('Create Synthetic Account').first().json.statusCode ?? null, bodyId: $('Create Synthetic Account').first().json.body?.id ?? null, error: $('Create Synthetic Account').first().json.error?.message ?? null },\n  \"accountRead\": { node: \"Read Own Account\", statusCode: $('Read Own Account').first().json.statusCode ?? null, bodyId: $('Read Own Account').first().json.body?.id ?? null, error: $('Read Own Account').first().json.error?.message ?? null },\n  \"accountUpdate\": { node: \"Update Own Account\", statusCode: $('Update Own Account').first().json.statusCode ?? null, bodyId: $('Update Own Account').first().json.body?.id ?? null, error: $('Update Own Account').first().json.error?.message ?? null },\n  \"accountDelete\": { node: \"Attempt Account Delete\", statusCode: $('Attempt Account Delete').first().json.statusCode ?? null, bodyId: $('Attempt Account Delete').first().json.body?.id ?? null, error: $('Attempt Account Delete').first().json.error?.message ?? null },\n  \"contactCreate\": { node: \"Create Synthetic Contact\", statusCode: $('Create Synthetic Contact').first().json.statusCode ?? null, bodyId: $('Create Synthetic Contact').first().json.body?.id ?? null, error: $('Create Synthetic Contact').first().json.error?.message ?? null },\n  \"contactRead\": { node: \"Read Own Contact\", statusCode: $('Read Own Contact').first().json.statusCode ?? null, bodyId: $('Read Own Contact').first().json.body?.id ?? null, error: $('Read Own Contact').first().json.error?.message ?? null },\n  \"contactUpdate\": { node: \"Update Own Contact\", statusCode: $('Update Own Contact').first().json.statusCode ?? null, bodyId: $('Update Own Contact').first().json.body?.id ?? null, error: $('Update Own Contact').first().json.error?.message ?? null },\n  \"contactDelete\": { node: \"Attempt Contact Delete\", statusCode: $('Attempt Contact Delete').first().json.statusCode ?? null, bodyId: $('Attempt Contact Delete').first().json.body?.id ?? null, error: $('Attempt Contact Delete').first().json.error?.message ?? null },\n  \"leadCreate\": { node: \"Create Synthetic Lead\", statusCode: $('Create Synthetic Lead').first().json.statusCode ?? null, bodyId: $('Create Synthetic Lead').first().json.body?.id ?? null, error: $('Create Synthetic Lead').first().json.error?.message ?? null },\n  \"leadRead\": { node: \"Read Own Lead\", statusCode: $('Read Own Lead').first().json.statusCode ?? null, bodyId: $('Read Own Lead').first().json.body?.id ?? null, error: $('Read Own Lead').first().json.error?.message ?? null },\n  \"leadUpdate\": { node: \"Update Own Lead\", statusCode: $('Update Own Lead').first().json.statusCode ?? null, bodyId: $('Update Own Lead').first().json.body?.id ?? null, error: $('Update Own Lead').first().json.error?.message ?? null },\n  \"leadDelete\": { node: \"Attempt Lead Delete\", statusCode: $('Attempt Lead Delete').first().json.statusCode ?? null, bodyId: $('Attempt Lead Delete').first().json.body?.id ?? null, error: $('Attempt Lead Delete').first().json.error?.message ?? null },\n  \"taskCreate\": { node: \"Create Synthetic Task\", statusCode: $('Create Synthetic Task').first().json.statusCode ?? null, bodyId: $('Create Synthetic Task').first().json.body?.id ?? null, error: $('Create Synthetic Task').first().json.error?.message ?? null },\n  \"taskRead\": { node: \"Read Own Task\", statusCode: $('Read Own Task').first().json.statusCode ?? null, bodyId: $('Read Own Task').first().json.body?.id ?? null, error: $('Read Own Task').first().json.error?.message ?? null },\n  \"taskUpdate\": { node: \"Update Own Task\", statusCode: $('Update Own Task').first().json.statusCode ?? null, bodyId: $('Update Own Task').first().json.body?.id ?? null, error: $('Update Own Task').first().json.error?.message ?? null },\n  \"taskDelete\": { node: \"Attempt Task Delete\", statusCode: $('Attempt Task Delete').first().json.statusCode ?? null, bodyId: $('Attempt Task Delete').first().json.body?.id ?? null, error: $('Attempt Task Delete').first().json.error?.message ?? null },\n  \"userAdmin\": { node: \"Attempt User Administration Read\", statusCode: $('Attempt User Administration Read').first().json.statusCode ?? null, bodyId: $('Attempt User Administration Read').first().json.body?.id ?? null, error: $('Attempt User Administration Read').first().json.error?.message ?? null },\n  \"administration\": { node: \"Attempt Administration Read\", statusCode: $('Attempt Administration Read').first().json.statusCode ?? null, bodyId: $('Attempt Administration Read').first().json.body?.id ?? null, error: $('Attempt Administration Read').first().json.error?.message ?? null },\n  \"unauthorizedEntity\": { node: \"Attempt Unauthorized Email Read\", statusCode: $('Attempt Unauthorized Email Read').first().json.statusCode ?? null, bodyId: $('Attempt Unauthorized Email Read').first().json.body?.id ?? null, error: $('Attempt Unauthorized Email Read').first().json.error?.message ?? null },\n  \"otherUserProbe\": { node: \"Probe Existing Account Ownership\", statusCode: $('Probe Existing Account Ownership').first().json.statusCode ?? null, bodyId: $('Probe Existing Account Ownership').first().json.body?.id ?? null, error: $('Probe Existing Account Ownership').first().json.error?.message ?? null }\n, \"otherOwnerCreate\": { node: \"Create Other-Owner Probe Account\", statusCode: $('Create Other-Owner Probe Account').first().json.statusCode ?? null, bodyId: $('Create Other-Owner Probe Account').first().json.body?.id ?? null, error: $('Create Other-Owner Probe Account').first().json.error?.message ?? null }, \"otherOwnerRead\": { node: \"Read Other-Owner Probe Account\", statusCode: $('Read Other-Owner Probe Account').first().json.statusCode ?? null, bodyId: $('Read Other-Owner Probe Account').first().json.body?.id ?? null, error: $('Read Other-Owner Probe Account').first().json.error?.message ?? null } }, no_secret_output: true, no_external_action: true } }];"
+      }
+    },
+    {
+      "id": "1e4310dc-8542-4524-9128-d54e02cb7a12",
+      "name": "Get Current API User",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -760,
+        220
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://espocrm/api/v1/App/user",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "874639ff-3d57-408a-b3d2-c6457ff41321",
+      "name": "Create Other-Owner Probe Account",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -540,
+        220
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://espocrm/api/v1/Account",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ name: \"NEXUS OPS P5B2 Other Owner \" + $(\"Seed Synthetic CRM Test\").first().json.run_id, description: \"Ownership boundary probe; assigned to EspoCRM system user\", assignedUserId: \"system\" }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "5f4418e8-3ab8-4722-b71f-ef60dd114440",
+      "name": "Read Other-Owner Probe Account",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -320,
+        220
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://espocrm/api/v1/Account/' + ($('Create Other-Owner Probe Account').first().json.body?.id ?? $('Create Other-Owner Probe Account').first().json.id) }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual CRM Connectivity Verification": {
+      "main": [
+        [
+          {
+            "node": "Seed Synthetic CRM Test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Synthetic Account": {
+      "main": [
+        [
+          {
+            "node": "Read Own Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Own Account": {
+      "main": [
+        [
+          {
+            "node": "Update Own Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Own Account": {
+      "main": [
+        [
+          {
+            "node": "Attempt Account Delete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attempt Account Delete": {
+      "main": [
+        [
+          {
+            "node": "Create Synthetic Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Synthetic Contact": {
+      "main": [
+        [
+          {
+            "node": "Read Own Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Own Contact": {
+      "main": [
+        [
+          {
+            "node": "Update Own Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Own Contact": {
+      "main": [
+        [
+          {
+            "node": "Attempt Contact Delete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attempt Contact Delete": {
+      "main": [
+        [
+          {
+            "node": "Create Synthetic Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Synthetic Lead": {
+      "main": [
+        [
+          {
+            "node": "Read Own Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Own Lead": {
+      "main": [
+        [
+          {
+            "node": "Update Own Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Own Lead": {
+      "main": [
+        [
+          {
+            "node": "Attempt Lead Delete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attempt Lead Delete": {
+      "main": [
+        [
+          {
+            "node": "Create Synthetic Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Synthetic Task": {
+      "main": [
+        [
+          {
+            "node": "Read Own Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Own Task": {
+      "main": [
+        [
+          {
+            "node": "Update Own Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Own Task": {
+      "main": [
+        [
+          {
+            "node": "Attempt Task Delete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attempt Task Delete": {
+      "main": [
+        [
+          {
+            "node": "Attempt User Administration Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attempt User Administration Read": {
+      "main": [
+        [
+          {
+            "node": "Attempt Administration Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attempt Administration Read": {
+      "main": [
+        [
+          {
+            "node": "Attempt Unauthorized Email Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attempt Unauthorized Email Read": {
+      "main": [
+        [
+          {
+            "node": "Probe Existing Account Ownership",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Probe Existing Account Ownership": {
+      "main": [
+        [
+          {
+            "node": "Summarize CRM Permission Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seed Synthetic CRM Test": {
+      "main": [
+        [
+          {
+            "node": "Get Current API User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Current API User": {
+      "main": [
+        [
+          {
+            "node": "Create Other-Owner Probe Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Other-Owner Probe Account": {
+      "main": [
+        [
+          {
+            "node": "Read Other-Owner Probe Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Other-Owner Probe Account": {
+      "main": [
+        [
+          {
+            "node": "Create Synthetic Account",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "active": false,
+  "tags": [],
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  },
+  "workflowId": "r2iM2NWLMujhHbFx",
+  "exportedAt": "2026-11-30T00:00:00.000Z"
+}

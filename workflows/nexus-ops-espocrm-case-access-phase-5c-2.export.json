@@ -1,0 +1,136 @@
+{
+  "id": "NxOpsPh5C2CaseAcl",
+  "name": "NEXUS OPS | Phase 5C.2 EspoCRM Case Access Probe",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "id": "case-probe-trigger",
+      "name": "Start Synthetic Case Access Probe",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "case-auth",
+      "name": "Read EspoCRM Case ACL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://espocrm/api/v1/App/user",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "case-list",
+      "name": "Read Only Synthetic Case Marker",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://espocrm/api/v1/Case?searchParams=%7B%22maxSize%22%3A1%2C%22select%22%3A%5B%22id%22%5D%2C%22where%22%3A%5B%7B%22type%22%3A%22startsWith%22%2C%22attribute%22%3A%22description%22%2C%22value%22%3A%22%5Bnexus-ops-correlation%3Anexus-ops%3Asupport-ticket%3Aphase5c2-probe%5D%22%7D%5D%7D",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      }
+    },
+    {
+      "id": "case-result",
+      "name": "Report Case API Capability",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const auth = $('Read EspoCRM Case ACL').first().json;\nconst acl = auth.body?.acl?.table?.Case ?? null;\nconst body = $json.body;\nreturn {json:{identity_status:auth.statusCode ?? null,case_acl:acl,case_lookup_status:$json.statusCode ?? null,\n  scoped_matches:Array.isArray(body?.list) ? body.list.length : null,\n  denial_reason:typeof body?.message === 'string' ? body.message : typeof body === 'string' ? body.slice(0,180) : null}};\n"
+      }
+    }
+  ],
+  "connections": {
+    "Start Synthetic Case Access Probe": {
+      "main": [
+        [
+          {
+            "node": "Read EspoCRM Case ACL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read EspoCRM Case ACL": {
+      "main": [
+        [
+          {
+            "node": "Read Only Synthetic Case Marker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Only Synthetic Case Marker": {
+      "main": [
+        [
+          {
+            "node": "Report Case API Capability",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

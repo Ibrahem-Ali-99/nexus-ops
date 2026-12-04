@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 884 >>
+stream
+BT /F1 12 Tf 50 750 Td (INVOICE) Tj 0 -42 Td (Invoice number: INV-NOR-0049) Tj 0 -42 Td (Supplier: Northline Yard Components) Tj 0 -42 Td (Supplier tax identifier: TAX-NORTHLINEYARD) Tj 0 -42 Td (Invoice date: 2026-11-23) Tj 0 -42 Td (Due date: 2026-12-23) Tj 0 -42 Td (Currency: USD) Tj 0 -42 Td (Purchase order reference: PO-NOR-1049) Tj 0 -42 Td (SKU | Description | Qty | Unit price | Line total) Tj 0 -42 Td (SKU-PLOT-18 | Plotter toner refill | 1 | 174.54 | 174.54) Tj 0 -42 Td (SKU-BOX-81 | Archive storage box | 2 | 121.54 | 243.08) Tj 0 -42 Td (SKU-LAMP-04 | Warehouse lamp assembly | 3 | 234.97 | 704.91) Tj 0 -42 Td (SKU-TILE-55 | Kiln refractory tile | 1 | 181.52 | 181.52) Tj 0 -42 Td (SKU-SEAL-90 | Dock seal gasket set | 5 | 166.91 | 834.55) Tj 0 -42 Td (Subtotal: 2138.60) Tj 0 -42 Td (Tax: 0.00) Tj 0 -42 Td (Discounts: 0.00) Tj 0 -42 Td (Total amount: 2138.60) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001176 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1246
+%%EOF

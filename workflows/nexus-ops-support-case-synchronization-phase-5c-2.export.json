@@ -1,0 +1,582 @@
+{
+  "id": "NxOpsPh52CaseSync",
+  "name": "NEXUS OPS | Support Case Synchronization",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "id": "case-sync-trigger",
+      "name": "Receive Scoped Support Ticket",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-claim",
+      "name": "Claim Specific Support Case",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT nexus_ops.claim_support_case_sync($1::bigint,$2::text) AS claim;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $json.ticket_id, 'n8n-case:' + $execution.id ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      },
+      "position": [
+        225,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-have",
+      "name": "Check Case Lease",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "case-sync-have",
+              "leftValue": "={{ $json.claim.result }}",
+              "rightValue": "claimed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        450,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-auth",
+      "name": "Read Integration Ownership",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {
+        "method": "GET",
+        "url": "http://espocrm/api/v1/App/user",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      },
+      "position": [
+        675,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-plan",
+      "name": "Build Exact Case Key Lookup",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const claim = $('Claim Specific Support Case').first().json.claim;\nconst api = $json;\nconst owner = api.body?.user?.id ?? api.body?.id ?? null;\nconst filters = {maxSize:2,where:[{type:'equals',attribute:'cNexusSupportKey',value:claim.correlation}]};\nreturn {json:{...claim,owner,identity_status:Number(api.statusCode)||null,started_ms:Date.now(),\n  lookup_url:'http://espocrm/api/v1/Case?searchParams='+encodeURIComponent(JSON.stringify(filters))}};"
+      },
+      "position": [
+        900,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-lookup",
+      "name": "Look Up Exact Case Correlation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.lookup_url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      },
+      "position": [
+        1125,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-decide",
+      "name": "Choose Safe Case Action",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const p = $('Build Exact Case Key Lookup').first().json;\nconst status = Number($json.statusCode) || null;\nconst out = (outcome,failure_class,action='none',case_id=null,http_status=status) =>\n  ({json:{...p,outcome,failure_class,action,case_id,http_status}});\nconst denied = [p.identity_status,status].find((s) => s === 401 || s === 403);\nif (denied) return out('review',denied === 401 ? 'authentication' : 'authorization','lookup',null,denied);\nif (!p.owner || !status || status === 408 || status === 429 || status >= 500) return out('retryable_failure','service_unavailable','lookup');\nif (status !== 200 || !Array.isArray($json.body?.list)) return out('review','validation','lookup');\n\nconst records = $json.body.list;\nif (records.length > 1 || records.some((v) => v.cNexusSupportKey !== p.correlation)) return out('conflict','conflict','lookup');\nif (!records.length) {\n  if (p.remote_id) return out('conflict','conflict','missing_mapped_case');\n  if (p.create_uncertain) return out('retryable_failure','timeout_uncertain','await_case_visibility');\n  return {json:{...p,action:'create',method:'POST',url:'http://espocrm/api/v1/Case',\n    body:{...p.desired,name:'NEXUS support #' + p.ticket_id,assignedUserId:p.owner}}};\n}\n\nconst remote = records[0];\nif (!remote.id || remote.assignedUserId !== p.owner || (p.remote_id && p.remote_id !== remote.id)) {\n  return out('conflict','conflict','ownership_or_mapping',remote.id ?? null);\n}\nconst keys = Object.keys(p.desired);\nif (keys.every((key) => remote[key] === p.desired[key])) {\n  return out('succeeded',null,p.remote_id ? 'unchanged' : 'reconciled',remote.id);\n}\nif (!p.remote_id || !p.last_applied ||\n    keys.some((key) => remote[key] !== p.desired[key] &&\n      (Object.hasOwn(p.last_applied,key) ? remote[key] !== p.last_applied[key] : remote[key] != null))) {\n  return out('conflict','conflict','managed_field_diverged',remote.id);\n}\nif (!Number.isSafeInteger(remote.versionNumber) || remote.versionNumber < 1) {\n  return out('review','conflict','missing_case_version',remote.id);\n}\nconst body = Object.fromEntries(keys.filter((key) => remote[key] !== p.desired[key]).map((key) => [key,p.desired[key]]));\nreturn {json:{...p,action:'update',method:'PUT',url:'http://espocrm/api/v1/Case/'+encodeURIComponent(remote.id),\n  case_id:remote.id,version:remote.versionNumber,body}};"
+      },
+      "position": [
+        1350,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-write-gate",
+      "name": "Check Whether Case Needs a Write",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "case-sync-write-gate",
+              "leftValue": "={{ $json.method ? 'write' : 'record' }}",
+              "rightValue": "write",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        1575,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-write",
+      "name": "Write Only Managed Case Fields",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {
+        "method": "={{ $json.method }}",
+        "url": "={{ $json.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "={{ $json.method === 'PUT' ? 'X-Version-Number' : 'Accept' }}",
+              "value": "={{ $json.method === 'PUT' ? String($json.version) : 'application/json' }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      },
+      "position": [
+        1800,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-interpret",
+      "name": "Interpret Case Write Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const p = $('Choose Safe Case Action').first().json;\nconst status = Number($json.statusCode) || null;\nconst id = $json.body?.id ?? p.case_id ?? null;\nif (status >= 200 && status < 300 && id) {\n  return {json:{...p,case_id:id,written:true,read_url:'http://espocrm/api/v1/Case/'+encodeURIComponent(id)}};\n}\nconst transient = !status || status === 408 || status === 429 || status >= 500 || (status >= 200 && status < 300);\nconst issue = transient ? (p.action === 'create' ? 'timeout_uncertain' : 'service_unavailable')\n  : status === 401 ? 'authentication' : status === 403 ? 'authorization' : (status === 409 || status === 412) ? 'conflict' : 'validation';\nreturn {json:{...p,case_id:id,http_status:status,outcome:transient ? (p.action === 'create' ? 'uncertain' : 'retryable_failure')\n  : (status === 409 || status === 412) ? 'conflict' : 'review',failure_class:issue}};"
+      },
+      "position": [
+        2025,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-write-confirm",
+      "name": "Check for Case Identifier",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "case-sync-write-confirm",
+              "leftValue": "={{ $json.written ? 'read' : 'record' }}",
+              "rightValue": "read",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        2250,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-verify",
+      "name": "Read Persisted Case by ID",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.read_url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "IMQ5Kjb4kXJ7l0Uo",
+          "name": "NEXUS OPS EspoCRM API"
+        }
+      },
+      "position": [
+        2475,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-assert",
+      "name": "Verify Managed Fields and Owner",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const p = $('Interpret Case Write Response').first().json;\nconst status = Number($json.statusCode) || null;\nconst remote = $json.body;\nconst verified = status === 200 && remote?.id === p.case_id && remote.assignedUserId === p.owner\n  && Object.entries(p.desired).every(([key,value]) => remote[key] === value);\nconst failedRead = !status || status === 404 || status === 408 || status === 429 || status >= 500;\nconst failure = verified ? null : status === 401 ? 'authentication' : status === 403 ? 'authorization'\n  : failedRead ? (p.action === 'create' ? 'timeout_uncertain' : 'service_unavailable') : 'conflict';\nreturn {json:{...p,http_status:status,failure_class:failure,outcome:verified ? 'succeeded' :\n  failedRead ? (p.action === 'create' ? 'uncertain' : 'retryable_failure') :\n  (status === 401 || status === 403 ? 'review' : 'conflict')}};"
+      },
+      "position": [
+        2700,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-finish",
+      "name": "Record Case Outcome and Mapping",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT nexus_ops.finish_support_case_sync($1::bigint,$2::text,$3::text,$4::integer,$5::text,$6::text,$7::integer,$8::text,$9::text) AS result;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $json.crm_sync_id, $json.worker, $json.outcome, $json.http_status ?? null, $json.case_id ?? null, $json.failure_class ?? null, Date.now() - $json.started_ms, $execution.id, $json.action ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      },
+      "position": [
+        2925,
+        0
+      ]
+    },
+    {
+      "id": "case-sync-report",
+      "name": "Report Scoped Case Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "return {json:{...($json.result ?? $json.claim),execution_id:$execution.id}};"
+      },
+      "position": [
+        3150,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Receive Scoped Support Ticket": {
+      "main": [
+        [
+          {
+            "node": "Claim Specific Support Case",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Specific Support Case": {
+      "main": [
+        [
+          {
+            "node": "Check Case Lease",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Case Lease": {
+      "main": [
+        [
+          {
+            "node": "Read Integration Ownership",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report Scoped Case Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Integration Ownership": {
+      "main": [
+        [
+          {
+            "node": "Build Exact Case Key Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Exact Case Key Lookup": {
+      "main": [
+        [
+          {
+            "node": "Look Up Exact Case Correlation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look Up Exact Case Correlation": {
+      "main": [
+        [
+          {
+            "node": "Choose Safe Case Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose Safe Case Action": {
+      "main": [
+        [
+          {
+            "node": "Check Whether Case Needs a Write",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Whether Case Needs a Write": {
+      "main": [
+        [
+          {
+            "node": "Write Only Managed Case Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Case Outcome and Mapping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Only Managed Case Fields": {
+      "main": [
+        [
+          {
+            "node": "Interpret Case Write Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpret Case Write Response": {
+      "main": [
+        [
+          {
+            "node": "Check for Case Identifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for Case Identifier": {
+      "main": [
+        [
+          {
+            "node": "Read Persisted Case by ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Case Outcome and Mapping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Persisted Case by ID": {
+      "main": [
+        [
+          {
+            "node": "Verify Managed Fields and Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Managed Fields and Owner": {
+      "main": [
+        [
+          {
+            "node": "Record Case Outcome and Mapping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Case Outcome and Mapping": {
+      "main": [
+        [
+          {
+            "node": "Report Scoped Case Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

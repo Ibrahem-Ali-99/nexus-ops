@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 402 >>
+stream
+BT /F1 12 Tf 50 750 Td (INVOICE) Tj 0 -42 Td (Invoice number: INV-RIV-0085) Tj 0 -42 Td (Supplier: River Library Services) Tj 0 -42 Td (Supplier tax identifier: TAX-RIVERLIBRARY) Tj 0 -42 Td (Invoice date: 2026-11-05) Tj 0 -42 Td (Due date: 2026-12-05) Tj 0 -42 Td (Currency: USD) Tj 0 -42 Td (Purchase order reference: PO-RIV-1085) Tj 0 -42 Td (SKU | Description | Qty | Unit price | Line total) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 554 >>
+stream
+BT /F1 12 Tf 50 750 Td (SKU | Description | Qty | Unit price | Line total) Tj 0 -42 Td (SKU-VALV-12 | Steam valve cartridge | 10 | 127.69 | 1270.52) Tj 0 -42 Td (SKU-BOX-81 | Archive storage box | 3 | 53.65 | 160.95) Tj 0 -42 Td (SKU-CART-07 | Medical supply cart | 3 | 92.50 | 277.50) Tj 0 -42 Td (SKU-SEAL-90 | Dock seal gasket set | 8 | 29.26 | 234.08) Tj 0 -42 Td (SKU-VALV-12 | Steam valve cartridge | 9 | 30.24 | 272.16) Tj 0 -42 Td (Subtotal: 2215.21) Tj 0 -42 Td (Tax: 0.00) Tj 0 -42 Td (Discounts: 6.38) Tj 0 -42 Td (Total amount: 2215.21) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000700 00000 n 
+0000000826 00000 n 
+0000001431 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1501
+%%EOF

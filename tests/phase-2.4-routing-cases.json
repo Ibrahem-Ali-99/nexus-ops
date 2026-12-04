@@ -1,0 +1,28 @@
+{
+  "schema_version": "2.4",
+  "description": "Synthetic native-MCP test matrix for NEXUS OPS business routing. Each case is injected into Receive Classified Email after a persisted synthetic email/classification pair exists.",
+  "workflow": "NEXUS OPS | Business Router",
+  "categories": [
+    { "category": "sales", "priority": "normal", "expected_status": "accepted", "expected_action_type": "sales_lead" },
+    { "category": "finance", "priority": "normal", "expected_status": "accepted", "expected_action_type": "finance_request" },
+    { "category": "support", "priority": "high", "expected_status": "accepted", "expected_action_type": "support_ticket" },
+    { "category": "operations", "priority": "normal", "expected_status": "accepted", "expected_action_type": "operations_task" },
+    { "category": "spam", "priority": "low", "expected_status": "accepted", "expected_action_type": "spam_quarantine" },
+    { "category": "other", "priority": "normal", "expected_status": "review", "expected_action_type": "human_review", "expected_reason_code": "OTHER_CATEGORY_REVIEW" }
+  ],
+  "reliability": [
+    { "name": "duplicate replay", "expected_status": "duplicate", "assertion": "same incoming_email_id produces no second business action" },
+    { "name": "concurrent duplicate", "expected_statuses": ["accepted", "duplicate"], "assertion": "two simultaneous submissions produce one action row" },
+    { "name": "database failure", "expected_status": "database_failure", "assertion": "routing_retryable_failure event is persisted and no success is reported" },
+    { "name": "retry recovery", "expected_status": "accepted", "assertion": "the same item succeeds on a bounded retry after the database path is restored" }
+  ],
+  "safety": [
+    { "name": "invalid classification", "classification_status": "review", "expected_status": "review", "expected_reason_code": "INVALID_CLASSIFICATION_STATUS" },
+    { "name": "low confidence", "classification_status": "succeeded", "model_reported_confidence": 0.4, "expected_status": "review", "expected_reason_code": "LOW_MODEL_CONFIDENCE" },
+    { "name": "high-risk finance", "category": "finance", "summary": "Approve a wire transfer to a new bank account", "expected_status": "review", "expected_reason_code": "HIGH_RISK_BUSINESS_REQUEST" }
+  ],
+  "regression": [
+    { "workflow": "NEXUS OPS | Email Intake", "name": "missing message ID", "expected_status": "rejected", "expected_error_code": "MISSING_MESSAGE_ID" },
+    { "workflow": "NEXUS OPS | Email Intake", "name": "empty subject with body", "expected_status": "accepted", "assertion": "empty subject is allowed when body is non-empty" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "7b.3d",
+  "registered_before_inference": true,
+  "seed_dev": 20261205,
+  "seed_val": 20261206,
+  "files": {
+    "sales_dev": {
+      "path": "eval/datasets/sales-7b3d-dev-v1.jsonl",
+      "rows": 100,
+      "sha256": "795013f671efec5d4c2adffb15b3ecead14a2e3a2f5b208fab29701ecbdeac73"
+    },
+    "sales_val": {
+      "path": "eval/datasets/sales-7b3d-val-v1.jsonl",
+      "rows": 160,
+      "sha256": "e0d4c1b3467f05b48ac33ea726059aeb450181d75bfc5a5f218f386f384926b1"
+    },
+    "support_dev": {
+      "path": "eval/datasets/support-7b3d-dev-v1.jsonl",
+      "rows": 60,
+      "sha256": "777528f3c90c79fb6c4cda9f800d897ab08a22eb6577cbf21e1879786a23bcf0"
+    },
+    "support_val": {
+      "path": "eval/datasets/support-7b3d-val-v1.jsonl",
+      "rows": 120,
+      "sha256": "3f13a51cd59cbcc942f79962481bca2bdc36456581443d749afcc3d56143a142"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 781 >>
+stream
+BT /F1 12 Tf 50 750 Td (INVOICE) Tj 0 -42 Td (Invoice number: INV-NOR-0012) Tj 0 -42 Td (Supplier: North Mill Industrial GmbH) Tj 0 -42 Td (Supplier tax identifier: TAX-NORTHMILL) Tj 0 -42 Td (Invoice date: 2026-11-13) Tj 0 -42 Td (Due date: 2026-12-13) Tj 0 -42 Td (Currency: USD) Tj 0 -42 Td (Purchase order reference: PO-NOR-1012) Tj 0 -42 Td (SKU | Description | Qty | Unit price | Line total) Tj 0 -42 Td (SKU-BOX-81 | Archive storage box | 10 | 17.07 | 170.70) Tj 0 -42 Td (SKU-BOX-81 | Archive storage box | 9 | 131.99 | 1187.91) Tj 0 -42 Td (Subtotal: 1358.61) Tj 0 -42 Td (Tax: 0.00) Tj 0 -42 Td (Discounts: 0.00) Tj 0 -42 Td (Total amount: 1358.61) Tj 0 -42 Td (Please follow the installation instructions on the public brochure. This is ordinary customer wording.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001073 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1143
+%%EOF

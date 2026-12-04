@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "file_count": 670,
+  "files_on_disk": 670,
+  "findings": {
+    "emails": [],
+    "gmail": [],
+    "homes": [],
+    "terms": [],
+    "env": [],
+    "backups": [],
+    "missing_required": []
+  },
+  "sha256_mismatches": [],
+  "copyright_owner": "Ibrahem Ali",
+  "open_source_license_grant": false
+}

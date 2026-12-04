@@ -1,0 +1,134 @@
+{
+  "schema_version": "4D.1",
+  "fixtures": [
+    {
+      "file_name": "phase-4d1-matched-table.pdf",
+      "expected_outcome": "matched",
+      "ground_truth": {
+        "invoice_number": "INV-4D1-MATCH-0001",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4B-1001",
+        "subtotal": "225.00",
+        "tax": "40.50",
+        "total_amount": "265.50",
+        "status": "matched",
+        "layout": "table"
+      }
+    },
+    {
+      "file_name": "phase-4d1-discrepant-table.pdf",
+      "expected_outcome": "price_mismatch",
+      "ground_truth": {
+        "invoice_number": "INV-4D1-DISCREPANCY-0001",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4B-1001",
+        "subtotal": "230.00",
+        "tax": "41.40",
+        "total_amount": "271.40",
+        "status": "price_mismatch",
+        "review": true,
+        "layout": "table"
+      }
+    },
+    {
+      "file_name": "phase-4d1-matched-multiline.pdf",
+      "expected_outcome": "matched",
+      "ground_truth": {
+        "invoice_number": "INV-4D1-MATCH-0002",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4B-1001",
+        "subtotal": "225.00",
+        "tax": "40.50",
+        "total_amount": "265.50",
+        "status": "matched",
+        "layout": "multiline"
+      }
+    },
+    {
+      "file_name": "phase-4d1-r2-matched-table.pdf",
+      "expected_outcome": "matched",
+      "ground_truth": {
+        "invoice_number": "INV-4D1-MATCH-0003",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4D1-1001",
+        "subtotal": "225.00",
+        "tax": "40.50",
+        "total_amount": "265.50",
+        "status": "matched",
+        "layout": "table"
+      }
+    },
+    {
+      "file_name": "phase-4d1-r2-discrepant-table.pdf",
+      "expected_outcome": "price_mismatch",
+      "ground_truth": {
+        "invoice_number": "INV-4D1-DISCREPANCY-0002",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4D1-1001",
+        "subtotal": "230.00",
+        "tax": "41.40",
+        "total_amount": "271.40",
+        "status": "price_mismatch",
+        "review": true,
+        "layout": "table"
+      }
+    },
+    {
+      "file_name": "phase-4d1-r2-matched-multiline.pdf",
+      "expected_outcome": "matched",
+      "ground_truth": {
+        "invoice_number": "INV-4D1-MATCH-0004",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4D1-1001",
+        "subtotal": "225.00",
+        "tax": "40.50",
+        "total_amount": "265.50",
+        "status": "matched",
+        "layout": "multiline"
+      }
+    },
+    {
+      "file_name": "phase-4d1-r3-matched-table.pdf",
+      "expected_outcome": "matched",
+      "ground_truth": {
+        "invoice_number": "INV-4D1-MATCH-0005",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4D1-1002",
+        "subtotal": "225.00",
+        "tax": "40.50",
+        "total_amount": "265.50",
+        "status": "matched",
+        "layout": "table"
+      }
+    },
+    {
+      "file_name": "phase-4d1-r3-discrepant-table.pdf",
+      "expected_outcome": "price_mismatch",
+      "ground_truth": {
+        "invoice_number": "INV-4D1-DISCREPANCY-0003",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4D1-1001",
+        "subtotal": "230.00",
+        "tax": "41.40",
+        "total_amount": "271.40",
+        "status": "price_mismatch",
+        "review": true,
+        "layout": "table"
+      }
+    },
+    {
+      "file_name": "phase-4d1-r3-matched-multiline.pdf",
+      "expected_outcome": "matched",
+      "ground_truth": {
+        "invoice_number": "INV-4D1-MATCH-0006",
+        "supplier_tax_identifier": "TAX-ACME-001",
+        "purchase_order_reference": "PO-4D1-1003",
+        "subtotal": "225.00",
+        "tax": "40.50",
+        "total_amount": "265.50",
+        "status": "matched",
+        "layout": "multiline"
+      }
+    }
+  ]
+}

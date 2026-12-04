@@ -1,0 +1,409 @@
+{
+  "id": "NxOpsPh6C1Rec",
+  "name": "NEXUS OPS | Dashboard Scoped Recovery",
+  "active": false,
+  "nodes": [
+    {
+      "id": "c-trigger",
+      "name": "Manual Scoped Recovery",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -740,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c-request",
+      "name": "Validate Scoped Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -520,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows=$input.all();\nconst id=Number(rows[0]?.json?.request_id);\nif(rows.length!==1||!Number.isSafeInteger(id)||id<1) throw new Error('A single dashboard recovery request ID is required');\nreturn [{json:{request_id:id}}];"
+      }
+    },
+    {
+      "id": "c-claim",
+      "name": "Claim Authorized Request",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -280,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT nexus_action.prepare_recovery($1::bigint,$2::text) AS request;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $('Validate Scoped Request').first().json.request_id, 'dashboard-recovery:' + $execution.id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "c-claimed",
+      "name": "Claimed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -40,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-claimed-cond",
+              "leftValue": "={{ $json.request.status }}",
+              "rightValue": "claimed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "c-type",
+      "name": "Case Recovery",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        170,
+        -85
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-type-cond",
+              "leftValue": "={{ $json.request.resource }}",
+              "rightValue": "crm",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "c-crm",
+      "name": "Run Existing CRM Orchestration",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        420,
+        -130
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "NxOpsPh5D1CrmRun",
+          "mode": "id"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "kind": "={{ $json.request.input.kind }}",
+            "subject_id": "={{ $json.request.input.subject_id }}"
+          },
+          "schema": [
+            {
+              "id": "kind",
+              "displayName": "kind",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "id": "subject_id",
+              "displayName": "subject_id",
+              "required": false,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c-router",
+      "name": "Run Existing Business Router",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        420,
+        65
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "Hej2pv2UknkRax4L",
+          "mode": "id"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "incoming_email_id": "={{ $json.request.input.incoming_email_id }}",
+            "classification_result_id": "={{ $json.request.input.classification_result_id }}",
+            "classification_status": "={{ $json.request.input.classification_status }}",
+            "category": "={{ $json.request.input.category }}",
+            "priority": "={{ $json.request.input.priority }}",
+            "summary": "={{ $json.request.input.summary }}",
+            "rationale": "={{ $json.request.input.rationale }}",
+            "model_reported_confidence": "={{ $json.request.input.model_reported_confidence }}",
+            "confidence_type": "={{ $json.request.input.confidence_type }}",
+            "sender": "={{ $json.request.input.sender }}",
+            "subject": "={{ $json.request.input.subject }}",
+            "message_id": "={{ $json.request.input.message_id }}",
+            "source": "={{ $json.request.input.source }}",
+            "received_at": "={{ $json.request.input.received_at }}"
+          },
+          "schema": [
+            {
+              "id": "incoming_email_id",
+              "displayName": "incoming_email_id",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "id": "classification_result_id",
+              "displayName": "classification_result_id",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "id": "classification_status",
+              "displayName": "classification_status",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "id": "category",
+              "displayName": "category",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "id": "summary",
+              "displayName": "summary",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "id": "rationale",
+              "displayName": "rationale",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "id": "model_reported_confidence",
+              "displayName": "model_reported_confidence",
+              "required": false,
+              "type": "number"
+            },
+            {
+              "id": "confidence_type",
+              "displayName": "confidence_type",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "id": "sender",
+              "displayName": "sender",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": false,
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c-finish",
+      "name": "Record Durable Result",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        710,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT nexus_action.finish_recovery($1::bigint,$2::text) AS status;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $('Validate Scoped Request').first().json.request_id, 'dashboard-recovery:' + $execution.id ] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Scoped Recovery": {
+      "main": [
+        [
+          {
+            "node": "Validate Scoped Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Scoped Request": {
+      "main": [
+        [
+          {
+            "node": "Claim Authorized Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Authorized Request": {
+      "main": [
+        [
+          {
+            "node": "Claimed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claimed": {
+      "main": [
+        [
+          {
+            "node": "Case Recovery",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Case Recovery": {
+      "main": [
+        [
+          {
+            "node": "Run Existing CRM Orchestration",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run Existing Business Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Existing CRM Orchestration": {
+      "main": [
+        [
+          {
+            "node": "Record Durable Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Existing Business Router": {
+      "main": [
+        [
+          {
+            "node": "Record Durable Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  }
+}

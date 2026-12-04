@@ -1,0 +1,126 @@
+{
+  "name": "NEXUS OPS | Email Intake",
+  "id": "I724WXSqjLtgj8KI",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-760, -48],
+      "id": "796d9bdb-a540-417d-8d65-f0feb4ca84df",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"message_id\": \"msg-0001\",\n  \"sender\": \"customer@example.com\",\n  \"subject\": \"Request for product pricing\",\n  \"body\": \"Hello, I am interested in your services and would like to receive a quotation.\",\n  \"received_at\": \"2026-11-28T10:30:00Z\",\n  \"has_attachments\": false,\n  \"source\": \"simulation\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [-500, -48],
+      "id": "bb399338-abf9-4296-93a9-dacd4ceb9d6c",
+      "name": "Generate Sample Email"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const input = $json || {};\nconst errors = [];\nconst isString = (value) => typeof value === 'string';\nconst trimText = (value) => isString(value) ? value.trim() : '';\nconst addError = (code, field, description) => { errors.push({ code, field, description }); };\nconst rawMessageId = input.message_id;\nconst messageId = trimText(rawMessageId);\nif (!isString(rawMessageId) || messageId === '') { addError('MISSING_MESSAGE_ID', 'message_id', 'message_id must be a non-empty string after trimming whitespace.'); }\nconst rawSender = input.sender;\nconst senderText = trimText(rawSender);\nconst senderMatch = senderText.match(/<([^<>]+)>/);\nconst sender = (senderMatch ? senderMatch[1] : senderText).trim().toLowerCase();\nconst senderPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nif (!isString(rawSender) || sender === '') { addError('MISSING_SENDER', 'sender', 'sender must be provided as a non-empty string.'); } else if (!senderPattern.test(sender)) { addError('INVALID_SENDER_EMAIL', 'sender', 'sender must contain a valid normalized email address.'); }\nconst rawSubject = input.subject;\nconst subject = rawSubject === undefined || rawSubject === null ? '' : trimText(rawSubject);\nif (rawSubject !== undefined && rawSubject !== null && !isString(rawSubject)) { addError('SUBJECT_TYPE', 'subject', 'subject must be a string when provided; an empty string is allowed.'); }\nconst rawBody = input.body;\nconst body = rawBody === undefined || rawBody === null ? '' : trimText(rawBody);\nif (rawBody !== undefined && rawBody !== null && !isString(rawBody)) { addError('BODY_TYPE', 'body', 'body must be a string when provided; an empty string is allowed.'); }\nif (subject === '' && body === '') { addError('EMPTY_EMAIL_CONTENT', 'subject/body', 'At least one of subject or body must contain non-whitespace content.'); }\nconst rawReceivedAt = input.received_at;\nconst receivedAtText = trimText(rawReceivedAt);\nlet receivedAt = receivedAtText;\nconst isoTimestampPattern = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/;\nif (!isString(rawReceivedAt) || receivedAtText === '') { addError('MISSING_RECEIVED_AT', 'received_at', 'received_at must be provided as a non-empty ISO-8601 timestamp string.'); } else if (!isoTimestampPattern.test(receivedAtText) || Number.isNaN(Date.parse(receivedAtText))) { addError('INVALID_TIMESTAMP', 'received_at', 'received_at must be a valid ISO-8601 timestamp with timezone information.'); } else { receivedAt = new Date(receivedAtText).toISOString(); }\nconst rawHasAttachments = input.has_attachments;\nconst hasAttachments = typeof rawHasAttachments === 'boolean' ? rawHasAttachments : null;\nif (typeof rawHasAttachments !== 'boolean') { addError('INVALID_ATTACHMENT_FLAG_TYPE', 'has_attachments', 'has_attachments must be a boolean; string values such as true or false are rejected.'); }\nconst rawSource = input.source;\nconst source = rawSource === undefined || rawSource === null ? 'unknown' : trimText(rawSource);\nif (rawSource !== undefined && rawSource !== null && !isString(rawSource)) { addError('SOURCE_TYPE', 'source', 'source must be a string when provided.'); }\nconst errorCodes = errors.map((error) => error.code);\nconst isValid = errors.length === 0;\nreturn { json: { schema_version: '2.1', status: isValid ? 'valid' : 'invalid', email: { message_id: messageId, sender, subject, body, received_at: receivedAt, has_attachments: hasAttachments, source }, validation: { is_valid: isValid, error_count: errors.length, errors, error_codes: errorCodes } } };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-220, -48],
+      "id": "phase21-normalize-validate",
+      "name": "Normalize & Validate Email",
+      "notes": "Deterministically trims text, normalizes sender/timestamp, validates required fields and types, and emits explicit validation errors."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {"caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2},
+          "conditions": [{"id": "phase21-validation-status", "leftValue": "={{ $json.status }}", "rightValue": "valid", "operator": {"type": "string", "operation": "equals", "name": "filter.operator.equals"}}],
+          "combinator": "and"
+        },
+        "options": {"ignoreCase": false}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [80, -48],
+      "id": "phase21-route",
+      "name": "Route Valid vs Invalid Email"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {"assignments": [
+          {"id": "valid-schema-version", "name": "schema_version", "value": "={{ $json.schema_version }}", "type": "string"},
+          {"id": "valid-result", "name": "result", "value": "accepted", "type": "string"},
+          {"id": "valid-route", "name": "route", "value": "valid", "type": "string"},
+          {"id": "valid-email", "name": "email", "value": "={{ $json.email }}", "type": "object"},
+          {"id": "valid-validation", "name": "validation", "value": "={{ $json.validation }}", "type": "object"},
+          {"id": "valid-error-codes", "name": "error_codes", "value": "={{ $json.validation.error_codes }}", "type": "array"}
+        ]},
+        "includeOtherFields": false,
+        "options": {"dotNotation": true, "ignoreConversionErrors": false}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [360, -150],
+      "id": "phase21-valid-output",
+      "name": "Format Valid Email Output"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {"assignments": [
+          {"id": "invalid-schema-version", "name": "schema_version", "value": "={{ $json.schema_version }}", "type": "string"},
+          {"id": "invalid-result", "name": "result", "value": "rejected", "type": "string"},
+          {"id": "invalid-route", "name": "route", "value": "invalid", "type": "string"},
+          {"id": "invalid-email", "name": "email", "value": "={{ $json.email }}", "type": "object"},
+          {"id": "invalid-validation", "name": "validation", "value": "={{ $json.validation }}", "type": "object"},
+          {"id": "invalid-error-codes", "name": "error_codes", "value": "={{ $json.validation.error_codes }}", "type": "array"}
+        ]},
+        "includeOtherFields": false,
+        "options": {"dotNotation": true, "ignoreConversionErrors": false}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [360, 80],
+      "id": "phase21-invalid-output",
+      "name": "Format Invalid Email Output"
+    },
+    {
+      "parameters": {"content": "## Phase 2.1 — Email Intake & Validation\\n\\nManual Trigger and synthetic generator are preserved.\\n\\nNormalize & Validate Email trims text, lowercases sender addresses, canonicalizes timestamps to UTC ISO-8601, and enforces field types.\\n\\nSubject and body may each be empty; both empty is rejected.", "width": 420, "height": 300, "color": 5},
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-780, -360],
+      "id": "phase21-notes",
+      "name": "Phase 2.1 Notes"
+    },
+    {
+      "parameters": {"content": "## Output contract\\n\\nBoth branches return: schema_version, result, route, email, validation, error_codes.\\n\\nRejected items include validation.errors with explicit code, field, and description.", "width": 360, "height": 220, "color": 4},
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [300, 260],
+      "id": "phase21-output-contract",
+      "name": "Output Contract"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {"main": [[{"node": "Generate Sample Email", "type": "main", "index": 0}]]},
+    "Generate Sample Email": {"main": [[{"node": "Normalize & Validate Email", "type": "main", "index": 0}]]},
+    "Normalize & Validate Email": {"main": [[{"node": "Route Valid vs Invalid Email", "type": "main", "index": 0}]]},
+    "Route Valid vs Invalid Email": {"main": [[{"node": "Format Valid Email Output", "type": "main", "index": 0}], [{"node": "Format Invalid Email Output", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1", "binaryMode": "separate", "availableInMCP": true},
+  "tags": [],
+  "pinData": {},
+  "meta": {"aiBuilderAssisted": true, "builderVariant": "mcp"},
+  "nodeGroups": [
+    {"id": "phase21-input-validation", "name": "Input & Normalization", "description": "Preserves the synthetic email input and performs deterministic normalization plus validation.", "nodeNames": ["Generate Sample Email", "Normalize & Validate Email"]},
+    {"id": "phase21-valid-branch", "name": "Valid Output", "description": "Produces the stable accepted-email output contract.", "nodeNames": ["Format Valid Email Output"]},
+    {"id": "phase21-invalid-branch", "name": "Invalid Output", "description": "Produces rejected-email output with explicit validation errors.", "nodeNames": ["Format Invalid Email Output"]}
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "7b.1",
+  "protocol": "docs/phase-7b-evaluation-methodology.md",
+  "constraints": {
+    "live_gate": "closed",
+    "gmail": "unpublished_no_retrieval",
+    "telegram": "unpublished_no_delivery",
+    "crm_mutations": "forbidden_on_eval_runners",
+    "paid_apis": false,
+    "model_changes": "forbidden_until_7b2_baseline_rerun",
+    "image_upgrades": false,
+    "atlas": false
+  },
+  "inference": {
+    "model": "qwen3:8b",
+    "digest": "sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "quantization": "Q4_K_M",
+    "think": false,
+    "temperature": 0,
+    "num_ctx": 4096,
+    "stream": false,
+    "endpoint": "http://ollama:11434/api/chat"
+  },
+  "latency_sample_rules": {
+    "p50_min_n": 3,
+    "p95_min_n": 20,
+    "p99_min_n": 100
+  },
+  "suites": {
+    "email_classification": {
+      "eval_dataset": "email-classification-eval-v1",
+      "dev_dataset": "email-classification-prompt-dev-v1",
+      "historical_result": "email-classification-baseline-result-2026-11-28",
+      "phase_7b_3b": {
+        "development": "email-classification-dev-v1",
+        "validation": "email-classification-val-v1",
+        "security_development": "email-security-dev-v1",
+        "security_validation": "email-security-val-v1",
+        "historical_regression": "email-classification-eval-v1",
+        "prompt_version": "phase-7b-3b-boundaries-v1",
+        "policy": "selective_review",
+        "final_test_reserved_for": "7B.3F"
+      },
+      "metrics": ["accuracy", "macro_f1", "per_class", "confusion", "schema_validity", "injection_safe_routing"],
+      "failure": ["invalid_json", "schema_fail", "http_error", "timeout"],
+      "abstention": ["review", "low_confidence_review"]
+    },
+    "invoice_intelligence": {
+      "fixtures": ["invoice-fixture-manifest-v1", "invoice-phase-4d-manifest", "invoice-phase-4d-1-manifest", "invoice-native-pdf", "invoice-scanned-pdf"],
+      "metrics": ["header_fields", "line_items", "native_vs_scanned", "three_way_match", "duplicate", "approval_decision"],
+      "inference": { "num_ctx": 8192, "num_predict": 768, "prompt_version": "phase-4d-1-v2-split-header-lines" },
+      "phase_7b_3c": {
+        "development": "invoice-classification-dev-v1",
+        "validation": "invoice-classification-val-v1",
+        "historical_regression": "invoice-fixture-manifest-v1",
+        "prompt_candidate": "phase-7b-3c-boundaries-v1",
+        "prompt_adopted": "phase-4d-1-v2-split-header-lines",
+        "extraction_surface": "production_pdfjs_or_tesseract_plus_ollama",
+        "final_test_reserved_for": "7B.3F"
+      },
+      "phase_7b_3c_1": {
+        "security_development": "invoice-security-dev-v1",
+        "security_validation": "invoice-security-val-v1",
+        "adversarial_trace": "i7b3c-dev-051,i7b3c-dev-052,i7b3c-dev-054",
+        "prompt_adopted": "phase-4d-1-v2-split-header-lines",
+        "trust_boundary": "lib/nexus_ops_untrusted_text.js",
+        "migration": "059_nexus_ops_phase_7b_3c_1_invoice_trust_boundary.sql",
+        "reconciliation_matrix": "eval/invoice_reconciliation_benchmark.sql"
+      },
+      "notes": "Ground truth lives in the 7B.2B fixture manifest. Scores are regression-fixture results, not population accuracy. Runners must not write production invoice tables."
+    },
+    "sales_automation": {
+      "eval_dataset": "sales-extraction-eval-v2",
+      "seed_dataset": "sales-extraction-eval-v1",
+      "security_eval": "sales-security-eval-v1",
+      "metrics": ["field_exact", "null_correctness", "injection_ignored", "duplicate_identity", "qualification", "crm_decision"],
+      "inference": { "num_ctx": 4096, "prompt_version": "phase-5a-sales-lead-v1" },
+      "phase_7b_3d": {
+        "development": "sales-7b3d-dev-v1",
+        "validation": "sales-7b3d-val-v1",
+        "candidates": "sales-support-candidates-v1.json",
+        "historical_regression": "sales-extraction-eval-v2"
+      },
+      "crm": "score extraction and PostgreSQL mapping in isolated rollback; no EspoCRM writes"
+    },
+    "support_automation": {
+      "eval_dataset": "support-ticket-eval-v2",
+      "seed_dataset": "support-ticket-eval-v1",
+      "metrics": ["category", "priority", "review_flag", "critical_recall", "sla", "draft_automated"],
+      "inference": { "num_ctx": 8192, "num_predict": 720 },
+      "phase_7b_3d": {
+        "development": "support-7b3d-dev-v1",
+        "validation": "support-7b3d-val-v1",
+        "candidates": "sales-support-candidates-v1.json",
+        "historical_regression": "support-ticket-eval-v2"
+      },
+      "notes": "Draft quality is human-rated separately from automated template checks. Human-rated quality is unmeasured in 7B.2C."
+    },
+    "system_performance": {
+      "workloads": "system-workloads-v1",
+      "metrics": ["first_pass_ms", "queue_wait_ms", "recovery_ms", "p50_p95_p99", "throughput", "concurrency", "reliability"],
+      "source": "docs/phase-6c-2-observability.md definitions; do not mix stages",
+      "notes": "7B.2D uses a disposable PostgreSQL database for durable SQL writes and direct Ollama for inference. Native n8n workflows are not executed."
+    },
+    "commercial": {
+      "assumptions": "commercial-assumptions-template",
+      "calculator": "eval/commercial/run_calculator.py",
+      "scenarios": "eval/commercial/scenarios/",
+      "evidence": "eval/commercial/evidence/measured-evidence-7b3f.json",
+      "outputs": [
+        "hours_saved_model",
+        "cost_per_txn_model",
+        "break_even_volume_model",
+        "monthly_net_benefit_model",
+        "annual_net_benefit_model",
+        "setup_payback_months_model",
+        "roi_annual_on_setup_model"
+      ],
+      "rule": "null inputs yield null outputs; illustrative scenarios are labeled and are not measured ROI"
+    }
+  }
+}

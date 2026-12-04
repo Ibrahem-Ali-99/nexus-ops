@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 617 >>
+stream
+BT /F1 12 Tf 50 750 Td (ACME INDUSTRIAL SUPPLIES LTD) Tj 0 -42 Td (TAX REGISTRATION: TAX-ACME-001) Tj 0 -42 Td (DOCUMENT TYPE: INVOICE) Tj 0 -42 Td (NUMBER: INV-4D1-MATCH-0002) Tj 0 -42 Td (DATE: 2026-11-21) Tj 0 -42 Td (DUE: 2026-12-21) Tj 0 -42 Td (PAYMENT CURRENCY: USD) Tj 0 -42 Td (PURCHASE ORDER: PO-4B-1001) Tj 0 -42 Td (LINE 1 | SKU-HOST-01 | Hosting appliance | QTY 10 | UNIT 12.50 | AMOUNT 125.00) Tj 0 -42 Td (LINE 2 | SKU-SSD-01 | SSD storage | QTY 5 | UNIT 20.00 | AMOUNT 100.00) Tj 0 -42 Td (NET SUBTOTAL 225.00) Tj 0 -42 Td (VAT 40.50) Tj 0 -42 Td (DISCOUNTS 0.00) Tj 0 -42 Td (AMOUNT DUE 265.50) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000909 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+979
+%%EOF

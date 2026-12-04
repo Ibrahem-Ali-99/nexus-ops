@@ -1,0 +1,11 @@
+FROM alpine:3.24 AS ocr-runtime
+RUN apk add --no-cache tesseract-ocr tesseract-ocr-data-eng poppler-utils
+
+FROM docker.n8n.io/n8nio/n8n:2.49.8
+
+USER root
+COPY --from=ocr-runtime /usr/bin/tesseract /usr/bin/tesseract
+COPY --from=ocr-runtime /usr/bin/pdftoppm /usr/bin/pdftoppm
+COPY --from=ocr-runtime /usr/lib/ /usr/lib/
+COPY --from=ocr-runtime /usr/share/tessdata/ /usr/share/tessdata/
+USER node

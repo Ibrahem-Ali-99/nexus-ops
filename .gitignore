@@ -1,0 +1,44 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.secret
+*.key
+*.pem
+.dashboard-local/
+.release-backups/
+.integration-*.local.env
+*.local.env
+node_modules/
+__pycache__/
+
+# n8n and runtime state
+.n8n/
+n8n_data/
+postgres_data/
+local-files/
+logs/
+*.log
+
+# Local test and benchmark output
+eval/results/raw/
+eval/results/runs/
+coverage/
+.pytest_cache/
+.venv/
+venv/
+*.sqlite
+*.sqlite3
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Generated artifacts
+dist/
+build/
+tmp/

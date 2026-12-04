@@ -1,0 +1,23 @@
+{
+  "id": "sales-support-eval-manifest-v1",
+  "seed": 20261203,
+  "generator": "eval/generate_sales_support_eval.py",
+  "annotation_rules": "eval/datasets/sales-support-annotation-rules-v1.md",
+  "draft_rubric": "eval/datasets/support-draft-quality-rubric-v1.md",
+  "provenance": "author-generated synthetic identities only; ground truth assigned before inference",
+  "includes_phase_7b1_samples": true,
+  "assets": [
+    {
+      "id": "sales-extraction-eval-v2",
+      "path": "eval/datasets/sales-extraction-v2.jsonl",
+      "rows": 108,
+      "sha256": "80b8259598b2023d775d2f0e19b6648beac999e71d5f09f0901f3039fd17f559"
+    },
+    {
+      "id": "support-ticket-eval-v2",
+      "path": "eval/datasets/support-ticket-v2.jsonl",
+      "rows": 108,
+      "sha256": "6b381b67a4eaf1cb7f12d9aedcecf8fbfb62260df68767afdafd02c940410066"
+    }
+  ]
+}

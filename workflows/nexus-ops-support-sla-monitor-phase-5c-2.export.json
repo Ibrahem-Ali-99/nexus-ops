@@ -1,0 +1,146 @@
+{
+  "id": "NxOpsPh5C2SlaMon",
+  "name": "NEXUS OPS | Support SLA Monitoring",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "timezone": "Africa/Cairo"
+  },
+  "nodes": [
+    {
+      "id": "sla-monitor-schedule",
+      "name": "Every Five Minutes When Published",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sla-monitor-manual",
+      "name": "Start Scoped SLA Verification",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        240
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "sla-monitor-scope",
+      "name": "Require Explicit Ticket for Manual Scan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        240
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const id = Number($json.ticket_id);\nif (!Number.isSafeInteger(id) || id <= 0) throw new Error('A positive ticket ID is required for a manual scan');\nreturn {json:{ticket_id:id,as_of:$json.as_of || null}};"
+      }
+    },
+    {
+      "id": "sla-monitor-existing",
+      "name": "Evaluate Due Support Tickets",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT count(*)::integer AS tickets_evaluated,coalesce(sum(new_event_count),0)::integer AS new_events,\n  coalesce(jsonb_agg(to_jsonb(result)),'[]'::jsonb) AS results FROM nexus_ops.monitor_support_sla(25) result;",
+        "options": {
+          "queryBatching": "single",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "sla-monitor-test",
+      "name": "Evaluate One Scoped Support Ticket",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        500,
+        240
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT count(*)::integer AS tickets_evaluated,coalesce(sum(new_event_count),0)::integer AS new_events,\n  coalesce(jsonb_agg(to_jsonb(result)),'[]'::jsonb) AS results FROM nexus_ops.monitor_support_sla(1,$1::bigint,coalesce($2::timestamptz,clock_timestamp())) result;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $json.ticket_id, $json.as_of ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every Five Minutes When Published": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Due Support Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Scoped SLA Verification": {
+      "main": [
+        [
+          {
+            "node": "Require Explicit Ticket for Manual Scan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require Explicit Ticket for Manual Scan": {
+      "main": [
+        [
+          {
+            "node": "Evaluate One Scoped Support Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

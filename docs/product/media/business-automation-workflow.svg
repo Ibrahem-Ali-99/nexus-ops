@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560" role="img" aria-label="NEXUS OPS business automation workflow">
+  <defs>
+    <style>
+      .title { font: 700 22px Segoe UI, Helvetica, Arial, sans-serif; fill: #0F1C2E; }
+      .label { font: 600 13px Segoe UI, Helvetica, Arial, sans-serif; fill: #0F1C2E; }
+      .sub { font: 11px Segoe UI, Helvetica, Arial, sans-serif; fill: #4A5D73; }
+      .lane-title { font: 700 14px Segoe UI, Helvetica, Arial, sans-serif; fill: #16324F; }
+      .box { fill: #F4F7FA; stroke: #16324F; stroke-width: 1.25; }
+      .ai { fill: #E8F4F3; stroke: #3BA3A0; stroke-width: 1.25; }
+      .human { fill: #FFF8EE; stroke: #C28B2C; stroke-width: 1.25; }
+      .arrow { stroke: #4A5D73; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+    </style>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#4A5D73"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="560" fill="#FFFFFF"/>
+  <text x="36" y="40" class="title">Four business automation lanes</text>
+  <text x="36" y="62" class="sub">Shared intake and routing · lane-specific AI assistance · deterministic persistence · human review where policy requires</text>
+
+  <!-- shared -->
+  <rect x="36" y="90" width="150" height="64" rx="8" class="box"/>
+  <text x="52" y="118" class="label">Inbound email</text>
+  <text x="52" y="138" class="sub">Synthetic / gated live</text>
+  <rect x="220" y="90" width="160" height="64" rx="8" class="ai"/>
+  <text x="236" y="118" class="label">Classify + route</text>
+  <text x="236" y="138" class="sub">Selective review</text>
+  <path d="M186,122 H210" class="arrow"/>
+
+  <!-- lanes -->
+  <g transform="translate(0,190)">
+    <text x="36" y="0" class="lane-title">Email triage</text>
+    <rect x="36" y="16" width="160" height="56" rx="8" class="ai"/>
+    <text x="52" y="42" class="label">Auto route</text>
+    <text x="52" y="60" class="sub">or hold for review</text>
+    <rect x="230" y="16" width="160" height="56" rx="8" class="human"/>
+    <text x="246" y="42" class="label">Operator confirm</text>
+    <text x="246" y="60" class="sub">Mixed / unsafe holds</text>
+    <path d="M196,44 H220" class="arrow"/>
+  </g>
+
+  <g transform="translate(0,280)">
+    <text x="36" y="0" class="lane-title">Finance / invoices</text>
+    <rect x="36" y="16" width="150" height="56" rx="8" class="ai"/>
+    <text x="48" y="42" class="label">Extract fields</text>
+    <text x="48" y="60" class="sub">Local LLM + OCR</text>
+    <rect x="214" y="16" width="150" height="56" rx="8" class="box"/>
+    <text x="226" y="42" class="label">Validate + recon</text>
+    <text x="226" y="60" class="sub">Deterministic</text>
+    <rect x="392" y="16" width="150" height="56" rx="8" class="human"/>
+    <text x="404" y="42" class="label">Approve / review</text>
+    <text x="404" y="60" class="sub">Trust boundary</text>
+    <path d="M186,44 H204" class="arrow"/>
+    <path d="M364,44 H382" class="arrow"/>
+  </g>
+
+  <g transform="translate(0,370)">
+    <text x="36" y="0" class="lane-title">Sales / CRM</text>
+    <rect x="36" y="16" width="150" height="56" rx="8" class="ai"/>
+    <text x="48" y="42" class="label">Extract + qualify</text>
+    <text x="48" y="60" class="sub">Decision assist</text>
+    <rect x="214" y="16" width="150" height="56" rx="8" class="box"/>
+    <text x="226" y="42" class="label">Lease / claim</text>
+    <text x="226" y="60" class="sub">Injection gates</text>
+    <rect x="392" y="16" width="150" height="56" rx="8" class="human"/>
+    <text x="404" y="42" class="label">CRM readiness</text>
+    <text x="404" y="60" class="sub">Human confirm</text>
+    <path d="M186,44 H204" class="arrow"/>
+    <path d="M364,44 H382" class="arrow"/>
+  </g>
+
+  <g transform="translate(0,460)">
+    <text x="36" y="0" class="lane-title">Support</text>
+    <rect x="36" y="16" width="150" height="56" rx="8" class="ai"/>
+    <text x="48" y="42" class="label">Category / priority</text>
+    <text x="48" y="60" class="sub">Draft assist</text>
+    <rect x="214" y="16" width="150" height="56" rx="8" class="box"/>
+    <text x="226" y="42" class="label">SLA milestones</text>
+    <text x="226" y="60" class="sub">Persisted state</text>
+    <rect x="392" y="16" width="150" height="56" rx="8" class="human"/>
+    <text x="404" y="42" class="label">Draft review</text>
+    <text x="404" y="60" class="sub">Before any send</text>
+    <path d="M186,44 H204" class="arrow"/>
+    <path d="M364,44 H382" class="arrow"/>
+  </g>
+
+  <rect x="620" y="190" width="520" height="300" rx="14" class="box"/>
+  <text x="644" y="230" class="lane-title">Shared controls</text>
+  <text x="644" y="262" class="label">Live gate closed for demonstration posture</text>
+  <text x="644" y="288" class="sub">External Gmail / Telegram / CRM publishers inactive by default</text>
+  <text x="644" y="320" class="label">Operations dashboard</text>
+  <text x="644" y="346" class="sub">Inbox · Finance · Sales · Support · Review · Monitoring · Audit</text>
+  <text x="644" y="378" class="label">Evidence &amp; recovery</text>
+  <text x="644" y="404" class="sub">Workflow parity · migration ledger · release backups · Docker guards</text>
+  <text x="644" y="436" class="label">Local AI economics</text>
+  <text x="644" y="462" class="sub">Paid inference API cost = 0 for current Ollama architecture</text>
+</svg>

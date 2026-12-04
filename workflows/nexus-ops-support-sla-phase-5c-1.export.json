@@ -1,0 +1,201 @@
+{
+  "id": "NxOpsPh5C1Sla001",
+  "name": "NEXUS OPS | Support SLA Management",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "id": "support-sla-trigger",
+      "name": "Receive Scoped Support SLA Request",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "request_key",
+              "type": "string"
+            },
+            {
+              "name": "as_of",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Choose SLA Scan or Transition",
+      "id": "support-sla-action",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "support-sla-action",
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "scan",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "position": [
+        235,
+        0
+      ]
+    },
+    {
+      "name": "Evaluate Ticket SLA",
+      "id": "support-sla-scan",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT 'evaluated' AS result,count(*)::integer AS event_count,coalesce(jsonb_agg(to_jsonb(e)),'[]'::jsonb) AS events\nFROM nexus_ops.evaluate_support_sla($1::bigint,coalesce($2::timestamptz,clock_timestamp())) e;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $json.ticket_id, $json.as_of || null ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "position": [
+        470,
+        0
+      ]
+    },
+    {
+      "name": "Transition Support Ticket",
+      "id": "support-sla-transition",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT 'transitioned' AS result,t.* FROM nexus_ops.transition_support_ticket($1::bigint,$2::text,$3::text) t;",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $json.ticket_id, $json.action, $json.request_key || null ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "position": [
+        705,
+        0
+      ]
+    },
+    {
+      "name": "Report Scoped SLA Outcome",
+      "id": "support-sla-result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForEachItem",
+        "jsCode": "return {json:$json.error ? {result:'database_failure'} : {...$json,response_sent:false,execution_id:$execution.id}};"
+      },
+      "position": [
+        940,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Receive Scoped Support SLA Request": {
+      "main": [
+        [
+          {
+            "node": "Choose SLA Scan or Transition",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose SLA Scan or Transition": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Ticket SLA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Transition Support Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Ticket SLA": {
+      "main": [
+        [
+          {
+            "node": "Report Scoped SLA Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transition Support Ticket": {
+      "main": [
+        [
+          {
+            "node": "Report Scoped SLA Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

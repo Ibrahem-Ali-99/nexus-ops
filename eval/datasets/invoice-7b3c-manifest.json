@@ -1,0 +1,32 @@
+{
+  "phase": "7B.3C",
+  "rubric": "eval/datasets/invoice-annotation-rules-v1.md",
+  "rubric_sha256": "ebdeca9e7355b2e29033840a27c76c76a191a634c76d40bf3a8bd82bebd4a447",
+  "frozen_before_inference": true,
+  "validation_used_for_prompt_tuning": false,
+  "final_test_reserved_for": "7B.3F",
+  "historical_regression": {
+    "path": "eval/datasets/invoice-fixture-manifest-v1.json",
+    "sha256": "29bd6c91a18619e2fb9faaa47167081f47cb1eb8931f4525d0912c21d3185c9b",
+    "role": "historical_regression_not_validation"
+  },
+  "files": {
+    "dev": {
+      "path": "eval/datasets/invoice-dev-manifest-v1.json",
+      "documents": 57,
+      "sha256": "3e4dac725ab238f7609fbdf18c662b88d66470c435910306dbfb7eec1d098338"
+    },
+    "val": {
+      "path": "eval/datasets/invoice-val-manifest-v1.json",
+      "documents": 90,
+      "sha256": "935a9e131e3869109338eeab54150716b3b741a9ea04560555421f6da6ad154b"
+    }
+  },
+  "provenance": "Synthetic invoice PDFs for Phase 7B.3C. Single annotator. No vendor mail.",
+  "limitations": [
+    "No second annotator.",
+    "Supplier families do not overlap dev and val splits.",
+    "Scanned PDFs are Pillow renders, not physical scans.",
+    "7B.3F final test is intentionally not generated in this phase."
+  ]
+}

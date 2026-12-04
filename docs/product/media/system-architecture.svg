@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-label="NEXUS OPS system architecture">
+  <defs>
+    <style>
+      .title { font: 700 22px Segoe UI, Helvetica, Arial, sans-serif; fill: #0F1C2E; }
+      .label { font: 600 14px Segoe UI, Helvetica, Arial, sans-serif; fill: #0F1C2E; }
+      .sub { font: 12px Segoe UI, Helvetica, Arial, sans-serif; fill: #4A5D73; }
+      .box { fill: #F4F7FA; stroke: #16324F; stroke-width: 1.5; }
+      .box-ai { fill: #E8F4F3; stroke: #3BA3A0; stroke-width: 1.5; }
+      .box-det { fill: #EEF3F8; stroke: #16324F; stroke-width: 1.5; }
+      .box-human { fill: #FFF8EE; stroke: #C28B2C; stroke-width: 1.5; }
+      .lane { fill: none; stroke: #7EB8C9; stroke-width: 1.25; stroke-dasharray: 4 4; }
+      .arrow { stroke: #4A5D73; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#4A5D73"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="620" fill="#FFFFFF"/>
+  <text x="40" y="42" class="title">NEXUS OPS · System architecture</text>
+  <text x="40" y="66" class="sub">Loopback-bound Compose stack · probabilistic AI proposes · deterministic rules and humans authorize</text>
+
+  <rect x="40" y="100" width="200" height="70" rx="10" class="box"/>
+  <text x="60" y="132" class="label">Operator browser</text>
+  <text x="60" y="152" class="sub">Dashboard :5690</text>
+
+  <rect x="300" y="90" width="220" height="90" rx="10" class="box"/>
+  <text x="320" y="122" class="label">n8n 2.49.8</text>
+  <text x="320" y="142" class="sub">Orchestration · workflows</text>
+  <text x="320" y="160" class="sub">Host :5679 ’ container :5678</text>
+
+  <rect x="580" y="90" width="200" height="90" rx="10" class="box-ai"/>
+  <text x="600" y="122" class="label">Ollama · qwen3:8b</text>
+  <text x="600" y="142" class="sub">Local inference</text>
+  <text x="600" y="160" class="sub">No host port · GPU</text>
+
+  <rect x="840" y="90" width="220" height="90" rx="10" class="box"/>
+  <text x="860" y="122" class="label">EspoCRM 10.0.11</text>
+  <text x="860" y="142" class="sub">CRM · MariaDB</text>
+  <text x="860" y="160" class="sub">Host :5680 (optional)</text>
+
+  <path d="M240,135 H290" class="arrow"/>
+  <path d="M520,135 H570" class="arrow"/>
+  <path d="M780,135 H830" class="arrow"/>
+
+  <rect x="300" y="240" width="500" height="110" rx="12" class="box-det"/>
+  <text x="320" y="272" class="label">PostgreSQL 18.7 · deterministic business plane</text>
+  <text x="320" y="294" class="sub">Intake · routing · invoices · sales leases · support · approvals · audit · migrations through 059</text>
+  <text x="320" y="316" class="sub">No host port · privilege-separated roles · live gate / floors</text>
+
+  <path d="M410,180 V230" class="arrow"/>
+
+  <rect x="40" y="420" width="240" height="140" rx="12" class="box-ai"/>
+  <text x="60" y="452" class="label">AI proposals</text>
+  <text x="60" y="476" class="sub">Email classification</text>
+  <text x="60" y="496" class="sub">Invoice extraction</text>
+  <text x="60" y="516" class="sub">Sales / support fields</text>
+  <text x="60" y="536" class="sub">Draft assistance</text>
+
+  <rect x="330" y="420" width="260" height="140" rx="12" class="box-det"/>
+  <text x="350" y="452" class="label">Deterministic gates</text>
+  <text x="350" y="476" class="sub">Schema / arithmetic</text>
+  <text x="350" y="496" class="sub">PO / GR reconciliation</text>
+  <text x="350" y="516" class="sub">Trust-boundary review</text>
+  <text x="350" y="536" class="sub">CRM lease / claims</text>
+
+  <rect x="640" y="420" width="240" height="140" rx="12" class="box-human"/>
+  <text x="660" y="452" class="label">Human supervision</text>
+  <text x="660" y="476" class="sub">Selective email review</text>
+  <text x="660" y="496" class="sub">Invoice verification</text>
+  <text x="660" y="516" class="sub">Draft / approval queues</text>
+  <text x="660" y="536" class="sub">Audit &amp; monitoring</text>
+
+  <rect x="920" y="420" width="140" height="140" rx="12" class="box"/>
+  <text x="938" y="470" class="label">Actions</text>
+  <text x="938" y="494" class="sub">Gated CRM</text>
+  <text x="938" y="514" class="sub">Outbox</text>
+  <text x="938" y="534" class="sub">(often inactive)</text>
+
+  <path d="M160,350 V410" class="arrow"/>
+  <path d="M460,350 V410" class="arrow"/>
+  <path d="M760,350 V410" class="arrow"/>
+  <path d="M280,490 H320" class="arrow"/>
+  <path d="M590,490 H630" class="arrow"/>
+  <path d="M880,490 H910" class="arrow"/>
+</svg>

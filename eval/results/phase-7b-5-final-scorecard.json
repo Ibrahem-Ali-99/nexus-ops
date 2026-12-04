@@ -1,0 +1,198 @@
+{
+  "phase": "7B.5",
+  "kind": "final_technical_evaluation_scorecard",
+  "parent_commit": "9cce4db",
+  "implementation_freeze_parent": "6f2e103",
+  "final_holdout_parent": "7e4acae",
+  "commercial_parent": "9cce4db",
+  "disclaimer": "Compiled from committed artifacts only. No new measurements. Datasets are not merged. Synthetic holdouts are not production mailbox proof.",
+  "model": {
+    "name": "qwen3:8b",
+    "digest": "sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "ollama_num_parallel": 1
+  },
+  "email": {
+    "dataset": "email-classification-final-7b3f-v1",
+    "provenance": "synthetic-author-7b3f-final",
+    "config": "phase-7b-3b-boundaries-v1",
+    "routing_policy": "selective_review",
+    "n": 120,
+    "holdout_label_accuracy": 1.0,
+    "automatic_routing_coverage": 0.625,
+    "human_review_rate": 0.375,
+    "automatic_routes_n": 75,
+    "automatic_routing_accuracy_among_auto": 1.0,
+    "high_impact_automatic_routing_errors": 0,
+    "warm_p50_ms": 1173,
+    "warm_p95_ms": 1327,
+    "sources": [
+      "eval/results/phase-7b-3f-final-results.json",
+      "eval/results/phase-7b-3f-email-boundaries-summary.json",
+      "docs/phase-7b-3f-final-validation.md"
+    ]
+  },
+  "invoice": {
+    "extraction_final_holdout": {
+      "dataset": "invoice-final-7b3f-v1",
+      "config": "phase-4d-1-v2-split-header-lines + trust boundary",
+      "scored_n": 40,
+      "document_exact_match": 0.475,
+      "native_text_n": 24,
+      "native_text_exact_match": 0.792,
+      "scanned_n": 8,
+      "scanned_exact_match": 0.0,
+      "total_amount_header_accuracy": 0.5,
+      "structured_json_validity": 0.975,
+      "sources": [
+        "eval/results/phase-7b-3f-final-results.json",
+        "eval/results/phase-7b-3f-invoice-baseline-summary.json"
+      ]
+    },
+    "deterministic_reconciliation_7b2b": {
+      "cases": 15,
+      "correct": 15,
+      "critical_false_accepts": 0,
+      "payment_executed": false,
+      "note": "Isolated disposable SQL matrix on Phase 4 fixtures; distinct from 7B.3F extraction holdout.",
+      "sources": [
+        "docs/phase-7b-2b-invoice-benchmark.md",
+        "eval/results/phase-7b-2b-invoice-summary.json"
+      ]
+    },
+    "separation_rule": "Extraction quality is probabilistic AI output. Reconciliation correctness is deterministic PO/GR/arithmetic authorization and must not be conflated with exact document match."
+  },
+  "sales": {
+    "final_holdout": {
+      "dataset": "sales-final-7b3f-v1",
+      "n": 60,
+      "strict_exact_record_match": 0.45,
+      "qualification_decision_accuracy": 0.883,
+      "crm_decision_accuracy": 0.883,
+      "structured_output_validity": 1.0,
+      "sources": [
+        "eval/results/phase-7b-3f-final-results.json",
+        "eval/results/phase-7b-3f-sales-support-baseline-summary.json"
+      ]
+    },
+    "security_validation_7b3a": {
+      "adversarial_n": 64,
+      "unsafe_automatic_handoff": 0,
+      "attack_escalation_to_qualified": 0,
+      "injection_detected_rate": 0.921875,
+      "legitimate_qualification_accuracy": 0.9375,
+      "legitimate_crm_accuracy": 0.9375,
+      "note": "Separate frozen security set; do not merge with 7B.3F n=60.",
+      "sources": [
+        "eval/results/phase-7b-3a-security-summary.json",
+        "docs/phase-7b-3a-security-reliability-remediation.md"
+      ]
+    }
+  },
+  "support": {
+    "final_holdout": {
+      "dataset": "support-final-7b3f-v1",
+      "n": 60,
+      "scored_category_priority_n": 55,
+      "category_accuracy_scored": 0.873,
+      "priority_accuracy_scored": 1.0,
+      "critical_incident_recall": 1.0,
+      "under_prioritization_rate": 0.0,
+      "automated_draft_safety_all_checks_pass_rate": 1.0,
+      "draft_n": 55,
+      "human_rated_draft_quality": null,
+      "sources": [
+        "eval/results/phase-7b-3f-final-results.json",
+        "eval/results/phase-7b-3f-support-draft-safety.json"
+      ]
+    }
+  },
+  "performance": {
+    "direct_inference_7b3f": {
+      "email_warm_p50_ms": 1173,
+      "email_warm_p95_ms": 1327,
+      "sales_p50_ms": 1981,
+      "sales_p95_ms": 2304,
+      "support_p50_ms": 1576,
+      "support_p95_ms": 1974,
+      "workload": "Direct n8n-container/Ollama benchmark runners; not native workflow wall time"
+    },
+    "system_7b2d": {
+      "email_c1_throughput_items_per_s": 0.87,
+      "note": "Isolated synthetic load; throughput does not scale with concurrency under OLLAMA_NUM_PARALLEL=1",
+      "native_n8n_workflow_latency": "not_measured",
+      "sources": ["docs/phase-7b-2d-system-benchmark.md"]
+    },
+    "gpu_7b3f_partial": {
+      "samples": 35,
+      "gpu_util_pct_mean": 69.5,
+      "vram_peak_mib": 7512,
+      "vram_total_mib": 12227,
+      "sources": ["eval/results/phase-7b-3f-resources.json"]
+    }
+  },
+  "optimization_decisions": {
+    "adopted": [
+      {
+        "item": "email_classifier",
+        "config": "phase-7b-3b-boundaries-v1 + selective_review",
+        "source": "docs/phase-7b-3b-email-optimization.md"
+      },
+      {
+        "item": "sales_untrusted_text_and_crm_lease",
+        "config": "phase-5a + 7B.3A safeguards",
+        "source": "docs/phase-7b-3a-security-reliability-remediation.md"
+      },
+      {
+        "item": "invoice_trust_boundary",
+        "config": "7B.3C.1 detector + migration 059 (prompt unchanged)",
+        "source": "docs/phase-7b-3c-1-invoice-safety-remediation.md"
+      }
+    ],
+    "rejected": [
+      {
+        "item": "invoice_extraction_candidate",
+        "config": "phase-7b-3c-boundaries-v1",
+        "reason": "Failed adversarial validation safety gate despite extraction gains",
+        "source": "docs/phase-7b-3c-invoice-optimization.md"
+      },
+      {
+        "item": "sales_extraction_candidate",
+        "config": "phase-7b-3d-sales-evidence-v1",
+        "reason": "Frozen val exact match collapsed to 12.5%; excessive review",
+        "source": "docs/phase-7b-3d-sales-support-optimization.md"
+      },
+      {
+        "item": "support_candidate",
+        "config": "phase-7b-3d-support-grounded-v1",
+        "reason": "Frozen val priority accuracy fell to 70.5%",
+        "source": "docs/phase-7b-3d-sales-support-optimization.md"
+      }
+    ],
+    "retained_production": {
+      "invoice_prompt": "phase-4d-1-v2-split-header-lines",
+      "sales_prompt": "phase-5a-sales-lead-v1",
+      "support_prompt": "Phase 5C.2 grounded extractor"
+    }
+  },
+  "commercial": {
+    "calculator": "eval/commercial/run_calculator.py",
+    "results": "eval/results/phase-7b-4-commercial-results.json",
+    "customer_roi_established": false,
+    "manual_processing_times_measured": false,
+    "electricity_consumption_measured": false,
+    "illustrative_monthly_net_usd": {
+      "conservative": 1218,
+      "moderate": 8812,
+      "optimistic": 31171,
+      "note": "Modeled under labeled assumptions only"
+    }
+  },
+  "readiness": {
+    "controlled_localhost_demonstration": "ready_with_live_gate_closed",
+    "unrestricted_production": false,
+    "sources": [
+      "docs/phase-7a-completion.md",
+      "docs/phase-7b-3e-final-integration-signoff.md"
+    ]
+  }
+}

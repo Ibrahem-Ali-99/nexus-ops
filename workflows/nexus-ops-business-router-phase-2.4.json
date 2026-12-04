@@ -1,0 +1,1188 @@
+{
+  "id": "Hej2pv2UknkRax4L",
+  "name": "NEXUS OPS | Business Router",
+  "active": false,
+  "isArchived": false,
+  "versionId": "cc8000aa-a18f-413b-80c6-22f0c49452ff",
+  "activeVersionId": null,
+  "triggerCount": 0,
+  "nodeCount": 22,
+  "createdAt": "2026-11-28T17:00:43.005Z",
+  "updatedAt": "2026-11-28T17:11:55.458Z",
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "Phase 2.4 deterministic business routing into internal PostgreSQL records with concurrency-safe deduplication and conservative human review.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "Receive Classified Email": {
+      "main": [
+        [
+          {
+            "node": "Evaluate Conservative Routing Policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluate Conservative Routing Policy": {
+      "main": [
+        [
+          {
+            "node": "Check Routing Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Routing Input": {
+      "main": [
+        [
+          {
+            "node": "Claim Business Routing Attempt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Invalid Classification Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Business Routing Attempt": {
+      "main": [
+        [
+          {
+            "node": "Route Claimed Attempt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Claimed Attempt": {
+      "main": [
+        [
+          {
+            "node": "Route Review Policy",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Existing or Pending Routing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Review Policy": {
+      "main": [
+        [
+          {
+            "node": "Persist Internal Business Action",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Route Business Category",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Business Category": {
+      "main": [
+        [
+          {
+            "node": "Prepare Sales Lead Action",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Finance Request Action",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Support Ticket Action",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Operations Task Action",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Reversible Spam Quarantine",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Other Human Review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Unmatched Human Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Sales Lead Action": {
+      "main": [
+        [
+          {
+            "node": "Persist Internal Business Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Finance Request Action": {
+      "main": [
+        [
+          {
+            "node": "Persist Internal Business Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Support Ticket Action": {
+      "main": [
+        [
+          {
+            "node": "Persist Internal Business Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Operations Task Action": {
+      "main": [
+        [
+          {
+            "node": "Persist Internal Business Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Reversible Spam Quarantine": {
+      "main": [
+        [
+          {
+            "node": "Persist Internal Business Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Other Human Review": {
+      "main": [
+        [
+          {
+            "node": "Persist Internal Business Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Unmatched Human Review": {
+      "main": [
+        [
+          {
+            "node": "Persist Internal Business Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Persist Internal Business Action": {
+      "main": [
+        [
+          {
+            "node": "Route Business Persistence Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Business Persistence Result": {
+      "main": [
+        [
+          {
+          "node": "Read Business Integration State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Business Routing Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+  "Read Business Integration State": {
+    "main": [
+      [
+        {
+          "node": "Format Business Routing Outcome",
+          "type": "main",
+          "index": 0
+        }
+      ]
+    ]
+  },
+    "Record Business Routing Failure": {
+      "main": [
+        [
+          {
+            "node": "Format Business Routing Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "id": "000fb0a0-0111-4c95-bf30-227dfd4c2aaa",
+      "name": "Receive Classified Email",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1180,
+        0
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "incoming_email_id",
+              "type": "number"
+            },
+            {
+              "name": "classification_result_id",
+              "type": "number"
+            },
+            {
+              "name": "classification_status",
+              "type": "string"
+            },
+            {
+              "name": "category",
+              "type": "string"
+            },
+            {
+              "name": "priority",
+              "type": "string"
+            },
+            {
+              "name": "summary",
+              "type": "string"
+            },
+            {
+              "name": "rationale",
+              "type": "string"
+            },
+            {
+              "name": "model_reported_confidence",
+              "type": "number"
+            },
+            {
+              "name": "confidence_type",
+              "type": "string"
+            },
+            {
+              "name": "calibrated_probability",
+              "type": "number"
+            },
+            {
+              "name": "sender",
+              "type": "string"
+            },
+            {
+              "name": "subject",
+              "type": "string"
+            },
+            {
+              "name": "message_id",
+              "type": "string"
+            },
+            {
+              "name": "source",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ddb37085-1a85-4663-b61f-fc4ec3f56386",
+      "name": "Evaluate Conservative Routing Policy",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -900,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const input = $json || {};\nconst categories = ['sales', 'finance', 'support', 'operations', 'spam', 'other'];\nconst priorities = ['low', 'normal', 'high', 'urgent'];\nconst reasons = [];\nconst category = typeof input.category === 'string' ? input.category.trim().toLowerCase() : '';\nconst priority = typeof input.priority === 'string' ? input.priority.trim().toLowerCase() : '';\nconst confidence = Number(input.model_reported_confidence);\nconst classificationStatus = String(input.classification_status || '');\nif (classificationStatus !== 'succeeded') reasons.push(['INVALID_CLASSIFICATION_STATUS', 'Only a succeeded classification may enter business routing.']);\nif (!categories.includes(category) || !priorities.includes(priority)) reasons.push(['INVALID_CLASSIFICATION_INPUT', 'The classification category or priority is missing or unsupported.']);\nif (input.confidence_type !== 'model_reported' || input.calibrated_probability !== null && input.calibrated_probability !== undefined) reasons.push(['CONFIDENCE_SEMANTICS_INVALID', 'Only model-reported confidence is accepted; it is not a calibrated probability.']);\nif (!Number.isFinite(confidence) || confidence < 0.75) reasons.push(['LOW_MODEL_CONFIDENCE', 'Model-reported confidence is below the conservative 0.75 routing threshold.']);\nif (category === 'other') reasons.push(['OTHER_CATEGORY_REVIEW', 'The held-out benchmark showed only 35% recall for other, so this category always requires human review.']);\nconst riskText = [input.subject, input.summary, input.rationale].filter((value) => typeof value === 'string').join(' ').toLowerCase();\nconst highRisk = /\\b(approve|approval|pay|payment|wire|transfer|bank account|refund|delete|password|credential|secret|tax filing|legal threat|terminate|close account)\\b/i.test(riskText);\nif (highRisk) reasons.push(['HIGH_RISK_BUSINESS_REQUEST', 'The request contains a high-risk financial, access, legal, or irreversible-action indicator and requires human review.']);\nlet requestType = 'other';\nif (/\\binvoice\\b/i.test(riskText)) requestType = 'invoice';\nelse if (/\\bbill|billing\\b/i.test(riskText)) requestType = 'billing';\nelse if (/\\bpayment|pay|wire|transfer\\b/i.test(riskText)) requestType = 'payment';\nelse if (/\\brefund\\b/i.test(riskText)) requestType = 'refund';\nelse if (/\\btax\\b/i.test(riskText)) requestType = 'tax';\nelse if (/\\bexpense\\b/i.test(riskText)) requestType = 'expense';\nconst claimable = Number.isInteger(Number(input.incoming_email_id)) && Number(input.incoming_email_id) > 0 && Number.isInteger(Number(input.classification_result_id)) && Number(input.classification_result_id) > 0 && classificationStatus === 'succeeded' && categories.includes(category) && priorities.includes(priority);\nconst review = reasons.length > 0;\nreturn { json: { ...input, incoming_email_id: Number(input.incoming_email_id), classification_result_id: Number(input.classification_result_id), category, priority, model_reported_confidence: confidence, routing_decision: review ? 'review' : 'route', force_review: review, routing_claimable: claimable, request_type: requestType, review_reason_code: reasons.length ? reasons[0][0] : null, review_reason_description: reasons.length ? reasons.map((reason) => reason[1]).join(' ') : null, review_reasons: reasons.map((reason) => ({ code: reason[0], description: reason[1] })) } };"
+      }
+    },
+    {
+      "id": "da732f64-2e18-4d19-bc43-aa5aab80ec54",
+      "name": "Check Routing Input",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -640,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.routing_claimable }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "name": "filter.operator.true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "b05caa15-3315-473e-9c53-653b14437105",
+      "name": "Claim Business Routing Attempt",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -380,
+        -180
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.claim_business_routing($1::bigint, $2::bigint, $3::text, $4::text, $5::integer);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Evaluate Conservative Routing Policy\").item.json.incoming_email_id, $(\"Evaluate Conservative Routing Policy\").item.json.classification_result_id, $(\"Evaluate Conservative Routing Policy\").item.json.category, $(\"Evaluate Conservative Routing Policy\").item.json.priority, 3 ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "6ee8d4fb-68bd-4bea-9a36-483766aae516",
+      "name": "Format Invalid Classification Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -360,
+        240
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const policy = $('Evaluate Conservative Routing Policy').item.json || {};\nreturn { json: { schema_version: '2.4', status: 'review', result: 'review', route: 'business', error_code: policy.review_reason_code || 'INVALID_CLASSIFICATION_INPUT', error_description: policy.review_reason_description || 'The classification cannot be routed as a successful business action.', incoming_email_id: policy.incoming_email_id || null, classification_result_id: policy.classification_result_id || null, review_reasons: policy.review_reasons || [] } };"
+      }
+    },
+    {
+      "id": "c7136bfd-1eff-45d3-a1c0-3b703eb6892b",
+      "name": "Route Claimed Attempt",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -100,
+        -180
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $(\"Claim Business Routing Attempt\").item.json.claim_status }}",
+              "rightValue": "claimed",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "5eec139f-0a18-445b-8171-17a2a107dc17",
+      "name": "Route Review Policy",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        160,
+        -260
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $(\"Evaluate Conservative Routing Policy\").item.json.force_review }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "name": "filter.operator.true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "efc811f1-e03f-4a7d-bc2f-523248eceaae",
+      "name": "Persist Internal Business Action",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        980,
+        -260
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+      "query": "SELECT * FROM nexus_ops.persist_business_action_with_integration($1::bigint, $2::bigint, $3::bigint, $4::text, $5::text, $6::text, $7::text, $8::boolean, $9::text, $10::text);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Claim Business Routing Attempt\").item.json.routing_attempt_id, $(\"Evaluate Conservative Routing Policy\").item.json.incoming_email_id, $(\"Evaluate Conservative Routing Policy\").item.json.classification_result_id, $(\"Evaluate Conservative Routing Policy\").item.json.route_category || $(\"Evaluate Conservative Routing Policy\").item.json.category, $(\"Evaluate Conservative Routing Policy\").item.json.priority, $(\"Evaluate Conservative Routing Policy\").item.json.summary, $(\"Evaluate Conservative Routing Policy\").item.json.request_type, $(\"Evaluate Conservative Routing Policy\").item.json.force_review, $(\"Evaluate Conservative Routing Policy\").item.json.review_reason_code, $(\"Evaluate Conservative Routing Policy\").item.json.review_reason_description ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "e5b94845-fe7a-49b3-9903-8165450c9a51",
+      "name": "Format Business Routing Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        -120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+      "jsCode": "const policy = $('Evaluate Conservative Routing Policy').item.json || {};\nconst claim = $('Claim Business Routing Attempt').item.json || {};\nconst persistence = $('Persist Internal Business Action').item.json || {};\nconst result = { ...persistence, ...($json || {}) };\nif (result.error || !result.action_status && !['duplicate', 'review'].includes(claim.claim_status)) return { json: { schema_version: '2.4', status: 'database_failure', result: 'database_failure', route: 'business', error_code: 'BUSINESS_ROUTING_DATABASE_FAILURE', error_description: 'Business action persistence failed; no successful business action is reported.', incoming_email_id: policy.incoming_email_id, classification_result_id: policy.classification_result_id } };\nif (claim.claim_status === 'duplicate' || result.action_status === 'duplicate') return { json: { schema_version: '2.4', status: 'duplicate', result: 'duplicate', route: 'business', incoming_email_id: policy.incoming_email_id, classification_result_id: policy.classification_result_id, business_action: result } };\nconst review = policy.force_review || result.action_type === 'human_review' || result.action_status === 'review';\nreturn { json: { schema_version: '2.4', status: review ? 'review' : 'accepted', result: review ? 'review' : 'accepted', route: 'business', incoming_email_id: policy.incoming_email_id, classification_result_id: policy.classification_result_id, category: policy.category, priority: policy.priority, business_action: result, business_integration: { approval_id: result.approval_id || null, approval_required: result.approval_required === true, notification_id: result.notification_id || null, notification_status: result.notification_status || null, notification_type: result.notification_type || null }, review_reasons: policy.review_reasons || [] } };"
+      }
+    },
+    {
+      "id": "a29a05f0-e6de-4a41-87d0-dfe87ad37538",
+      "name": "Route Business Category",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        420,
+        -120
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "sales",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $(\"Evaluate Conservative Routing Policy\").item.json.category }}",
+                    "rightValue": "sales",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "finance",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $(\"Evaluate Conservative Routing Policy\").item.json.category }}",
+                    "rightValue": "finance",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "support",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $(\"Evaluate Conservative Routing Policy\").item.json.category }}",
+                    "rightValue": "support",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "operations",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $(\"Evaluate Conservative Routing Policy\").item.json.category }}",
+                    "rightValue": "operations",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "spam",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $(\"Evaluate Conservative Routing Policy\").item.json.category }}",
+                    "rightValue": "spam",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "other",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $(\"Evaluate Conservative Routing Policy\").item.json.category }}",
+                    "rightValue": "other",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Review Fallback"
+        }
+      }
+    },
+    {
+      "id": "7aee0728-8a2a-4366-8ffb-04939ef5425c",
+      "name": "Prepare Sales Lead Action",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        680,
+        -460
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sales-route-category",
+              "name": "route_category",
+              "value": "sales",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": true,
+          "ignoreConversionErrors": false
+        }
+      }
+    },
+    {
+      "id": "1425c9ea-677c-4a81-9d1a-a4a309344203",
+      "name": "Prepare Finance Request Action",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        680,
+        -300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "finance-route-category",
+              "name": "route_category",
+              "value": "finance",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": true,
+          "ignoreConversionErrors": false
+        }
+      }
+    },
+    {
+      "id": "dcf94c77-cbef-4ae6-a89a-3f61afab3650",
+      "name": "Prepare Support Ticket Action",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        680,
+        -140
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "support-route-category",
+              "name": "route_category",
+              "value": "support",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": true,
+          "ignoreConversionErrors": false
+        }
+      }
+    },
+    {
+      "id": "374ee623-db08-463e-88ee-e04e3d3578db",
+      "name": "Prepare Operations Task Action",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        680,
+        20
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "operations-route-category",
+              "name": "route_category",
+              "value": "operations",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": true,
+          "ignoreConversionErrors": false
+        }
+      }
+    },
+    {
+      "id": "ee1b8691-15f5-4d6b-a495-a8ee64845064",
+      "name": "Prepare Reversible Spam Quarantine",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        680,
+        180
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "spam-route-category",
+              "name": "route_category",
+              "value": "spam",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": true,
+          "ignoreConversionErrors": false
+        }
+      }
+    },
+    {
+      "id": "b42bf6af-5043-4099-8956-2bf62bec3a17",
+      "name": "Prepare Other Human Review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        680,
+        340
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "other-route-category",
+              "name": "route_category",
+              "value": "other",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": true,
+          "ignoreConversionErrors": false
+        }
+      }
+    },
+    {
+      "id": "33752e3e-b335-4fa7-92d8-1fe8d04e5f29",
+      "name": "Prepare Unmatched Human Review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        680,
+        500
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fallback-route-category",
+              "name": "route_category",
+              "value": "other",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": true,
+          "ignoreConversionErrors": false
+        }
+      }
+    },
+    {
+      "id": "f3521a00-5588-4e15-a8ef-469c9692a988",
+      "name": "Format Existing or Pending Routing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const policy = $('Evaluate Conservative Routing Policy').item.json || {};\nconst claim = $json || {};\nconst status = claim.error ? 'database_failure' : (claim.claim_status === 'duplicate' ? 'duplicate' : (claim.claim_status === 'in_progress' ? 'routing_pending' : 'review'));\nreturn { json: { schema_version: '2.4', status, result: status, route: 'business', incoming_email_id: policy.incoming_email_id, classification_result_id: policy.classification_result_id, claim } };"
+      }
+    },
+    {
+      "id": "9514eaf8-ce69-4197-8b9b-aeb97fbb6837",
+      "name": "Phase 2.4 Routing Policy Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1180,
+        -380
+      ],
+      "parameters": {
+        "content": "## Phase 2.4 — Intelligent Business Routing\n\nOnly succeeded classifications enter this workflow. Model-reported confidence is not calibrated probability. The `other` category always enters human review because held-out recall was 35%. Low confidence and high-risk terms also enter review.\n\nActions are internal PostgreSQL records only: sales leads, finance requests, support tickets, operations tasks, reversible spam quarantine, or human review. No email, payment, deletion, approval, or external action is performed.",
+        "width": 620,
+        "height": 300,
+        "color": 6
+      }
+    },
+    {
+      "id": "phase3d-read-business-integration",
+      "name": "Read Business Integration State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1380,
+        -120
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.get_business_routing_integration($1::bigint);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Claim Business Routing Attempt\").item.json.routing_attempt_id ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "phase24-route-persistence-result",
+      "name": "Route Business Persistence Result",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1120,
+        -120
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "phase24-action-status-exists",
+              "leftValue": "={{ $json.action_status }}",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "name": "filter.operator.exists"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      }
+    },
+    {
+      "id": "phase24-record-routing-failure",
+      "name": "Record Business Routing Failure",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        1380,
+        40
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.record_business_routing_failure($1::bigint, $2::bigint, $3::text, $4::text, $5::text);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Claim Business Routing Attempt\").item.json.routing_attempt_id, $(\"Evaluate Conservative Routing Policy\").item.json.incoming_email_id, 'retryable_failure', 'BUSINESS_ACTION_DATABASE_FAILURE', (typeof $json.error === 'string' ? $json.error : ($json.error?.message || $json.error?.description || 'Business action persistence failed.')) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "023fbcdb-f34b-4bed-b273-e80196893e8c",
+      "name": "Policy Gate",
+      "nodeNames": [
+        "Evaluate Conservative Routing Policy",
+        "Check Routing Input"
+      ],
+      "description": "Normalizes routing inputs and applies conservative confidence and risk review rules."
+    },
+    {
+      "id": "6fc78c63-8caa-444d-a3d6-3edc492940ee",
+      "name": "Routing Claim",
+      "nodeNames": [
+        "Claim Business Routing Attempt",
+        "Route Claimed Attempt"
+      ],
+      "description": "Claims one classification for concurrency-safe, recoverable business routing."
+    },
+    {
+      "id": "5649db2b-60be-4f17-8bde-15a8175fbd94",
+      "name": "Review Decision",
+      "nodeNames": [
+        "Route Review Policy"
+      ],
+      "description": "Separates human-review work from deterministic internal business actions."
+    },
+    {
+      "id": "2b3a00cb-7a06-4306-a61f-de6ea1a9808d",
+      "name": "Category Switch",
+      "nodeNames": [
+        "Route Business Category"
+      ],
+      "description": "Deterministically selects one of the six category branches with a fallback."
+    },
+    {
+      "id": "5331bb6d-30c2-464d-83b3-6fb0c7341a3b",
+      "name": "Invalid Input Outcome",
+      "nodeNames": [
+        "Format Invalid Classification Review"
+      ],
+      "description": "Returns review for incomplete or invalid classifications without routing them as success."
+    },
+    {
+      "id": "5df292aa-8f96-4b5b-a064-578b1650550b",
+      "name": "Pending Outcome",
+      "nodeNames": [
+        "Format Existing or Pending Routing"
+      ],
+      "description": "Returns duplicate, pending, or review states for already claimed work."
+    },
+    {
+      "id": "c2e1db48-4c04-4690-9d1e-af1bf76a65ba",
+      "name": "Sales Branch",
+      "nodeNames": [
+        "Prepare Sales Lead Action"
+      ],
+      "description": "Prepares the deterministic sales-lead action category."
+    },
+    {
+      "id": "dc55e76d-c2ef-4c64-867f-c5f3bf1c5a7a",
+      "name": "Finance Branch",
+      "nodeNames": [
+        "Prepare Finance Request Action"
+      ],
+      "description": "Prepares the deterministic finance-request action category."
+    },
+    {
+      "id": "f4600cb9-9aea-4b14-9dc1-0a025b1ab54f",
+      "name": "Support Branch",
+      "nodeNames": [
+        "Prepare Support Ticket Action"
+      ],
+      "description": "Prepares the deterministic support-ticket action category."
+    },
+    {
+      "id": "4f907697-1482-493c-8636-66836429f179",
+      "name": "Operations Branch",
+      "nodeNames": [
+        "Prepare Operations Task Action"
+      ],
+      "description": "Prepares the deterministic operations-task action category."
+    },
+    {
+      "id": "2136a06b-2fd2-4f1d-b18e-5612973e3d49",
+      "name": "Spam Branch",
+      "nodeNames": [
+        "Prepare Reversible Spam Quarantine"
+      ],
+      "description": "Prepares a reversible spam quarantine action."
+    },
+    {
+      "id": "d83728e3-32bd-4cd1-baa6-d346e89e6c1f",
+      "name": "Other Review Action",
+      "nodeNames": [
+        "Prepare Other Human Review"
+      ],
+      "description": "Prepares the other-category human review action."
+    },
+    {
+      "id": "6ea743e6-991b-4263-a086-c02b58dfde8f",
+      "name": "Fallback Review Action",
+      "nodeNames": [
+        "Prepare Unmatched Human Review"
+      ],
+      "description": "Catches unmatched category values as human review."
+    },
+    {
+      "id": "757e5767-3ca7-4009-bf95-42f277df03c9",
+      "name": "Business Action Write",
+      "nodeNames": [
+        "Persist Internal Business Action"
+      ],
+      "description": "Attempts the idempotent internal business action write."
+    },
+    {
+      "id": "decf8612-eaa4-432f-8f6b-3b889f8ba3f5",
+      "name": "Persistence Outcome Gate",
+      "nodeNames": [
+        "Route Business Persistence Result"
+      ],
+      "description": "Separates successful writes from retryable database failures."
+    },
+    {
+      "id": "phase3d-business-integration-state",
+      "name": "Business Integration State",
+      "nodeNames": [
+        "Read Business Integration State"
+      ],
+      "description": "Returns the linked approval and notification outbox state for the internal business record."
+    },
+    {
+      "id": "e5bb2366-cba4-4acb-aea4-86a25fa24b3f",
+      "name": "Routing Failure Audit",
+      "nodeNames": [
+        "Record Business Routing Failure"
+      ],
+      "description": "Records recoverable routing failures without logging email bodies."
+    },
+    {
+      "id": "cd318a6a-2ee0-4567-badc-d929841c5a31",
+      "name": "Business Outcome",
+      "nodeNames": [
+        "Format Business Routing Outcome"
+      ],
+      "description": "Emits accepted, duplicate, review, or database_failure routing status."
+    }
+  ],
+  "activeVersion": null,
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

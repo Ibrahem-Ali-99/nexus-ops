@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 614 >>
+stream
+BT /F1 12 Tf 50 750 Td (INVOICE) Tj 0 -42 Td (Invoice number: INV-LUM-0002) Tj 0 -42 Td (Supplier: Lumen Yard Components) Tj 0 -42 Td (Supplier tax identifier: TAX-LUMENYARD) Tj 0 -42 Td (Invoice date: 2026-11-03) Tj 0 -42 Td (Due date: 2026-12-03) Tj 0 -42 Td (Currency: USD) Tj 0 -42 Td (Purchase order reference: PO-LUM-1002) Tj 0 -42 Td (Item: Server rack kit Qty 2 Unit price 163.59 Line total 327.18) Tj 0 -42 Td (Item: Medical supply cart Qty 11 Unit price 45.54 Line total 500.94) Tj 0 -42 Td (Subtotal: 828.12) Tj 0 -42 Td (Tax: 0.00) Tj 0 -42 Td (Discounts: 0.00) Tj 0 -42 Td (Total amount: 828.12) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000906 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+976
+%%EOF

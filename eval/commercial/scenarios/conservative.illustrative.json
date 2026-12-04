@@ -1,0 +1,218 @@
+{
+  "schema_version": "7b.4",
+  "scenario_id": "conservative-illustrative",
+  "kind": "illustrative",
+  "label": "Conservative illustrative planning scenario",
+  "currency": "USD",
+  "aggregation_mode": "combined",
+  "assumptions_disclaimer": "ILLUSTRATIVE ONLY. Manual minutes, volumes, payroll, electricity price, hardware, and overhead hours are planning assumptions — not operator time-study measurements and not claimed customer ROI. Measured 7B.3F routing coverage/review rates are reused where noted. Exact invoice match is not treated as autonomous processing.",
+  "measured_evidence_refs": [
+    "eval/commercial/evidence/measured-evidence-7b3f.json"
+  ],
+  "labor": {
+    "loaded_labor_rate_per_hour": {
+      "value": 35,
+      "provenance": "illustrative_assumption",
+      "evidence": "Planning loaded-cost placeholder; replace with operator payroll."
+    }
+  },
+  "email": {
+    "monthly_email_volume": {
+      "value": 2000,
+      "provenance": "illustrative_assumption"
+    },
+    "manual_triage_minutes": {
+      "value": 2.5,
+      "provenance": "illustrative_assumption",
+      "evidence": "Not measured; conservative short triage."
+    },
+    "automatic_routing_coverage": {
+      "value": 0.5,
+      "provenance": "illustrative_assumption_below_measured",
+      "evidence": "Below 7B.3F holdout coverage 0.625 to stress conservatism."
+    },
+    "human_review_rate": {
+      "value": 0.5,
+      "provenance": "illustrative_assumption"
+    },
+    "incorrect_routing_rate": {
+      "value": 0.02,
+      "provenance": "illustrative_assumption_above_measured",
+      "evidence": "7B.3F holdout incorrect auto rate was 0.0; conservative scenario assumes 2% remediation."
+    },
+    "auto_route_residual_minutes": {
+      "value": 0.25,
+      "provenance": "illustrative_assumption"
+    },
+    "human_review_minutes": {
+      "value": 2.0,
+      "provenance": "illustrative_assumption"
+    },
+    "incorrect_routing_remediation_minutes": {
+      "value": 6.0,
+      "provenance": "illustrative_assumption"
+    }
+  },
+  "invoice": {
+    "monthly_invoice_volume": {
+      "value": 200,
+      "provenance": "illustrative_assumption"
+    },
+    "manual_processing_minutes": {
+      "value": 12.0,
+      "provenance": "illustrative_assumption"
+    },
+    "native_text_share": {
+      "value": 0.7,
+      "provenance": "illustrative_assumption",
+      "evidence": "Not the 7B.3F dataset mix; planning mix only."
+    },
+    "scanned_share": {
+      "value": 0.3,
+      "provenance": "illustrative_assumption"
+    },
+    "assisted_minutes_native": {
+      "value": 4.0,
+      "provenance": "illustrative_assumption"
+    },
+    "assisted_minutes_scanned": {
+      "value": 9.0,
+      "provenance": "illustrative_assumption",
+      "evidence": "Scanned path remains weak (0% exact on 7B.3F scanned bucket); assist time stays high."
+    },
+    "human_verification_minutes": {
+      "value": 3.0,
+      "provenance": "illustrative_assumption",
+      "evidence": "Financial verification always modeled; exact match ≠ autonomous processing."
+    },
+    "correction_rate": {
+      "value": 0.45,
+      "provenance": "illustrative_assumption",
+      "evidence": "Aligned directionally with imperfect extraction; not a measured correction study."
+    },
+    "correction_minutes": {
+      "value": 4.0,
+      "provenance": "illustrative_assumption"
+    },
+    "reconciliation_assist_minutes": {
+      "value": 1.5,
+      "provenance": "illustrative_assumption"
+    }
+  },
+  "sales": {
+    "monthly_inquiry_volume": {
+      "value": 150,
+      "provenance": "illustrative_assumption"
+    },
+    "manual_qualification_crm_minutes": {
+      "value": 10.0,
+      "provenance": "illustrative_assumption"
+    },
+    "assisted_qualification_crm_minutes": {
+      "value": 5.0,
+      "provenance": "illustrative_assumption"
+    },
+    "correction_rate": {
+      "value": 0.2,
+      "provenance": "illustrative_assumption",
+      "evidence": "Qualification/CRM decision accuracy on 7B.3F was 88.3%; correction rate is still an assumption."
+    },
+    "correction_minutes": {
+      "value": 4.0,
+      "provenance": "illustrative_assumption"
+    }
+  },
+  "support": {
+    "monthly_ticket_volume": {
+      "value": 300,
+      "provenance": "illustrative_assumption"
+    },
+    "manual_categorize_prioritize_minutes": {
+      "value": 6.0,
+      "provenance": "illustrative_assumption"
+    },
+    "assisted_categorize_prioritize_minutes": {
+      "value": 1.5,
+      "provenance": "illustrative_assumption"
+    },
+    "assisted_draft_minutes": {
+      "value": 2.0,
+      "provenance": "illustrative_assumption"
+    },
+    "human_draft_review_minutes": {
+      "value": 3.0,
+      "provenance": "illustrative_assumption"
+    }
+  },
+  "cost": {
+    "active_power_watts": {
+      "value": null,
+      "provenance": "unmeasured",
+      "evidence": "Wattage was not measured; electricity excluded rather than invented."
+    },
+    "idle_power_watts": {"value": null, "provenance": "unmeasured"},
+    "monthly_active_hours": {"value": null, "provenance": "unmeasured"},
+    "monthly_idle_hours": {"value": null, "provenance": "unmeasured"},
+    "monthly_electricity_kwh": {"value": null, "provenance": "unmeasured"},
+    "electricity_price_per_kwh": {
+      "value": 0.15,
+      "provenance": "illustrative_assumption",
+      "evidence": "Price listed for completeness; unused while kWh remains null."
+    },
+    "hardware_acquisition_cost": {
+      "value": 2500,
+      "provenance": "illustrative_assumption",
+      "evidence": "GPU workstation share placeholder — not an invoice."
+    },
+    "depreciation_months": {
+      "value": 36,
+      "provenance": "illustrative_assumption"
+    },
+    "monthly_hosting_cost": {
+      "value": 0,
+      "provenance": "illustrative_assumption",
+      "evidence": "Self-hosted localhost-style deployment assumed for this scenario."
+    },
+    "monthly_other_infrastructure_cost": {
+      "value": 25,
+      "provenance": "illustrative_assumption"
+    },
+    "paid_ai_api_monthly_cost": {
+      "value": 0,
+      "provenance": "architecture_fact"
+    },
+    "monthly_maintenance_hours": {
+      "value": 4.0,
+      "provenance": "illustrative_assumption"
+    },
+    "monthly_qa_review_hours": {
+      "value": 6.0,
+      "provenance": "illustrative_assumption"
+    },
+    "monthly_error_remediation_hours": {
+      "value": 2.0,
+      "provenance": "illustrative_assumption"
+    },
+    "monthly_backup_overhead_hours": {
+      "value": 1.0,
+      "provenance": "illustrative_assumption"
+    },
+    "one_time_setup_cost": {
+      "value": 4000,
+      "provenance": "illustrative_assumption"
+    },
+    "installation_onboarding_cost": {
+      "value": 1500,
+      "provenance": "illustrative_assumption"
+    }
+  },
+  "sensitivity": {
+    "enabled": true,
+    "axes": {
+      "automatic_routing_coverage": [0.4, 0.5, 0.625, 0.75],
+      "human_review_minutes": [1.0, 2.0, 3.0, 4.0],
+      "loaded_labor_rate_per_hour": [25, 35, 50, 75],
+      "monthly_transaction_scale": [0.5, 1.0, 1.5, 2.0]
+    }
+  }
+}

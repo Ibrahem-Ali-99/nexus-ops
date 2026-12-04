@@ -1,0 +1,113 @@
+[
+  {
+    "name": "plain-text-mixed-case-sender",
+    "expected": {
+      "source": "gmail",
+      "message_id": "phase25a-plain-001",
+      "sender": "sales@example.com",
+      "subject": "Product pricing request",
+      "body_format": "text",
+      "has_attachments": false,
+      "attachment_contents_downloaded": false,
+      "status": "accepted"
+    },
+    "gmail_payload": {
+      "id": "phase25a-plain-001",
+      "threadId": "phase25a-thread-plain-001",
+      "from": { "value": [{ "address": " Sales@Example.COM ", "name": "Sales Team" }] },
+      "subject": "  Product pricing request  ",
+      "text": "Hello, please send a quotation for 50 licenses.",
+      "date": "Fri, 28 Nov 2026 10:30:00 +0000",
+      "attachments": []
+    }
+  },
+  {
+    "name": "html-only-empty-subject",
+    "expected": {
+      "source": "gmail",
+      "message_id": "phase25a-html-001",
+      "sender": "finance@example.com",
+      "subject": "",
+      "body_format": "html_fallback",
+      "has_attachments": true,
+      "attachment_names": ["invoice.pdf"],
+      "attachment_contents_downloaded": false,
+      "status": "accepted"
+    },
+    "gmail_payload": {
+      "id": "phase25a-html-001",
+      "threadId": "phase25a-thread-html-001",
+      "headers": { "from": "Finance Team <Finance@Example.com>", "date": "Fri, 28 Nov 2026 11:00:00 +0000" },
+      "html": "<html><body><p>Please review the attached invoice.</p><p>Thank you</p></body></html>",
+      "parts": [{ "filename": "invoice.pdf", "body": { "attachmentId": "synthetic-only" } }]
+    }
+  },
+  {
+    "name": "multipart-plain-preferred",
+    "expected": {
+      "source": "gmail",
+      "message_id": "phase25a-multipart-001",
+      "sender": "support@example.com",
+      "body_format": "text",
+      "has_attachments": true,
+      "attachment_names": ["screenshot.png"],
+      "attachment_contents_downloaded": false,
+      "status": "accepted"
+    },
+    "gmail_payload": {
+      "id": "phase25a-multipart-001",
+      "threadId": "phase25a-thread-multipart-001",
+      "from": { "value": [{ "address": "support@example.com" }] },
+      "subject": "Support case",
+      "text": "The application shows an error after login.",
+      "html": "<p>The application shows an error after login.</p>",
+      "parts": [{ "mimeType": "text/plain" }, { "filename": "screenshot.png", "body": { "attachmentId": "synthetic-only" } }],
+      "date": "2026-11-28T12:00:00Z"
+    }
+  },
+  {
+    "name": "missing-subject-with-body",
+    "expected": {
+      "source": "gmail",
+      "message_id": "phase25a-empty-subject-001",
+      "sender": "ops@example.com",
+      "subject": "",
+      "body_format": "text",
+      "has_attachments": false,
+      "status": "accepted"
+    },
+    "gmail_payload": {
+      "id": "phase25a-empty-subject-001",
+      "threadId": "phase25a-thread-empty-subject-001",
+      "from": "Operations <ops@example.com>",
+      "text": "The nightly job completed successfully.",
+      "date": "2026-11-28T13:00:00Z"
+    }
+  },
+  {
+    "name": "duplicate-replay",
+    "expected": {
+      "source": "gmail",
+      "message_id": "phase25a-plain-001",
+      "status": "duplicate"
+    },
+    "note": "Run after plain-text-mixed-case-sender; the original row is cleaned after the test run."
+  },
+  {
+    "name": "invalid-provider-fields",
+    "expected": {
+      "source": "gmail",
+      "message_id": "phase25a-invalid-001",
+      "status": "rejected",
+      "error_codes": ["INVALID_SENDER_EMAIL", "INVALID_TIMESTAMP"]
+    },
+    "gmail_payload": {
+      "id": "phase25a-invalid-001",
+      "threadId": "phase25a-thread-invalid-001",
+      "from": "not-an-email",
+      "subject": "Invalid provider sample",
+      "text": "This payload should be rejected by the existing validator.",
+      "date": "not-a-timestamp"
+    }
+  }
+]

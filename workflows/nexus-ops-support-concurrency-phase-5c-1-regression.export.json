@@ -1,0 +1,102 @@
+{
+  "id": "NxOpsPh5C1Conc01",
+  "name": "NEXUS OPS | Phase 5C.1 Concurrent Support Regression",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "id": "30b89657-c90e-4fa5-be15-4358ce96bef8",
+      "name": "Start Concurrent Support Submissions",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Build Identical Support Submissions",
+      "id": "support-concurrent-case",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const {run_key = 'parallel'} = $input.first().json;\nif (!/^[a-z0-9]{1,24}$/.test(run_key)) throw new Error('Invalid synthetic run key');\nreturn [1,2].map(() => ({json:{scenario:'concurrent',run_key}}));"
+      },
+      "position": [
+        235,
+        0
+      ]
+    },
+    {
+      "id": "support-concurrent-dispatch",
+      "name": "Dispatch Both Support Submissions",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        470,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "NxOpsPh5C1Test01"
+        },
+        "mode": "each",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "id": "scenario",
+              "displayName": "scenario",
+              "type": "string"
+            },
+            {
+              "id": "run_key",
+              "displayName": "run_key",
+              "type": "string"
+            }
+          ],
+          "value": {
+            "scenario": "={{ $json.scenario }}",
+            "run_key": "={{ $json.run_key }}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start Concurrent Support Submissions": {
+      "main": [
+        [
+          {
+            "node": "Build Identical Support Submissions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Identical Support Submissions": {
+      "main": [
+        [
+          {
+            "node": "Dispatch Both Support Submissions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

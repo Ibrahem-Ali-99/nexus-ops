@@ -1,0 +1,176 @@
+{
+  "name": "NEXUS OPS | Invoice Reconciliation",
+  "nodes": [
+    {
+      "id": "ba913cd0-8746-4cf8-835d-5112c916e969",
+      "name": "Receive Invoice For Reconciliation",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -900,
+        0
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "invoice_id",
+              "type": "string"
+            },
+            {
+              "name": "correlation_id",
+              "type": "string"
+            },
+            {
+              "name": "tolerance_json",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a0bc88c5-0476-4433-b479-62c0b3a0e073",
+      "name": "Normalize Reconciliation Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -620,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const input = $json || {};\nconst rawId = input.invoice_id ?? 1;\nconst invoiceId = Number(rawId);\nif (!Number.isSafeInteger(invoiceId) || invoiceId <= 0) throw new Error('INVOICE_ID_INVALID');\nlet tolerance = {};\nif (typeof input.tolerance_json === 'string' && input.tolerance_json.trim()) { try { tolerance = JSON.parse(input.tolerance_json); } catch { throw new Error('TOLERANCE_JSON_INVALID'); } }\nif (input.tolerance && typeof input.tolerance === 'object') tolerance = input.tolerance;\nreturn { json: { invoice_id: invoiceId, correlation_id: String(input.correlation_id || 'phase-4b-native'), tolerance, no_external_action: true } };"
+      }
+    },
+    {
+      "id": "3053fa41-eb19-4ae8-8782-357fe0b38335",
+      "name": "Reconcile Invoice Deterministically",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -300,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.reconcile_invoice($1::bigint, $2::jsonb);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Normalize Reconciliation Input\").item.json.invoice_id, JSON.stringify($(\"Normalize Reconciliation Input\").item.json.tolerance || {}) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "74a0d771-ec91-4fec-8cb8-67efa9d95ad4",
+      "name": "Format Reconciliation Outcome",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        20,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const input = $('Normalize Reconciliation Input').item.json || {};\nconst result = $json || {};\nconst failed = Boolean(result.error) || !result.status;\nreturn { json: { schema_version: '4B', correlation_id: input.correlation_id, invoice_id: input.invoice_id, reconciliation_id: failed ? null : (result.reconciliation_id || null), po_id: failed ? null : (result.po_id || null), status: failed ? 'failed' : result.status, duplicate: result.duplicate === true, discrepancy_details: Array.isArray(result.discrepancy_details) ? result.discrepancy_details : [], latency_ms: Number(result.latency_ms || 0), no_external_action: true, error_code: failed ? 'RECONCILIATION_DATABASE_FAILURE' : null } };"
+      }
+    },
+    {
+      "id": "0323dbc6-6f86-4892-8318-2a56d242b0ea",
+      "name": "Manual Reconciliation Fixture",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -900,
+        260
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7738a48d-4e4f-4933-944a-1f64e8b4dcd9",
+      "name": "Phase 4B Reconciliation Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -880,
+        -320
+      ],
+      "parameters": {
+        "content": "## Phase 4B — Invoice Reconciliation\n\nThe reusable Execute Workflow Trigger accepts an invoice ID and optional JSON tolerances. PostgreSQL NUMERIC and the reconciliation function are authoritative for supplier, PO, receipt, quantity, price, currency, tax, total, duplicate, and partial-match decisions. The manual trigger is synthetic-only for native tests. No LLM, payment, approval, notification, Gmail, Telegram, or external action is used.",
+        "width": 720,
+        "height": 270,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Receive Invoice For Reconciliation": {
+      "main": [
+        [
+          {
+            "node": "Normalize Reconciliation Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Reconciliation Input": {
+      "main": [
+        [
+          {
+            "node": "Reconcile Invoice Deterministically",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reconcile Invoice Deterministically": {
+      "main": [
+        [
+          {
+            "node": "Format Reconciliation Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Reconciliation Fixture": {
+      "main": [
+        [
+          {
+            "node": "Normalize Reconciliation Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "versionId": "d797b127-5340-482b-a9a8-59213a53405d",
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  },
+  "tags": []
+}

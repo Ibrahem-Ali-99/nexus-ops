@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 402 >>
+stream
+BT /F1 12 Tf 50 750 Td (INVOICE) Tj 0 -42 Td (Invoice number: INV-RIV-0055) Tj 0 -42 Td (Supplier: River Library Services) Tj 0 -42 Td (Supplier tax identifier: TAX-RIVERLIBRARY) Tj 0 -42 Td (Invoice date: 2026-11-02) Tj 0 -42 Td (Due date: 2026-12-02) Tj 0 -42 Td (Currency: USD) Tj 0 -42 Td (Purchase order reference: PO-RIV-1055) Tj 0 -42 Td (SKU | Description | Qty | Unit price | Line total) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 545 >>
+stream
+BT /F1 12 Tf 50 750 Td (SKU | Description | Qty | Unit price | Line total) Tj 0 -42 Td (SKU-CART-07 | Medical supply cart | 9 | 133.74 | 1196.97) Tj 0 -42 Td (SKU-BOX-81 | Archive storage box | 2 | 167.39 | 334.78) Tj 0 -42 Td (SKU-FORK-31 | Forklift battery pack | 7 | 12.81 | 89.67) Tj 0 -42 Td (SKU-RACK-10 | Server rack kit | 1 | 226.91 | 226.91) Tj 0 -42 Td (SKU-BOX-81 | Archive storage box | 7 | 11.01 | 77.07) Tj 0 -42 Td (Subtotal: 1925.40) Tj 0 -42 Td (Tax: 0.00) Tj 0 -42 Td (Discounts: 6.69) Tj 0 -42 Td (Total amount: 1925.40) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000247 00000 n 
+0000000700 00000 n 
+0000000826 00000 n 
+0000001422 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1492
+%%EOF

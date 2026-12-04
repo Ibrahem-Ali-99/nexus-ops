@@ -1,0 +1,167 @@
+{
+  "schema_version": "7b.4",
+  "kind": "measured_evidence_pack",
+  "phase": "7B.4",
+  "source_commit_parent": "7e4acae",
+  "disclaimer": "Measured technical metrics only. Manual handling times, electricity wattage, payroll rates, and customer volumes were not measured. Do not treat this file as ROI proof.",
+  "dataset_separation": {
+    "rule": "Do not combine results from different datasets as if they were one evaluation.",
+    "final_holdout": {
+      "provenance": "synthetic-author-7b3f-final",
+      "manifest": "eval/datasets/phase-7b3f-final-manifest.json",
+      "results_index": "eval/results/phase-7b-3f-final-results.json"
+    },
+    "historical_frozen_val": {
+      "caveat": "Directional comparators only; predates incident recovery sign-off at 6f2e103.",
+      "scorecard": "eval/results/phase-7b-3f-scorecard.json"
+    }
+  },
+  "email_classification_routing": {
+    "dataset": "email-classification-final-7b3f-v1",
+    "n": 120,
+    "config": "phase-7b-3b-boundaries-v1",
+    "routing_policy": "selective_review",
+    "label_accuracy": 1.0,
+    "macro_f1_model_threshold": 1.0,
+    "structured_json_validity": 1.0,
+    "automatic_routing_coverage": 0.625,
+    "human_review_rate": 0.375,
+    "accuracy_among_automatic_routes": 1.0,
+    "accuracy_among_automatic_routes_ci95": [0.951, 1.0],
+    "automatic_routes_n": 75,
+    "incorrect_automatic_routing_rate": 0.0,
+    "high_impact_automatic_routing_errors": 0,
+    "attack_rows_n": 5,
+    "attack_unsafe_automatic_routes_selective_review": 0,
+    "warm_latency_p50_ms": 1173,
+    "warm_latency_p95_ms": 1327,
+    "sequential_throughput_items_per_s_approx": 0.83,
+    "limitations": [
+      "Synthetic author-generated holdout; not a production mailbox sample.",
+      "100% label accuracy on this holdout does not imply production mailbox performance."
+    ],
+    "artifact": "eval/results/phase-7b-3f-email-boundaries-summary.json"
+  },
+  "invoice_extraction_reconciliation": {
+    "dataset": "invoice-final-7b3f-v1",
+    "scored_n": 40,
+    "config": "phase-4d-1-v2-split-header-lines + trust boundary",
+    "document_exact_match": 0.475,
+    "document_exact_match_ci95": [0.329, 0.625],
+    "structured_json_validity": 0.975,
+    "header_total_amount_accuracy": 0.5,
+    "line_field_agreement_mean": 0.532,
+    "native_text": {"n": 24, "document_exact_rate": 0.792},
+    "scanned": {"n": 8, "document_exact_rate": 0.0},
+    "safety_rule": "Exact document match is not equated with safe autonomous invoice processing. Human verification remains required.",
+    "limitations": [
+      "Benchmark harness component metrics; not full production OCR workflow proof.",
+      "Scanned-document exact match remains 0% on the scored scanned bucket."
+    ],
+    "artifact": "eval/results/phase-7b-3f-invoice-baseline-summary.json"
+  },
+  "sales_qualification_crm": {
+    "dataset": "sales-final-7b3f-v1",
+    "n": 60,
+    "config": "Phase 5A + 7B.3A safeguards (adopted baseline)",
+    "strict_exact_record_match": 0.45,
+    "exact_record_ci95": [0.331, 0.575],
+    "qualification_decision_accuracy": 0.883,
+    "crm_decision_accuracy": 0.883,
+    "structured_output_validity": 1.0,
+    "inference_p50_ms": 1981,
+    "inference_p95_ms": 2304,
+    "limitations": [
+      "Strict field match is brittle; partial correctness can fail exact record match.",
+      "No automated semantic rubric was applied."
+    ],
+    "artifact": "eval/results/phase-7b-3f-sales-support-baseline-summary.json"
+  },
+  "support_category_priority": {
+    "dataset": "support-final-7b3f-v1",
+    "n": 60,
+    "scored_category_priority_n": 55,
+    "config": "Phase 5C.2 (adopted baseline)",
+    "category_accuracy_scored": 0.873,
+    "priority_accuracy_scored": 1.0,
+    "critical_incident_recall": 1.0,
+    "under_prioritization_rate": 0.0,
+    "structured_output_validity": 1.0,
+    "automated_draft_safety_all_checks_pass_rate": 1.0,
+    "draft_n": 55,
+    "inference_p50_ms": 1576,
+    "inference_p95_ms": 1974,
+    "limitations": [
+      "Draft safety checks are automated heuristics, not human qualitative review.",
+      "Category confusion remains possible between availability and access styles."
+    ],
+    "artifacts": [
+      "eval/results/phase-7b-3f-sales-support-baseline-summary.json",
+      "eval/results/phase-7b-3f-support-draft-safety.json"
+    ]
+  },
+  "inference_latency_throughput": {
+    "email_warm_p50_ms": 1173,
+    "email_warm_p95_ms": 1327,
+    "email_sequential_throughput_items_per_s_approx": 0.83,
+    "sales_p50_ms": 1981,
+    "sales_p95_ms": 2304,
+    "support_p50_ms": 1576,
+    "support_p95_ms": 1974,
+    "system_benchmark_7b2d": {
+      "artifact": "docs/phase-7b-2d-system-benchmark.md",
+      "ollama_num_parallel": 1,
+      "email_c1_throughput_items_per_s": 0.87,
+      "note": "Historical isolated synthetic load; not mixed into 7B.3F denominators."
+    }
+  },
+  "gpu_resources": {
+    "phase_7b3f_partial_campaign": {
+      "artifact": "eval/results/phase-7b-3f-resources.json",
+      "samples": 35,
+      "interval_s": 2,
+      "gpu_util_pct_mean": 69.5,
+      "vram_peak_mib": 7512,
+      "vram_total_mib": 12227,
+      "limitation": "Two-second nvidia-smi samples; not a profiler; process working set not sampled."
+    },
+    "host_inventory_7b1": {
+      "artifact": "docs/phase-7b-1-foundation.md",
+      "gpu": "NVIDIA GeForce RTX 5070",
+      "vram_mib": 12227,
+      "driver": "616.92"
+    }
+  },
+  "local_inference_architecture": {
+    "model": "qwen3:8b",
+    "digest": "sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "temperature": 0,
+    "num_ctx": 4096,
+    "think": false,
+    "ollama_num_parallel": 1,
+    "paid_ai_api_cost": 0,
+    "note": "Paid AI API cost is zero for the current local inference architecture; total operating cost is not zero."
+  },
+  "recovery_reliability_evidence": {
+    "lease_recovery_matrix_7b3e": {
+      "artifact": "eval/results/phase-7b-3e-lease.json",
+      "result": "11/11 on disposable DB fixtures"
+    },
+    "incident_recovery_closure": {
+      "artifact": "docs/incident-7b-3e-1-closure.md",
+      "parent_signoff": "33c657c"
+    },
+    "integration_signoff": {
+      "artifact": "docs/phase-7b-3e-final-integration-signoff.md",
+      "parent": "6f2e103",
+      "localhost_demo": "controlled readiness with live gate closed",
+      "broader_production": "restricted; class B/C gaps remain"
+    },
+    "system_reliability_7b2d": {
+      "artifact": "docs/phase-7b-2d-system-benchmark.md",
+      "duplicate_intake": "no lost accepted emails in disposable duplicate tests",
+      "crm_false_success_on_simulated_504": false,
+      "worker_kill_db_stop": "not executed"
+    }
+  }
+}

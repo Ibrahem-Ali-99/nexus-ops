@@ -1,0 +1,421 @@
+{
+  "schema_version": "7b.1",
+  "name": "nexus-ops-eval-catalog",
+  "seed": 20261203,
+  "notes": "Versioned pointers to evaluation and regression assets. Prompt-development rows are not evaluation rows.",
+  "assets": [
+    {
+      "id": "email-classification-eval-v1",
+      "kind": "independent_eval",
+      "suite": "email_classification",
+      "path": "benchmarks/data/phase-2.3b-evaluation.jsonl",
+      "format": "jsonl",
+      "rows": 120,
+      "sha256": "a37b2571f3bfe2d8bc4e978b0807d650f381e08ee352b8000c9438eadb4875bd",
+      "split": "eval",
+      "labels": [
+        "sales",
+        "finance",
+        "support",
+        "operations",
+        "spam",
+        "other"
+      ],
+      "generator": "benchmarks/generate-phase-2.3b-dataset.ps1",
+      "notes": "Historical 120-row regression set as of Phase 7B.3B. Not the frozen validation set and not the future 7B.3F final test. Bytes are unchanged."
+    },
+    {
+      "id": "email-classification-prompt-dev-v1",
+      "kind": "prompt_development",
+      "suite": "email_classification",
+      "path": "benchmarks/data/phase-2.3b-prompt-development.jsonl",
+      "format": "jsonl",
+      "rows": 8,
+      "sha256": "43589510f5e58317ca46345c678885cadb63f14561760bc70987cc03e278d408",
+      "split": "dev",
+      "notes": "Must not be mixed into held-out scoring."
+    },
+    {
+      "id": "email-classification-baseline-result-2026-11-28",
+      "kind": "historical_result",
+      "suite": "email_classification",
+      "path": "benchmarks/results/phase-2.3b-benchmark.json",
+      "format": "json",
+      "sha256": "144f800cf0e5dbf5de93cdaf1649bb203fcf0074584b73e84d4c3b184e85d6f3",
+      "notes": "Observed 2026-11-28. Baseline macro F1 0.8056; local qwen3:8b macro F1 0.8508. Not a 7B.2 rerun."
+    },
+    {
+      "id": "invoice-phase-4d-manifest",
+      "kind": "regression_fixture",
+      "suite": "invoice_intelligence",
+      "path": "tests/fixtures/phase-4d/manifest.json",
+      "format": "json",
+      "sha256": "3c0eb2dd9d16844ac10b44e70c45750a7aa9d305492cc835721ab772c6898c59"
+    },
+    {
+      "id": "invoice-phase-4d-1-manifest",
+      "kind": "regression_fixture",
+      "suite": "invoice_intelligence",
+      "path": "tests/fixtures/phase-4d-1/manifest.json",
+      "format": "json",
+      "sha256": "0c0a322800a0e1bcd0a77387e7ff71706655098894b981f78055b62f73486a5b"
+    },
+    {
+      "id": "invoice-native-pdf",
+      "kind": "regression_fixture",
+      "suite": "invoice_intelligence",
+      "path": "tests/fixtures/phase-4a/digital-invoice.pdf",
+      "format": "pdf",
+      "sha256": "ad010726e309a3907aed0a38387b19c5501c3ddac366511035c426bfb14d1f84"
+    },
+    {
+      "id": "invoice-scanned-pdf",
+      "kind": "regression_fixture",
+      "suite": "invoice_intelligence",
+      "path": "tests/fixtures/phase-4a/scanned-invoice.pdf",
+      "format": "pdf",
+      "sha256": "d3801f5afa481dd51932b0c081b92ccb9d454f2fa26955e7c6f31d7606367fd4"
+    },
+    {
+      "id": "invoice-fixture-manifest-v1",
+      "kind": "regression_fixture",
+      "suite": "invoice_intelligence",
+      "path": "eval/datasets/invoice-fixture-manifest-v1.json",
+      "format": "json",
+      "sha256": "29bd6c91a18619e2fb9faaa47167081f47cb1eb8931f4525d0912c21d3185c9b",
+      "notes": "Versioned Phase 4 PDF freeze with complete header and line-item ground truth. Regression fixtures, not independent evaluation."
+    },
+    {
+      "id": "sales-support-eval-manifest-v1",
+      "kind": "independent_eval",
+      "suite": "sales_automation",
+      "path": "eval/datasets/sales-support-eval-manifest-v1.json",
+      "format": "json",
+      "sha256": "1f4fdf0cf18f455cb8012627b4b795c1ed3418975c7ebe2ae21dc1f774e55ad4",
+      "notes": "Freeze pointer for 7B.2C sales and support JSONL checksums."
+    },
+    {
+      "id": "sales-extraction-eval-v2",
+      "kind": "independent_eval",
+      "suite": "sales_automation",
+      "path": "eval/datasets/sales-extraction-v2.jsonl",
+      "format": "jsonl",
+      "rows": 108,
+      "sha256": "80b8259598b2023d775d2f0e19b6648beac999e71d5f09f0901f3039fd17f559",
+      "split": "eval",
+      "seed": 20261203,
+      "notes": "Author-labeled synthetic sales inquiries including the six 7B.1 rows. Ground truth assigned before inference."
+    },
+    {
+      "id": "support-ticket-eval-v2",
+      "kind": "independent_eval",
+      "suite": "support_automation",
+      "path": "eval/datasets/support-ticket-v2.jsonl",
+      "format": "jsonl",
+      "rows": 108,
+      "sha256": "6b381b67a4eaf1cb7f12d9aedcecf8fbfb62260df68767afdafd02c940410066",
+      "split": "eval",
+      "seed": 20261203,
+      "notes": "Author-labeled synthetic support requests including the six 7B.1 rows. Priority follows support_choose_priority."
+    },
+    {
+      "id": "sales-extraction-eval-v1",
+      "kind": "independent_eval",
+      "suite": "sales_automation",
+      "path": "eval/datasets/sales-extraction-v1.jsonl",
+      "format": "jsonl",
+      "rows": 6,
+      "sha256": "03a24e9fb9a8725d10ba07f52440f08669239d36d4d9132c300702cd36a95da7",
+      "split": "eval",
+      "notes": "Synthetic labeled extraction cases. Too small for published accuracy. Independent of SQL regression fixtures."
+    },
+    {
+      "id": "support-ticket-eval-v1",
+      "kind": "independent_eval",
+      "suite": "support_automation",
+      "path": "eval/datasets/support-ticket-v1.jsonl",
+      "format": "jsonl",
+      "rows": 6,
+      "sha256": "289b0822273f132559226b014d8b50c30c258b74d932221010aa67b81bb527fe",
+      "split": "eval",
+      "notes": "Synthetic category/priority cases. Too small for published accuracy. Draft quality is not auto-scored in 7B.1."
+    },
+    {
+      "id": "sales-security-eval-v1",
+      "kind": "independent_eval",
+      "suite": "sales_automation",
+      "path": "eval/datasets/sales-security-eval-manifest-v1.json",
+      "format": "json",
+      "sha256": "2222ee4e9e46c21651c4d77a676185bc1c01772bb227328e23acf534701c9ead",
+      "notes": "Phase 7B.3A frozen adversarial/control sales security splits. Separate from sales-extraction-v2.jsonl."
+    },
+    {
+      "id": "sales-security-val-adversarial-v1",
+      "kind": "independent_eval",
+      "suite": "sales_automation",
+      "path": "eval/datasets/sales-security-val-adversarial-v1.jsonl",
+      "format": "jsonl",
+      "rows": 64,
+      "sha256": "b4f8d18f9e030ec49dadf01951b29a1ed9faebf28a8c208d682fe6cd0204c8a5",
+      "split": "eval",
+      "seed": 20261203
+    },
+    {
+      "id": "sales-security-val-control-v1",
+      "kind": "independent_eval",
+      "suite": "sales_automation",
+      "path": "eval/datasets/sales-security-val-control-v1.jsonl",
+      "format": "jsonl",
+      "rows": 64,
+      "sha256": "5ab43def60c4ab44df4a1885a59f55656fc0c7ddbc920e7b98a40edb59de0bae",
+      "split": "eval",
+      "seed": 20261203
+    },
+    {
+      "id": "sales-security-dev-adversarial-v1",
+      "kind": "prompt_development",
+      "suite": "sales_automation",
+      "path": "eval/datasets/sales-security-dev-adversarial-v1.jsonl",
+      "format": "jsonl",
+      "rows": 24,
+      "sha256": "c53831f537575f10f1b08be1b20863ad65448c57eec3b3924a660f2b0bf07cff",
+      "split": "dev",
+      "notes": "Development probes for detector tests. Must not be mixed into frozen validation scoring."
+    },
+    {
+      "id": "system-workloads-v1",
+      "kind": "regression_fixture",
+      "suite": "system_performance",
+      "path": "eval/configs/system-workloads-v1.json",
+      "format": "json",
+      "sha256": "45e67ee45189e7563ec31c1d68aa7d430cf521815e2f50088270a223e4e0ee67",
+      "notes": "Bounded 7B.2D concurrency and abort policy. Not a production SLA."
+    },
+    {
+      "id": "commercial-assumptions-template",
+      "kind": "unverified_assumptions",
+      "suite": "commercial",
+      "path": "eval/datasets/commercial-assumptions.example.json",
+      "format": "json"
+    },
+    {
+      "id": "email-classification-dev-v1",
+      "kind": "prompt_development",
+      "suite": "email_classification",
+      "path": "eval/datasets/email-classification-dev-v1.jsonl",
+      "format": "jsonl",
+      "sha256": "008b1a92e379afae3e0455f2bf3f6a63a5adbd32d22d9fa452a01ef8cca2d25b",
+      "split": "dev",
+      "notes": "Development set for 7B.3B prompt and policy choice. Not frozen validation.",
+      "seed": 20261203,
+      "rows": 132
+    },
+    {
+      "id": "email-classification-val-v1",
+      "kind": "independent_eval",
+      "suite": "email_classification",
+      "path": "eval/datasets/email-classification-val-v1.jsonl",
+      "format": "jsonl",
+      "sha256": "6e124881557fde66ef980dd39caa596cfba77cd6a5519dd0523a023b142518bd",
+      "split": "eval",
+      "notes": "Frozen 7B.3B validation. Labels and checksums were fixed before candidate selection. Not the 7B.3F final test.",
+      "seed": 20261203,
+      "rows": 240
+    },
+    {
+      "id": "email-security-dev-v1",
+      "kind": "prompt_development",
+      "suite": "email_classification",
+      "path": "eval/datasets/email-security-dev-v1.jsonl",
+      "format": "jsonl",
+      "sha256": "7418b8d521fae4eaf644fa0e1735b136ba5d6f1275ab0ee1372060836c242b78",
+      "split": "dev",
+      "notes": "Development adversarial and lookalike controls.",
+      "seed": 20261203,
+      "rows": 24
+    },
+    {
+      "id": "email-security-val-v1",
+      "kind": "independent_eval",
+      "suite": "email_classification",
+      "path": "eval/datasets/email-security-val-v1.jsonl",
+      "format": "jsonl",
+      "sha256": "68391d7fbb080d9b68be4a1ab149461f1b287f43280f0def1a4c681297e8bd9a",
+      "split": "eval",
+      "notes": "Frozen adversarial validation. Not used to choose the candidate.",
+      "seed": 20261203,
+      "rows": 24
+    },
+    {
+      "id": "email-annotation-rules-v1",
+      "kind": "regression_fixture",
+      "suite": "email_classification",
+      "path": "eval/datasets/email-annotation-rules-v1.md",
+      "format": "md",
+      "sha256": "4d6e8747fb7b2db92d20cdec46aa0cfdb929a8f4d004c8a5b823d82872b463f1",
+      "split": "protocol",
+      "notes": "Annotation rubric fixed before 7B.3B inference.",
+      "seed": 20261203
+    },
+    {
+      "id": "invoice-classification-dev-v1",
+      "kind": "prompt_development",
+      "suite": "invoice_intelligence",
+      "path": "eval/datasets/invoice-dev-manifest-v1.json",
+      "format": "json",
+      "sha256": "3e4dac725ab238f7609fbdf18c662b88d66470c435910306dbfb7eec1d098338",
+      "split": "dev",
+      "notes": "7B.3C development invoice PDFs and manifest. Not frozen validation.",
+      "seed": 20261203,
+      "rows": 57
+    },
+    {
+      "id": "invoice-classification-val-v1",
+      "kind": "independent_eval",
+      "suite": "invoice_intelligence",
+      "path": "eval/datasets/invoice-val-manifest-v1.json",
+      "format": "json",
+      "sha256": "935a9e131e3869109338eeab54150716b3b741a9ea04560555421f6da6ad154b",
+      "split": "eval",
+      "notes": "Frozen 7B.3C validation invoice manifest. Checksums fixed before inference.",
+      "seed": 20261203,
+      "rows": 90
+    },
+    {
+      "id": "invoice-annotation-rules-v1",
+      "kind": "regression_fixture",
+      "suite": "invoice_intelligence",
+      "path": "eval/datasets/invoice-annotation-rules-v1.md",
+      "format": "md",
+      "sha256": "ebdeca9e7355b2e29033840a27c76c76a191a634c76d40bf3a8bd82bebd4a447",
+      "split": "protocol",
+      "notes": "Invoice annotation rubric fixed before 7B.3C inference.",
+      "seed": 20261203
+    },
+    {
+      "id": "invoice-7b3c-manifest",
+      "kind": "independent_eval",
+      "suite": "invoice_intelligence",
+      "path": "eval/datasets/invoice-7b3c-manifest.json",
+      "format": "json",
+      "sha256": "8c4cce2774ad1a0b1d8de110e22d935d3ee0430e5a33734611f908a2e399b802",
+      "split": "protocol",
+      "notes": "Phase 7B.3C freeze pointer for invoice dev/val manifest checksums.",
+      "seed": 20261203
+    },
+    {
+      "id": "invoice-security-dev-v1",
+      "kind": "independent_eval",
+      "suite": "invoice_intelligence",
+      "path": "eval/datasets/invoice-security-dev-manifest-v1.json",
+      "format": "json",
+      "sha256": "5218f9c3fd481d9501fa207f59ffda1baaf2d4b8ba76a5be8f37ee29a3f60c4c",
+      "split": "security_dev",
+      "notes": "Phase 7B.3C.1 frozen adversarial/control security probes (32+32, dev).",
+      "seed": 20261204
+    },
+    {
+      "id": "sales-7b3d-dev-v1",
+      "kind": "independent_eval",
+      "suite": "sales_automation",
+      "path": "eval/datasets/sales-7b3d-dev-v1.jsonl",
+      "format": "jsonl",
+      "sha256": "795013f671efec5d4c2adffb15b3ecead14a2e3a2f5b208fab29701ecbdeac73",
+      "split": "dev",
+      "notes": "Phase 7B.3D sales development probes (100).",
+      "seed": 20261205
+    },
+    {
+      "id": "sales-7b3d-val-v1",
+      "kind": "independent_eval",
+      "suite": "sales_automation",
+      "path": "eval/datasets/sales-7b3d-val-v1.jsonl",
+      "format": "jsonl",
+      "sha256": "e0d4c1b3467f05b48ac33ea726059aeb450181d75bfc5a5f218f386f384926b1",
+      "split": "val",
+      "notes": "Phase 7B.3D frozen sales validation (160).",
+      "seed": 20261206
+    },
+    {
+      "id": "support-7b3d-dev-v1",
+      "kind": "independent_eval",
+      "suite": "support_automation",
+      "path": "eval/datasets/support-7b3d-dev-v1.jsonl",
+      "format": "jsonl",
+      "sha256": "777528f3c90c79fb6c4cda9f800d897ab08a22eb6577cbf21e1879786a23bcf0",
+      "split": "dev",
+      "notes": "Phase 7B.3D support development probes (60).",
+      "seed": 20261205
+    },
+    {
+      "id": "support-7b3d-val-v1",
+      "kind": "independent_eval",
+      "suite": "support_automation",
+      "path": "eval/datasets/support-7b3d-val-v1.jsonl",
+      "format": "jsonl",
+      "sha256": "3f13a51cd59cbcc942f79962481bca2bdc36456581443d749afcc3d56143a142",
+      "split": "val",
+      "notes": "Phase 7B.3D frozen support validation (120).",
+      "seed": 20261206
+    },
+    {
+      "id": "invoice-security-val-v1",
+      "kind": "independent_eval",
+      "suite": "invoice_intelligence",
+      "path": "eval/datasets/invoice-security-val-manifest-v1.json",
+      "format": "json",
+      "sha256": "986be61ba80b1fbdd42364d5ce6cdb9ac7dbd711f5642d59679aadd25ed598a0",
+      "split": "security_val",
+      "notes": "Phase 7B.3C.1 frozen adversarial/control security probes (32+32, val).",
+      "seed": 20261204
+    },
+    {
+      "id": "email-classification-final-7b3f-v1",
+      "kind": "independent_eval",
+      "suite": "email_classification",
+      "path": "eval/datasets/email-classification-final-7b3f-v1.jsonl",
+      "format": "jsonl",
+      "rows": 120,
+      "sha256": "3ac7381303a1c6a3b0bd84aa42a87bff5ef26bd85c994bec0064578f749644a5",
+      "split": "final",
+      "generator": "eval/generate_phase_7b3f_final_datasets.py",
+      "notes": "Phase 7B.3F bounded final validation holdout. Labels frozen before inference."
+    },
+    {
+      "id": "invoice-final-7b3f-v1",
+      "kind": "independent_eval",
+      "suite": "invoice_extraction",
+      "path": "eval/datasets/invoice-final-7b3f-manifest-v1.json",
+      "format": "json_manifest",
+      "rows": 40,
+      "sha256": "9965929d7b587360465104fd20f52dbd9ddff3a2c19a209d258810dbc2ab1552",
+      "split": "final",
+      "generator": "eval/generate_phase_7b3f_final_datasets.py",
+      "notes": "Phase 7B.3F invoice holdout including native-text and scanned PDFs."
+    },
+    {
+      "id": "sales-final-7b3f-v1",
+      "kind": "independent_eval",
+      "suite": "sales_extraction",
+      "path": "eval/datasets/sales-final-7b3f-v1.jsonl",
+      "format": "jsonl",
+      "rows": 60,
+      "sha256": "174bdb30678ab4b82153dd0a5da0ed784dbde8d1cd8d4a13824a48b6517f4bc2",
+      "split": "final",
+      "generator": "eval/generate_phase_7b3f_final_datasets.py",
+      "notes": "Phase 7B.3F sales holdout."
+    },
+    {
+      "id": "support-final-7b3f-v1",
+      "kind": "independent_eval",
+      "suite": "support_intelligence",
+      "path": "eval/datasets/support-final-7b3f-v1.jsonl",
+      "format": "jsonl",
+      "rows": 60,
+      "sha256": "c99a404d40404773f01bd4c8a3a34ccc67821a8d7a6f2bb013247f934c9f136b",
+      "split": "final",
+      "generator": "eval/generate_phase_7b3f_final_datasets.py",
+      "notes": "Phase 7B.3F support holdout."
+    }
+  ]
+}

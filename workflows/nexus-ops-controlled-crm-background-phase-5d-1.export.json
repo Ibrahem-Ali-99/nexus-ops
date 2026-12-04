@@ -1,0 +1,173 @@
+{
+  "id": "NxOpsPh5D1CrmJob",
+  "name": "NEXUS OPS | Controlled CRM Background Recovery",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodes": [
+    {
+      "id": "d1-crm-clock",
+      "name": "Every Five Minutes When Published",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "d1-due",
+      "name": "Read Bounded Live CRM Backlog",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.phase5d_due_crm(25);",
+        "options": {
+          "queryBatching": "single",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      },
+      "position": [
+        235,
+        85
+      ]
+    },
+    {
+      "id": "d1-recover-manual",
+      "name": "Start Explicit CRM Recovery",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        470,
+        0
+      ]
+    },
+    {
+      "id": "d1-recover-check",
+      "name": "Require a Single Explicit Recovery Target",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const id=Number($json.subject_id);\nif (!['sales','support'].includes($json.kind) || !Number.isSafeInteger(id) || id<1) throw new Error('Explicit CRM kind and durable ID required');\nreturn {json:{kind:$json.kind,subject_id:id}};"
+      },
+      "position": [
+        705,
+        85
+      ]
+    },
+    {
+      "id": "d1-drain",
+      "name": "Run Each Eligible CRM Target",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "NxOpsPh5D1CrmRun"
+        },
+        "mode": "each",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "schema": [
+            {
+              "id": "kind",
+              "displayName": "kind",
+              "type": "string",
+              "required": true
+            },
+            {
+              "id": "subject_id",
+              "displayName": "subject_id",
+              "type": "number",
+              "required": true
+            }
+          ],
+          "value": {
+            "kind": "={{$json.kind}}",
+            "subject_id": "={{Number($json.subject_id)}}"
+          }
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput",
+      "position": [
+        940,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every Five Minutes When Published": {
+      "main": [
+        [
+          {
+            "node": "Read Bounded Live CRM Backlog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Bounded Live CRM Backlog": {
+      "main": [
+        [
+          {
+            "node": "Run Each Eligible CRM Target",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Explicit CRM Recovery": {
+      "main": [
+        [
+          {
+            "node": "Require a Single Explicit Recovery Target",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Require a Single Explicit Recovery Target": {
+      "main": [
+        [
+          {
+            "node": "Run Each Eligible CRM Target",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

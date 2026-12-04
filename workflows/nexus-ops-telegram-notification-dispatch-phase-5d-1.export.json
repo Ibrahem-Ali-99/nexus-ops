@@ -1,0 +1,180 @@
+{
+  "id": "ewD5oN27OCwcmPAv",
+  "name": "NEXUS OPS | Telegram Notification Dispatch",
+  "active": false,
+  "nodes": [
+    {
+      "id": "a80b55c7-1412-4cbf-967b-9a87de3b74c3",
+      "name": "Dispatch Every 30 Seconds",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -900,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 30
+            }
+          ]
+        },
+        "misfirePolicy": "skip"
+      }
+    },
+    {
+      "id": "73caa9ce-24a3-4fee-adfe-27d43be3590b",
+      "name": "Claim Notification Outbox Row",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -620,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.claim_phase5d_live_notification(120);",
+        "options": {
+          "queryBatching": "single",
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "cb435161-9d9c-46c7-a5d6-0c7463ecf21a",
+      "name": "Send Minimal Telegram Notification",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -300,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ String($json.recipient_chat_id) }}",
+        "text": "={{ \"<b>NEXUS OPS</b>\\n\" + String($json.notification_type || \"business notification\") + \"\\nRecord: \" + String(($json.payload && $json.payload.business_record && $json.payload.business_record.entity_type) || \"business\") + \"#\" + String(($json.payload && $json.payload.business_record && $json.payload.business_record.entity_id) || \"n/a\") + \"\\nCategory: \" + String(($json.payload && $json.payload.category) || \"other\") + \"\\nPriority: \" + String(($json.payload && $json.payload.priority) || \"normal\") + \"\\n\" + String(($json.payload && $json.payload.summary) || \"Action requires review\") + \"\\nRequired action: \" + String(($json.payload && $json.payload.required_action) || \"Review the internal record\") + (($json.payload && $json.payload.resolved_status) ? \"\\nStatus: \" + String($json.payload.resolved_status) : \"\") }}",
+        "replyMarkup": "={{ $json.approval_id && $json.payload && $json.payload.callback_token ? \"inlineKeyboard\" : \"none\" }}",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "Approve",
+                    "additionalFields": {
+                      "callback_data": "={{ \"n:\" + String($json.approval_id) + \":\" + String($json.payload.callback_token) + \":approve\" }}"
+                    }
+                  },
+                  {
+                    "text": "Reject",
+                    "additionalFields": {
+                      "callback_data": "={{ \"n:\" + String($json.approval_id) + \":\" + String($json.payload.callback_token) + \":reject\" }}"
+                    }
+                  },
+                  {
+                    "text": "Review",
+                    "additionalFields": {
+                      "callback_data": "={{ \"n:\" + String($json.approval_id) + \":\" + String($json.payload.callback_token) + \":review\" }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "disable_web_page_preview": true,
+          "parse_mode": "HTML"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "webhookId": "2181e0c2-46b3-4d29-ba61-96b15ed9afcc",
+      "credentials": {
+        "telegramApi": {
+          "id": "2zmwfUwK2OZkEcrX",
+          "name": "NEXUS OPS Telegram Bot"
+        }
+      }
+    },
+    {
+      "id": "3d325123-798e-4d7d-9bb7-7ccdeadc9b92",
+      "name": "Record Telegram Delivery",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        20,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.record_notification_delivery($1::bigint, $2::text);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Claim Notification Outbox Row\").item.json.notification_id, $(\"Send Minimal Telegram Notification\").item.json.result.message_id ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "connections": {
+    "Dispatch Every 30 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Claim Notification Outbox Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Notification Outbox Row": {
+      "main": [
+        [
+          {
+            "node": "Send Minimal Telegram Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Minimal Telegram Notification": {
+      "main": [
+        [
+          {
+            "node": "Record Telegram Delivery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

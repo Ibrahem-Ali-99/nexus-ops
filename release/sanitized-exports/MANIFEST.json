@@ -1,0 +1,42 @@
+{
+  "kind": "sanitized_export_set",
+  "note": "Copies for future public release packaging only. Do not import into the operational n8n instance. Originals are preserved. Sanitizing the working tree does not rewrite Git history.",
+  "files": [
+    {
+      "source": "workflows/nexus-ops-email-intake-phase-5c-2.export.json",
+      "sanitized": "release/sanitized-exports/workflows/nexus-ops-email-intake-phase-5c-2.export.json",
+      "changed": true,
+      "gmail_remaining": 0
+    },
+    {
+      "source": "workflows/nexus-ops-business-router-phase-5c-2.export.json",
+      "sanitized": "release/sanitized-exports/workflows/nexus-ops-business-router-phase-5c-2.export.json",
+      "changed": true,
+      "gmail_remaining": 0
+    },
+    {
+      "source": "workflows/nexus-ops-support-ticket-processing-phase-5c-2.export.json",
+      "sanitized": "release/sanitized-exports/workflows/nexus-ops-support-ticket-processing-phase-5c-2.export.json",
+      "changed": true,
+      "gmail_remaining": 0
+    },
+    {
+      "source": "workflows/backups/phase-5c-2/email-intake.published.export.json",
+      "sanitized": "release/sanitized-exports/workflows/backups/phase-5c-2/email-intake.published.export.json",
+      "changed": true,
+      "gmail_remaining": 0
+    },
+    {
+      "source": "workflows/backups/phase-5c-2/business-router.published.export.json",
+      "sanitized": "release/sanitized-exports/workflows/backups/phase-5c-2/business-router.published.export.json",
+      "changed": true,
+      "gmail_remaining": 0
+    },
+    {
+      "source": "docs/phase-5-completion.md",
+      "sanitized": "release/sanitized-exports/docs/phase-5-completion.public.md",
+      "changed": true,
+      "gmail_remaining": 0
+    }
+  ]
+}

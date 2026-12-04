@@ -1,0 +1,136 @@
+{
+  "id": "NxOpsPh6C1Cb",
+  "name": "NEXUS OPS | Phase 6C.1 Synthetic Callback Resolver",
+  "active": false,
+  "nodes": [
+    {
+      "id": "79980d27-233a-448f-a50b-04dce96bebbd",
+      "name": "Receive Telegram Update",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1080,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "f48d4efe-5457-42e6-a4e8-f9d7f5b672bd",
+      "name": "Parse Telegram Approval Update",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -820,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const input = $json || {};\nconst update = input.result && typeof input.result === 'object' ? input.result : input;\nconst callback = update.callback_query && typeof update.callback_query === 'object' ? update.callback_query : {};\nconst message = callback.message && typeof callback.message === 'object' ? callback.message : {};\nconst chat = message.chat && typeof message.chat === 'object' ? message.chat : {};\nconst actor = callback.from && typeof callback.from === 'object' ? callback.from : {};\nconst data = typeof callback.data === 'string' ? callback.data : '';\nconst parts = data.split(':');\nconst decision = parts[3] || '';\nconst validDecision = ['approve', 'reject', 'review'].includes(decision);\nconst approvalId = Number(parts[1]);\nconst actorUserId = Number(actor.id);\nconst chatId = Number(chat.id);\nconst rawUpdateId = update.update_id;\nconst parsedUpdateId = typeof rawUpdateId === 'number' ? rawUpdateId : (typeof rawUpdateId === 'string' && /^\\d+$/.test(rawUpdateId) ? Number(rawUpdateId) : Number.NaN);\nconst validUpdateId = Number.isSafeInteger(parsedUpdateId) && parsedUpdateId >= 0 && parsedUpdateId < Number.MAX_SAFE_INTEGER;\nconst valid = Boolean(callback.id) && (parts.length === 4 || parts.length === 5) && parts[0] === 'n' && Number.isInteger(approvalId) && approvalId > 0 && typeof parts[2] === 'string' && parts[2].length >= 16 && parts[2].length <= 128 && validDecision && Number.isInteger(actorUserId) && Number.isInteger(chatId);\nreturn { json: {\n  update_id: validUpdateId ? parsedUpdateId : null,\n  is_callback: valid,\n  approval_id: valid ? approvalId : null,\n  token_hash: valid ? parts[2] : null,\n  decision: valid ? decision : null,\n  actor_user_id: Number.isInteger(actorUserId) ? actorUserId : null,\n  chat_id: Number.isInteger(chatId) ? chatId : null,\n  query_id: String(callback.id || ''),\n  replay_key: callback.id ? 'telegram:' + String(callback.id) : (validUpdateId ? 'telegram:update:' + String(parsedUpdateId) : ''),\n  decision_reason: null,\n  source_mutation: 'none',\n} };"
+      }
+    },
+    {
+      "id": "21e0494d-f107-4c63-a16f-e7558a32cba4",
+      "name": "Accept Callback Queries Only",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -560,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.is_callback }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "name": "filter.operator.true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      }
+    },
+    {
+      "id": "e4149ce7-ed48-4989-8ad1-29946bf39dd1",
+      "name": "Resolve Approval Atomically",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        -260,
+        0
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.resolve_approval_for_telegram($1::bigint, $2::text, $3::text, $4::bigint, $5::bigint, $6::text, $7::text);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $(\"Parse Telegram Approval Update\").item.json.approval_id, $(\"Parse Telegram Approval Update\").item.json.token_hash, $(\"Parse Telegram Approval Update\").item.json.decision, $(\"Parse Telegram Approval Update\").item.json.actor_user_id, $(\"Parse Telegram Approval Update\").item.json.chat_id, $(\"Parse Telegram Approval Update\").item.json.replay_key, $(\"Parse Telegram Approval Update\").item.json.decision_reason ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Receive Telegram Update": {
+      "main": [
+        [
+          {
+            "node": "Parse Telegram Approval Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Telegram Approval Update": {
+      "main": [
+        [
+          {
+            "node": "Accept Callback Queries Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accept Callback Queries Only": {
+      "main": [
+        [
+          {
+            "node": "Resolve Approval Atomically",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  }
+}

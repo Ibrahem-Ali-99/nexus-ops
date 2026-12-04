@@ -1,0 +1,910 @@
+{
+  "id": "I724WXSqjLtgj8KI",
+  "name": "NEXUS OPS | Email Intake",
+  "active": false,
+  "isArchived": false,
+  "versionId": "802a3c63-468b-404c-862e-af1eb66ea60e",
+  "activeVersionId": null,
+  "triggerCount": 0,
+  "nodeCount": 17,
+  "createdAt": "2026-11-28T13:44:27.854Z",
+  "updatedAt": "2026-11-28T16:14:50.238Z",
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "tags": [],
+  "parentFolderId": null,
+  "description": "Phase 2.2 email intake persistence: transactional PostgreSQL writes, atomic source/message idempotency, rejection logging, structured processing events, and explicit database failure outcomes.",
+  "scopes": [
+    "execution:delete",
+    "execution:list",
+    "execution:read",
+    "execution:reveal",
+    "workflow:create",
+    "workflow:delete",
+    "workflow:disableRedaction",
+    "workflow:enableRedaction",
+    "workflow:execute",
+    "workflow:execute-chat",
+    "workflow:export",
+    "workflow:import",
+    "workflow:list",
+    "workflow:move",
+    "workflow:publish",
+    "workflow:read",
+    "workflow:share",
+    "workflow:unpublish",
+    "workflow:unshare",
+    "workflow:update"
+  ],
+  "canExecute": true,
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Generate Sample Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Sample Email": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Validate Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize & Validate Email": {
+      "main": [
+        [
+          {
+            "node": "Route Valid vs Invalid Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Valid vs Invalid Email": {
+      "main": [
+        [
+          {
+            "node": "Format Valid Email Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Invalid Email Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Valid Email Output": {
+      "main": [
+        [
+          {
+            "node": "Persist Valid Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Invalid Email Output": {
+      "main": [
+        [
+          {
+            "node": "Record Rejected Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Rejected Input": {
+      "main": [
+        [
+          {
+            "node": "Format Rejected Email Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Persist Valid Email": {
+      "main": [
+        [
+          {
+            "node": "Claim Email Classification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Email Classification": {
+      "main": [
+        [
+          {
+            "node": "Route Classification Claim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Classification Claim": {
+      "main": [
+        [
+          {
+            "node": "Run Email Classification",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format Classification Pending Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Email Classification": {
+      "main": [
+        [
+          {
+            "node": "Format Classified Email Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -760,
+        -48
+      ],
+      "id": "796d9bdb-a540-417d-8d65-f0feb4ca84df",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"message_id\": \"msg-0001\",\n  \"sender\": \"customer@example.com\",\n  \"subject\": \"Request for product pricing\",\n  \"body\": \"Hello, I am interested in your services and would like to receive a quotation.\",\n  \"received_at\": \"2026-11-28T10:30:00Z\",\n  \"has_attachments\": false,\n  \"source\": \"simulation\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -500,
+        -48
+      ],
+      "id": "bb399338-abf9-4296-93a9-dacd4ceb9d6c",
+      "name": "Generate Sample Email"
+    },
+    {
+      "id": "phase21-normalize-validate",
+      "name": "Normalize & Validate Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -220,
+        -48
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const input = $json || {};\nconst errors = [];\nconst isString = (value) => typeof value === 'string';\nconst trimText = (value) => isString(value) ? value.trim() : '';\n\nconst addError = (code, field, description) => {\n  errors.push({ code, field, description });\n};\n\nconst rawMessageId = input.message_id;\nconst messageId = trimText(rawMessageId);\nif (!isString(rawMessageId) || messageId === '') {\n  addError('MISSING_MESSAGE_ID', 'message_id', 'message_id must be a non-empty string after trimming whitespace.');\n}\n\nconst rawSender = input.sender;\nconst senderText = trimText(rawSender);\nconst senderMatch = senderText.match(/<([^<>]+)>/);\nconst sender = (senderMatch ? senderMatch[1] : senderText).trim().toLowerCase();\nconst senderPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nif (!isString(rawSender) || sender === '') {\n  addError('MISSING_SENDER', 'sender', 'sender must be provided as a non-empty string.');\n} else if (!senderPattern.test(sender)) {\n  addError('INVALID_SENDER_EMAIL', 'sender', 'sender must contain a valid normalized email address.');\n}\n\nconst rawSubject = input.subject;\nconst subject = rawSubject === undefined || rawSubject === null ? '' : trimText(rawSubject);\nif (rawSubject !== undefined && rawSubject !== null && !isString(rawSubject)) {\n  addError('SUBJECT_TYPE', 'subject', 'subject must be a string when provided; an empty string is allowed.');\n}\n\nconst rawBody = input.body;\nconst body = rawBody === undefined || rawBody === null ? '' : trimText(rawBody);\nif (rawBody !== undefined && rawBody !== null && !isString(rawBody)) {\n  addError('BODY_TYPE', 'body', 'body must be a string when provided; an empty string is allowed.');\n}\n\nif (subject === '' && body === '') {\n  addError('EMPTY_EMAIL_CONTENT', 'subject/body', 'At least one of subject or body must contain non-whitespace content.');\n}\n\nconst rawReceivedAt = input.received_at;\nconst receivedAtText = trimText(rawReceivedAt);\nlet receivedAt = receivedAtText;\nconst isoTimestampPattern = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/;\nif (!isString(rawReceivedAt) || receivedAtText === '') {\n  addError('MISSING_RECEIVED_AT', 'received_at', 'received_at must be provided as a non-empty ISO-8601 timestamp string.');\n} else if (!isoTimestampPattern.test(receivedAtText) || Number.isNaN(Date.parse(receivedAtText))) {\n  addError('INVALID_TIMESTAMP', 'received_at', 'received_at must be a valid ISO-8601 timestamp with timezone information.');\n} else {\n  receivedAt = new Date(receivedAtText).toISOString();\n}\n\nconst rawHasAttachments = input.has_attachments;\nconst hasAttachments = typeof rawHasAttachments === 'boolean' ? rawHasAttachments : null;\nif (typeof rawHasAttachments !== 'boolean') {\n  addError('INVALID_ATTACHMENT_FLAG_TYPE', 'has_attachments', 'has_attachments must be a boolean; string values such as \"true\" or \"false\" are rejected.');\n}\n\nconst rawSource = input.source;\nconst source = rawSource === undefined || rawSource === null ? 'unknown' : trimText(rawSource);\nif (rawSource !== undefined && rawSource !== null && !isString(rawSource)) {\n  addError('SOURCE_TYPE', 'source', 'source must be a string when provided.');\n}\n\nconst errorCodes = errors.map((error) => error.code);\nconst isValid = errors.length === 0;\n\nreturn {\n  json: {\n    schema_version: '2.1',\n    status: isValid ? 'valid' : 'invalid',\n    email: {\n      message_id: messageId,\n      sender,\n      subject,\n      body,\n      received_at: receivedAt,\n      has_attachments: hasAttachments,\n      source,\n    },\n    validation: {\n      is_valid: isValid,\n      error_count: errors.length,\n      errors,\n      error_codes: errorCodes,\n    },\n  },\n};"
+      },
+      "notes": "Deterministically trims text, normalizes sender/timestamp, validates required fields and types, and emits explicit validation errors."
+    },
+    {
+      "id": "phase21-route",
+      "name": "Route Valid vs Invalid Email",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        80,
+        -48
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "phase21-validation-status",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "valid",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      }
+    },
+    {
+      "id": "phase21-valid-output",
+      "name": "Format Valid Email Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        360,
+        -150
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "valid-schema-version",
+              "name": "schema_version",
+              "value": "={{ $json.schema_version }}",
+              "type": "string"
+            },
+            {
+              "id": "valid-result",
+              "name": "result",
+              "value": "accepted",
+              "type": "string"
+            },
+            {
+              "id": "valid-route",
+              "name": "route",
+              "value": "valid",
+              "type": "string"
+            },
+            {
+              "id": "valid-email",
+              "name": "email",
+              "value": "={{ $json.email }}",
+              "type": "object"
+            },
+            {
+              "id": "valid-validation",
+              "name": "validation",
+              "value": "={{ $json.validation }}",
+              "type": "object"
+            },
+            {
+              "id": "valid-error-codes",
+              "name": "error_codes",
+              "value": "={{ $json.validation.error_codes }}",
+              "type": "array"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {
+          "dotNotation": true,
+          "ignoreConversionErrors": false
+        }
+      }
+    },
+    {
+      "id": "phase21-invalid-output",
+      "name": "Format Invalid Email Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        360,
+        80
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "invalid-schema-version",
+              "name": "schema_version",
+              "value": "={{ $json.schema_version }}",
+              "type": "string"
+            },
+            {
+              "id": "invalid-result",
+              "name": "result",
+              "value": "rejected",
+              "type": "string"
+            },
+            {
+              "id": "invalid-route",
+              "name": "route",
+              "value": "invalid",
+              "type": "string"
+            },
+            {
+              "id": "invalid-email",
+              "name": "email",
+              "value": "={{ $json.email }}",
+              "type": "object"
+            },
+            {
+              "id": "invalid-validation",
+              "name": "validation",
+              "value": "={{ $json.validation }}",
+              "type": "object"
+            },
+            {
+              "id": "invalid-error-codes",
+              "name": "error_codes",
+              "value": "={{ $json.validation.error_codes }}",
+              "type": "array"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {
+          "dotNotation": true,
+          "ignoreConversionErrors": false
+        }
+      }
+    },
+    {
+      "id": "phase21-notes",
+      "name": "Phase 2.1 Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -780,
+        -360
+      ],
+      "parameters": {
+        "content": "## Phase 2.1 — Email Intake & Validation\\n\\nManual Trigger and synthetic generator are preserved.\\n\\nNormalize & Validate Email trims text, lowercases sender addresses, canonicalizes timestamps to UTC ISO-8601, and enforces field types.\\n\\nSubject and body may each be empty; both empty is rejected.",
+        "width": 420,
+        "height": 300,
+        "color": 5
+      }
+    },
+    {
+      "id": "phase21-output-contract",
+      "name": "Output Contract",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        300,
+        260
+      ],
+      "parameters": {
+        "content": "## Output contract\\n\\nBoth branches return: schema_version, result, route, email, validation, error_codes.\\n\\nRejected items include validation.errors with explicit code, field, and description.",
+        "width": 360,
+        "height": 220,
+        "color": 4
+      }
+    },
+    {
+      "id": "phase22-persist-valid",
+      "name": "Persist Valid Email",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        620,
+        -150
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.persist_valid_email($1::text, $2::text, $3::text, $4::text, $5::text, $6::timestamptz, $7::boolean);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $('Format Valid Email Output').item.json.email.source, $('Format Valid Email Output').item.json.email.message_id, $('Format Valid Email Output').item.json.email.sender, $('Format Valid Email Output').item.json.email.subject, $('Format Valid Email Output').item.json.email.body, $('Format Valid Email Output').item.json.email.received_at, $('Format Valid Email Output').item.json.email.has_attachments ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": false,
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "phase22-record-rejected",
+      "name": "Record Rejected Input",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        620,
+        80
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.record_rejected_input($1::text, $2::text, $3::text, $4::text[], $5::jsonb);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $('Format Invalid Email Output').item.json.email.source, $('Format Invalid Email Output').item.json.email.message_id, $('Format Invalid Email Output').item.json.email.received_at, $('Format Invalid Email Output').item.json.error_codes, JSON.stringify($('Format Invalid Email Output').item.json.validation.errors) ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "onError": "continueRegularOutput",
+      "retryOnFail": false,
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "phase22-persisted-output",
+      "name": "Format Classification Pending Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        900,
+        -150
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "classification-pending-schema",
+              "name": "schema_version",
+              "value": "={{ $('Format Valid Email Output').item.json.schema_version }}",
+              "type": "string"
+            },
+            {
+              "id": "classification-pending-status",
+              "name": "status",
+              "value": "={{ $json.error ? 'database_failure' : ($json.claim_status === 'already_completed' ? 'duplicate' : ($json.claim_status === 'review' ? 'review' : 'classification_pending')) }}",
+              "type": "string"
+            },
+            {
+              "id": "classification-pending-result",
+              "name": "result",
+              "value": "={{ $json.error ? 'database_failure' : ($json.claim_status === 'already_completed' ? 'duplicate' : ($json.claim_status === 'review' ? 'review' : 'classification_pending')) }}",
+              "type": "string"
+            },
+            {
+              "id": "classification-pending-route",
+              "name": "route",
+              "value": "classification",
+              "type": "string"
+            },
+            {
+              "id": "classification-pending-email",
+              "name": "email",
+              "value": "={{ $('Format Valid Email Output').item.json.email }}",
+              "type": "object"
+            },
+            {
+              "id": "classification-pending-validation",
+              "name": "validation",
+              "value": "={{ $('Format Valid Email Output').item.json.validation }}",
+              "type": "object"
+            },
+            {
+              "id": "classification-pending-errors",
+              "name": "error_codes",
+              "value": "={{ $json.error ? ['CLASSIFICATION_CLAIM_DATABASE_FAILURE'] : ($json.claim_status === 'review' ? ['CLASSIFICATION_REVIEW_REQUIRED'] : []) }}",
+              "type": "array"
+            },
+            {
+              "id": "classification-pending-persistence",
+              "name": "intake_persistence",
+              "value": "={{ $('Persist Valid Email').item.json }}",
+              "type": "object"
+            },
+            {
+              "id": "classification-pending-claim",
+              "name": "classification_claim",
+              "value": "={{ $json }}",
+              "type": "object"
+            },
+            {
+              "id": "classification-pending-db-error",
+              "name": "database_error",
+              "value": "={{ $json.error ? (typeof $json.error === 'string' ? $json.error : ($json.error?.description || $json.error?.message || 'Classification claim failed.')) : '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {
+          "dotNotation": true,
+          "ignoreConversionErrors": false
+        }
+      }
+    },
+    {
+      "id": "phase22-rejected-output",
+      "name": "Format Rejected Email Result",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        900,
+        80
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "rejected-schema-version",
+              "name": "schema_version",
+              "value": "={{ $('Format Invalid Email Output').item.json.schema_version }}",
+              "type": "string"
+            },
+            {
+              "id": "rejected-status",
+              "name": "status",
+              "value": "={{ $json.error ? 'database_failure' : 'rejected' }}",
+              "type": "string"
+            },
+            {
+              "id": "rejected-result",
+              "name": "result",
+              "value": "={{ $json.error ? 'database_failure' : 'rejected' }}",
+              "type": "string"
+            },
+            {
+              "id": "rejected-route",
+              "name": "route",
+              "value": "={{ $json.error ? 'database_failure' : 'rejected' }}",
+              "type": "string"
+            },
+            {
+              "id": "rejected-email",
+              "name": "email",
+              "value": "={{ $('Format Invalid Email Output').item.json.email }}",
+              "type": "object"
+            },
+            {
+              "id": "rejected-validation",
+              "name": "validation",
+              "value": "={{ $('Format Invalid Email Output').item.json.validation }}",
+              "type": "object"
+            },
+            {
+              "id": "rejected-error-codes",
+              "name": "error_codes",
+              "value": "={{ $json.error ? ['DATABASE_WRITE_FAILED'] : $('Format Invalid Email Output').item.json.error_codes }}",
+              "type": "array"
+            },
+            {
+              "id": "rejected-persistence",
+              "name": "persistence",
+              "value": "={{ $json.error ? { processing_status: 'database_failure', success: false } : $json }}",
+              "type": "object"
+            },
+            {
+              "id": "rejected-database-error",
+              "name": "database_error",
+              "value": "={{ $json.error ? (typeof $json.error === 'string' ? $json.error : ($json.error?.description || $json.error?.message || 'PostgreSQL persistence operation failed.')) : '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {
+          "dotNotation": true,
+          "ignoreConversionErrors": false
+        }
+      }
+    },
+    {
+      "id": "phase22-notes",
+      "name": "Phase 2.2 Persistence Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        540,
+        -430
+      ],
+      "parameters": {
+        "content": "## Phase 2.2 — Persistence, Idempotency & Audit\\n\\nValid emails call a transactional PostgreSQL function with parameterized values. The unique (source, message_id) boundary returns accepted or duplicate atomically.\\n\\nInvalid emails are recorded with structured error codes/details. PostgreSQL failures route to database_failure and never report success.",
+        "width": 520,
+        "height": 280,
+        "color": 6
+      }
+    },
+    {
+      "id": "phase23-claim-classification",
+      "name": "Claim Email Classification",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.8,
+      "position": [
+        900,
+        -150
+      ],
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT * FROM nexus_ops.claim_email_classification($1::bigint, $2::text, $3::text, $4::text, $5::integer);",
+        "options": {
+          "queryBatching": "single",
+          "queryReplacement": "={{ [ $('Persist Valid Email').item.json.incoming_email_id, 'qwen3:8b', 'sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41', 'phase-2.3b-v1', 3 ] }}",
+          "treatQueryParametersInSingleQuotesAsText": false,
+          "replaceEmptyStrings": false
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "URw4V80fVWyr4y6e",
+          "name": "NEXUS OPS PostgreSQL"
+        }
+      }
+    },
+    {
+      "id": "phase23-route-classification-claim",
+      "name": "Route Classification Claim",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1160,
+        -150
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "phase23-claim-status",
+              "leftValue": "={{ $json.claim_status }}",
+              "rightValue": "claimed",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      }
+    },
+    {
+      "id": "phase23-run-classification",
+      "name": "Run Email Classification",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        1420,
+        -260
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "d985mCyNw8uhthna"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "attempt_id": "={{ Number($('Claim Email Classification').item.json.attempt_id) }}",
+            "incoming_email_id": "={{ Number($('Persist Valid Email').item.json.incoming_email_id) }}",
+            "source": "={{ $('Format Valid Email Output').item.json.email.source }}",
+            "message_id": "={{ $('Format Valid Email Output').item.json.email.message_id }}",
+            "sender": "={{ $('Format Valid Email Output').item.json.email.sender }}",
+            "subject": "={{ $('Format Valid Email Output').item.json.email.subject }}",
+            "body": "={{ $('Format Valid Email Output').item.json.email.body }}",
+            "has_attachments": "={{ $('Format Valid Email Output').item.json.email.has_attachments }}",
+            "received_at": "={{ $('Format Valid Email Output').item.json.email.received_at }}",
+            "model_name": "qwen3:8b",
+            "model_digest": "sha256:500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+            "prompt_version": "phase-2.3b-v1"
+          },
+          "schema": [
+            {
+              "id": "attempt_id",
+              "displayName": "attempt_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "incoming_email_id",
+              "displayName": "incoming_email_id",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "sender",
+              "displayName": "sender",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "subject",
+              "displayName": "subject",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "body",
+              "displayName": "body",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "has_attachments",
+              "displayName": "has_attachments",
+              "required": true,
+              "type": "boolean"
+            },
+            {
+              "id": "received_at",
+              "displayName": "received_at",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "model_name",
+              "displayName": "model_name",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "model_digest",
+              "displayName": "model_digest",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "id": "prompt_version",
+              "displayName": "prompt_version",
+              "required": true,
+              "type": "string"
+            }
+          ]
+        },
+        "mode": "once",
+        "options": {
+          "waitForSubWorkflow": true
+        },
+        "operation": "call_workflow"
+      }
+    },
+    {
+      "id": "phase23-format-classified",
+      "name": "Format Classified Email Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1700,
+        -260
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "const intake = $('Format Valid Email Output').item.json || {};\nconst persistence = $('Persist Valid Email').item.json || {};\nconst classification = $json || {};\nreturn { json: { schema_version: '2.3b', status: classification.result || 'review', result: classification.result || 'review', route: 'classification', email: intake.email, validation: intake.validation, error_codes: classification.error_codes || [], intake_persistence: persistence, classification_status: classification.classification_status || classification.result || 'review', classification: classification.classification || null, persistence: classification.persistence || null, error_code: classification.error_code || null, error_description: classification.error_description || null, model: classification.model || null } };"
+      }
+    }
+  ],
+  "nodeGroups": [
+    {
+      "id": "phase21-input-validation",
+      "name": "Input & Normalization",
+      "nodeNames": [
+        "Generate Sample Email",
+        "Normalize & Validate Email"
+      ],
+      "description": "Preserves the synthetic email input and performs deterministic normalization plus validation."
+    },
+    {
+      "id": "phase22-decision",
+      "name": "Validation Decision",
+      "nodeNames": [
+        "Route Valid vs Invalid Email"
+      ],
+      "description": "Routes normalized items to valid persistence or rejected-input logging."
+    },
+    {
+      "id": "phase22-rejected-persistence",
+      "name": "Rejected Persistence",
+      "nodeNames": [
+        "Format Invalid Email Output",
+        "Record Rejected Input",
+        "Format Rejected Email Result"
+      ],
+      "description": "Logs validation failures and emits rejected or database_failure outcomes."
+    },
+    {
+      "id": "phase22-notes",
+      "name": "Phase 2.2 Notes",
+      "nodeNames": [
+        "Phase 2.2 Persistence Notes"
+      ],
+      "description": "Documents persistence, idempotency, audit events, and database failure semantics."
+    },
+    {
+      "id": "6734d9c9-c055-4097-bea6-b6c4f71d89cd",
+      "name": "Classification Claim",
+      "nodeNames": [
+        "Claim Email Classification",
+        "Route Classification Claim"
+      ],
+      "description": "Claims one recoverable classification attempt with row locking and bounded retry state."
+    },
+    {
+      "id": "469c1ff2-2dc8-40de-9ff0-2b31c4cf3524",
+      "name": "Classification Execution",
+      "nodeNames": [
+        "Run Email Classification",
+        "Format Classified Email Result"
+      ],
+      "description": "Runs the reusable private Ollama classifier and returns explicit classification outcomes."
+    },
+    {
+      "id": "f16f1ae0-fc70-4916-b3d1-f4894512b6fd",
+      "name": "Valid Persistence",
+      "nodeNames": [
+        "Format Valid Email Output",
+        "Persist Valid Email"
+      ],
+      "description": "Persists valid normalized emails transactionally before classification."
+    },
+    {
+      "id": "1fd077a2-25fb-4a15-aa25-dd2380e3786d",
+      "name": "Classification Pending",
+      "nodeNames": [
+        "Format Classification Pending Result"
+      ],
+      "description": "Returns duplicate, pending, review, or database failure states without claiming classification success."
+    }
+  ],
+  "activeVersion": null,
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}
