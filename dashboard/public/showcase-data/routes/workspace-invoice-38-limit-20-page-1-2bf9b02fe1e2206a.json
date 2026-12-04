@@ -1,0 +1,100 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {},
+        "event_id": 9000000000038,
+        "occurred_at": "2026-12-04T15:35:18.282342+00:00",
+        "section": "invoice_audit",
+        "status": "validated",
+        "title": "invoice_processed"
+      },
+      {
+        "attributes": {
+          "latency_ms": 5,
+          "method": "pdf_text"
+        },
+        "event_id": 6000000000041,
+        "occurred_at": "2026-12-04T15:35:18.282342+00:00",
+        "section": "document_processing",
+        "status": "validated",
+        "title": "Extraction attempt"
+      },
+      {
+        "attributes": {
+          "currency": "USD",
+          "discount": "0.0000",
+          "line": 2,
+          "line_total": "100.0000",
+          "quantity": "5.000000",
+          "tax": "0.0000",
+          "unit_price": "20.000000"
+        },
+        "event_id": 5000000000042,
+        "occurred_at": "2026-12-04T15:35:18.282342+00:00",
+        "section": "line_items",
+        "status": "recorded",
+        "title": "Line 2"
+      },
+      {
+        "attributes": {
+          "currency": "USD",
+          "discount": "0.0000",
+          "line": 1,
+          "line_total": "125.0000",
+          "quantity": "10.000000",
+          "tax": "0.0000",
+          "unit_price": "12.500000"
+        },
+        "event_id": 5000000000041,
+        "occurred_at": "2026-12-04T15:35:18.282342+00:00",
+        "section": "line_items",
+        "status": "recorded",
+        "title": "Line 1"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "amount": "265.5000",
+      "approval_state": "not_required",
+      "currency": "USD",
+      "discount": "0.0000",
+      "document": 38,
+      "document_status": "validated",
+      "due_date": "2026-12-10",
+      "extraction_method": "pdf_text",
+      "integrity": "valid",
+      "invoice_date": "2026-11-10",
+      "invoice_number": "INV-9C-EXACT-538a0650",
+      "processing": "validated",
+      "subtotal": "225.0000",
+      "supplier": "Cedar Ridge Parts",
+      "tax": "40.5000",
+      "validation": "valid"
+    },
+    "occurred_at": "2026-12-04T15:35:18.282342+00:00",
+    "origin": "unattributed",
+    "record_id": 38,
+    "resource": "invoice",
+    "status": "not_reconciled",
+    "title": "Invoice #38"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "document_processing"
+    },
+    {
+      "count": 1,
+      "section": "invoice_audit"
+    },
+    {
+      "count": 2,
+      "section": "line_items"
+    }
+  ]
+}

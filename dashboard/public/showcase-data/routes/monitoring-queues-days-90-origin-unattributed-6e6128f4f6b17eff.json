@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "count": 9,
+      "eligibility": "unattributed",
+      "exhausted": 0,
+      "expired_leases": 0,
+      "oldest_age_seconds": 18215,
+      "oldest_at": "2026-12-04T15:00:42.685313+00:00",
+      "queue": "crm"
+    }
+  ],
+  "observed_at": "2026-12-04T20:04:17.870735+00:00"
+}

@@ -1,0 +1,211 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "attributes": {
+        "email": 116,
+        "entity": "sales_lead",
+        "expires_at": "2026-12-04T16:36:20.564902+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:36:20.564902+00:00",
+      "origin": "synthetic",
+      "record_id": 31,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #31"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:32:34.470368+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T15:32:39.984037+00:00"
+      },
+      "occurred_at": "2026-12-04T15:32:34.461516+00:00",
+      "origin": "unattributed",
+      "record_id": 30,
+      "resource": "approval",
+      "status": "approved",
+      "title": "Approval #30"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:32:26.280325+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:32:26.271565+00:00",
+      "origin": "unattributed",
+      "record_id": 29,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #29"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:32:18.02227+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T15:32:24.009572+00:00"
+      },
+      "occurred_at": "2026-12-04T15:32:18.013029+00:00",
+      "origin": "unattributed",
+      "record_id": 28,
+      "resource": "approval",
+      "status": "rejected",
+      "title": "Approval #28"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:32:09.715715+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T15:32:15.834476+00:00"
+      },
+      "occurred_at": "2026-12-04T15:32:09.705060+00:00",
+      "origin": "unattributed",
+      "record_id": 27,
+      "resource": "approval",
+      "status": "approved",
+      "title": "Approval #27"
+    },
+    {
+      "attributes": {
+        "email": 98,
+        "entity": "human_review",
+        "expires_at": "2026-12-04T16:29:58.983448+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:29:58.983448+00:00",
+      "origin": "synthetic",
+      "record_id": 26,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #26"
+    },
+    {
+      "attributes": {
+        "email": 95,
+        "entity": "sales_lead",
+        "expires_at": "2026-12-04T16:29:24.108331+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:29:24.108331+00:00",
+      "origin": "synthetic",
+      "record_id": 25,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #25"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:28:22.626788+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T15:28:22.821851+00:00"
+      },
+      "occurred_at": "2026-12-04T15:28:22.617388+00:00",
+      "origin": "unattributed",
+      "record_id": 24,
+      "resource": "approval",
+      "status": "approved",
+      "title": "Approval #24"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:27:29.990343+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:27:29.980959+00:00",
+      "origin": "unattributed",
+      "record_id": 23,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #23"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:26:19.88743+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:26:19.879630+00:00",
+      "origin": "unattributed",
+      "record_id": 22,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #22"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:26:11.479235+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:26:11.471892+00:00",
+      "origin": "unattributed",
+      "record_id": 21,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #21"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:26:03.512551+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:26:03.504979+00:00",
+      "origin": "unattributed",
+      "record_id": 20,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #20"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:25:54.930776+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:25:54.919906+00:00",
+      "origin": "unattributed",
+      "record_id": 19,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #19"
+    },
+    {
+      "attributes": {
+        "email": 75,
+        "entity": "human_review",
+        "expires_at": "2026-12-04T16:23:39.577975+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:23:39.577975+00:00",
+      "origin": "synthetic",
+      "record_id": 18,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #18"
+    },
+    {
+      "attributes": {
+        "email": 72,
+        "entity": "sales_lead",
+        "expires_at": "2026-12-04T16:23:00.406975+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:23:00.406975+00:00",
+      "origin": "synthetic",
+      "record_id": 17,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #17"
+    }
+  ],
+  "limit": 15,
+  "page": 2
+}

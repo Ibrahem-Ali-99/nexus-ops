@@ -1,0 +1,213 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T19:29:53.848557+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T18:29:53.845492+00:00",
+      "origin": "unattributed",
+      "record_id": 58,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #58"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T19:29:53.847861+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T18:29:54.494912+00:00"
+      },
+      "occurred_at": "2026-12-04T18:29:53.845492+00:00",
+      "origin": "unattributed",
+      "record_id": 57,
+      "resource": "approval",
+      "status": "rejected",
+      "title": "Approval #57"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:57:24.628637+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T16:57:24.622933+00:00",
+      "origin": "unattributed",
+      "record_id": 44,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #44"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:57:24.626791+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T16:57:25.204803+00:00"
+      },
+      "occurred_at": "2026-12-04T16:57:24.622933+00:00",
+      "origin": "unattributed",
+      "record_id": 43,
+      "resource": "approval",
+      "status": "rejected",
+      "title": "Approval #43"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:45:20.524458+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T15:45:26.367674+00:00"
+      },
+      "occurred_at": "2026-12-04T15:45:20.516343+00:00",
+      "origin": "unattributed",
+      "record_id": 42,
+      "resource": "approval",
+      "status": "approved",
+      "title": "Approval #42"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:45:12.738052+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:45:12.729056+00:00",
+      "origin": "unattributed",
+      "record_id": 41,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #41"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:45:05.065467+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T15:45:10.600072+00:00"
+      },
+      "occurred_at": "2026-12-04T15:45:05.057711+00:00",
+      "origin": "unattributed",
+      "record_id": 40,
+      "resource": "approval",
+      "status": "rejected",
+      "title": "Approval #40"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:44:57.128497+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T15:45:02.829646+00:00"
+      },
+      "occurred_at": "2026-12-04T15:44:57.118405+00:00",
+      "origin": "unattributed",
+      "record_id": 39,
+      "resource": "approval",
+      "status": "approved",
+      "title": "Approval #39"
+    },
+    {
+      "attributes": {
+        "email": 140,
+        "entity": "human_review",
+        "expires_at": "2026-12-04T16:42:52.120216+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:42:52.120216+00:00",
+      "origin": "synthetic",
+      "record_id": 38,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #38"
+    },
+    {
+      "attributes": {
+        "email": 137,
+        "entity": "sales_lead",
+        "expires_at": "2026-12-04T16:42:19.273288+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:42:19.273288+00:00",
+      "origin": "synthetic",
+      "record_id": 37,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #37"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:39:27.292541+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T15:39:32.945438+00:00"
+      },
+      "occurred_at": "2026-12-04T15:39:27.284000+00:00",
+      "origin": "unattributed",
+      "record_id": 36,
+      "resource": "approval",
+      "status": "approved",
+      "title": "Approval #36"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:39:19.356554+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:39:19.348530+00:00",
+      "origin": "unattributed",
+      "record_id": 35,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #35"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:39:11.201017+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T15:39:17.140277+00:00"
+      },
+      "occurred_at": "2026-12-04T15:39:11.193600+00:00",
+      "origin": "unattributed",
+      "record_id": 34,
+      "resource": "approval",
+      "status": "rejected",
+      "title": "Approval #34"
+    },
+    {
+      "attributes": {
+        "entity": "operations_task",
+        "expires_at": "2026-12-04T17:39:02.505877+00:00",
+        "requested_action": "approve",
+        "responded_at": "2026-12-04T15:39:09.002152+00:00"
+      },
+      "occurred_at": "2026-12-04T15:39:02.494471+00:00",
+      "origin": "unattributed",
+      "record_id": 33,
+      "resource": "approval",
+      "status": "approved",
+      "title": "Approval #33"
+    },
+    {
+      "attributes": {
+        "email": 119,
+        "entity": "human_review",
+        "expires_at": "2026-12-04T16:36:55.132+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:36:55.132000+00:00",
+      "origin": "synthetic",
+      "record_id": 32,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #32"
+    }
+  ],
+  "limit": 15,
+  "page": 1
+}

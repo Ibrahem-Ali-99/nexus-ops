@@ -1,0 +1,41 @@
+{
+  "items": [
+    {
+      "count": 17,
+      "eligibility": "isolated_synthetic",
+      "exhausted": 0,
+      "expired_leases": 0,
+      "oldest_age_seconds": 18191,
+      "oldest_at": "2026-12-04T15:00:42.685313+00:00",
+      "queue": "crm"
+    },
+    {
+      "count": 9,
+      "eligibility": "unattributed",
+      "exhausted": 0,
+      "expired_leases": 0,
+      "oldest_age_seconds": 18191,
+      "oldest_at": "2026-12-04T15:00:42.685313+00:00",
+      "queue": "crm"
+    },
+    {
+      "count": 8,
+      "eligibility": "isolated_synthetic",
+      "exhausted": 0,
+      "expired_leases": 0,
+      "oldest_age_seconds": 16853,
+      "oldest_at": "2026-12-04T15:23:00.406975+00:00",
+      "queue": "notification"
+    },
+    {
+      "count": 37,
+      "eligibility": "isolated_synthetic",
+      "exhausted": 0,
+      "expired_leases": 37,
+      "oldest_age_seconds": 18586,
+      "oldest_at": "2026-12-04T14:54:07.107293+00:00",
+      "queue": "routing"
+    }
+  ],
+  "observed_at": "2026-12-04T20:03:53.611856+00:00"
+}

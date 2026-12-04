@@ -1,0 +1,260 @@
+{
+  "deadlines": [
+    {
+      "due_at": "2026-12-07T11:00:00+00:00",
+      "milestone": "first_response",
+      "origin": "synthetic",
+      "overdue": false,
+      "priority": "normal",
+      "record_id": 1,
+      "status": "open"
+    },
+    {
+      "due_at": "2026-12-07T11:00:00+00:00",
+      "milestone": "first_response",
+      "origin": "synthetic",
+      "overdue": false,
+      "priority": "normal",
+      "record_id": 3,
+      "status": "open"
+    },
+    {
+      "due_at": "2026-12-07T11:00:00+00:00",
+      "milestone": "first_response",
+      "origin": "synthetic",
+      "overdue": false,
+      "priority": "normal",
+      "record_id": 4,
+      "status": "open"
+    },
+    {
+      "due_at": "2026-12-07T11:00:00+00:00",
+      "milestone": "first_response",
+      "origin": "synthetic",
+      "overdue": false,
+      "priority": "normal",
+      "record_id": 5,
+      "status": "open"
+    },
+    {
+      "due_at": "2026-12-07T11:00:00+00:00",
+      "milestone": "first_response",
+      "origin": "synthetic",
+      "overdue": false,
+      "priority": "normal",
+      "record_id": 6,
+      "status": "open"
+    },
+    {
+      "due_at": "2026-12-07T11:00:00+00:00",
+      "milestone": "first_response",
+      "origin": "synthetic",
+      "overdue": false,
+      "priority": "high",
+      "record_id": 7,
+      "status": "open"
+    },
+    {
+      "due_at": "2026-12-07T11:00:00+00:00",
+      "milestone": "first_response",
+      "origin": "synthetic",
+      "overdue": false,
+      "priority": "normal",
+      "record_id": 8,
+      "status": "open"
+    },
+    {
+      "due_at": "2026-12-07T11:00:00+00:00",
+      "milestone": "first_response",
+      "origin": "synthetic",
+      "overdue": false,
+      "priority": "normal",
+      "record_id": 9,
+      "status": "open"
+    }
+  ],
+  "delivery": [
+    {
+      "count": 8,
+      "state": "isolated"
+    }
+  ],
+  "groups": [
+    {
+      "count": 26,
+      "metric": "approvals",
+      "origin": "unattributed",
+      "status": "expired"
+    },
+    {
+      "count": 8,
+      "metric": "approvals",
+      "origin": "synthetic",
+      "status": "expired"
+    },
+    {
+      "count": 7,
+      "metric": "approvals",
+      "origin": "unattributed",
+      "status": "approved"
+    },
+    {
+      "count": 5,
+      "metric": "approvals",
+      "origin": "unattributed",
+      "status": "rejected"
+    },
+    {
+      "count": 34,
+      "metric": "classification",
+      "origin": "synthetic",
+      "status": "operations"
+    },
+    {
+      "count": 28,
+      "metric": "classification",
+      "origin": "synthetic",
+      "status": "sales"
+    },
+    {
+      "count": 19,
+      "metric": "classification",
+      "origin": "synthetic",
+      "status": "support"
+    },
+    {
+      "count": 4,
+      "metric": "classification",
+      "origin": "synthetic",
+      "status": "other"
+    },
+    {
+      "count": 11,
+      "metric": "crm",
+      "origin": "synthetic",
+      "status": "pending"
+    },
+    {
+      "count": 9,
+      "metric": "crm",
+      "origin": "unattributed",
+      "status": "pending"
+    },
+    {
+      "count": 6,
+      "metric": "crm",
+      "origin": "synthetic",
+      "status": "retryable_failure"
+    },
+    {
+      "count": 121,
+      "metric": "email",
+      "origin": "synthetic",
+      "status": "received"
+    },
+    {
+      "count": 22,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "not_reconciled"
+    },
+    {
+      "count": 7,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "missing_purchase_order"
+    },
+    {
+      "count": 4,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "human_review_required"
+    },
+    {
+      "count": 4,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "missing_goods_receipt"
+    },
+    {
+      "count": 4,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "price_mismatch"
+    },
+    {
+      "count": 2,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "matched"
+    },
+    {
+      "count": 2,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "quantity_mismatch"
+    },
+    {
+      "count": 8,
+      "metric": "notifications",
+      "origin": "synthetic",
+      "status": "pending"
+    },
+    {
+      "count": 48,
+      "metric": "routing",
+      "origin": "synthetic",
+      "status": "succeeded"
+    },
+    {
+      "count": 37,
+      "metric": "routing",
+      "origin": "synthetic",
+      "status": "processing"
+    },
+    {
+      "count": 16,
+      "metric": "sales",
+      "origin": "synthetic",
+      "status": "review"
+    },
+    {
+      "count": 7,
+      "metric": "sales",
+      "origin": "synthetic",
+      "status": "qualified"
+    },
+    {
+      "count": 19,
+      "metric": "support",
+      "origin": "synthetic",
+      "status": "open"
+    },
+    {
+      "count": 14,
+      "metric": "support_priority",
+      "origin": "synthetic",
+      "status": "normal"
+    },
+    {
+      "count": 5,
+      "metric": "support_priority",
+      "origin": "synthetic",
+      "status": "high"
+    }
+  ],
+  "overdue": {
+    "milestones": 0,
+    "tickets": 0
+  },
+  "snapshot": {
+    "latest_at": "2026-12-04T18:29:53.845492+00:00",
+    "refreshed_at": "2026-12-04T20:03:51.323464+00:00"
+  },
+  "trend": [
+    {
+      "count": 121,
+      "day": "2026-12-04"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "kind": "phase_9e_release_candidate",
-  "created_at": "2026-12-04T18:33:03.468953+00:00",
-  "source_commit": "b6b39bf4218dfc1bfa626aab4b28e0e4a2fb9e52",
+  "created_at": "2026-12-04T20:07:44.542653+00:00",
+  "source_commit": "bbc693c24c34bc6f6e129d1f8fa908a059a6ea2a",
   "output": "release/phase-9d-candidate",
-  "file_count": 640,
+  "file_count": 1169,
   "personal_mail_remaining_in_candidate": [],
   "publication_pushed": false,
   "github_hosted_verification_passed": false,
@@ -43,7 +43,7 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "698e1824f0e336d11f73c22e8f4d55f36746acfd5dba1c7d266e4eab3c038494",
+      "sha256": "b760fab4ec93a530504423c4aa717bdd9a340deba93cbf216a75cb70aaa44ea2",
       "personal_mail_hits": 0
     },
     {
@@ -63,7 +63,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "9bcd84e3d02367790a8dd1973f06118d1caf99d1a379f9affaacad67db3eda6d",
+      "sha256": "78d2891a6cec8fac5d65f0e5dda1bb093e18603288877b2dc3846074f4ff3a0e",
       "personal_mail_hits": 0
     },
     {
@@ -112,6 +112,11 @@
       "personal_mail_hits": 0
     },
     {
+      "path": "dashboard/.env.showcase",
+      "sha256": "f338f7a55c3370f4fe3b98684a3c13f9fadb78198eb4333458e9414087de6282",
+      "personal_mail_hits": 0
+    },
+    {
       "path": "dashboard/Dockerfile",
       "sha256": "dbba858667b23ef747f1c03c107f6be877a5754b6fb0a87247f9e9426728d211",
       "personal_mail_hits": 0
@@ -133,7 +138,2537 @@
     },
     {
       "path": "dashboard/package.json",
-      "sha256": "ca90c0c6cf91e358c6d9790adb9739af7c352fa64979acdb760e0704566561d7",
+      "sha256": "3bd5cee6cdc206f87e1c08bd7c442eb8534b1866c7500e4bf09c32147160f07f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/_headers",
+      "sha256": "4ddf6ff31c310fff36f5ee0087ccd1f3703a6660d72155fc33a16d11c0bcc3ab",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/_redirects",
+      "sha256": "66584af744075248a042165adbdbd6a0551fa708a85650ea1e3e777eee17080c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/manifest.json",
+      "sha256": "9362f34ff5cf3a5cfca944911fb0752afff4809bd167f5f33ed68bec3b0eafc9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/meta.json",
+      "sha256": "5c05f6cc1a3872af62cb96562b754c9f4fcf212a8a3fc07e94c31dcfa173ba92",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-crm-27-76f91a28dc9ae77d.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-crm-29-2dc3ccffafddfaa3.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-crm-30-fa0542ee05a86615.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-crm-31-8251be5c6c06e987.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-crm-33-cd52db2ea8524274.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-crm-34-ed5b6241061cd099.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-human-review-2-55b9dad7e83d449e.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-human-review-3-d4d504ec77d5598e.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-human-review-4-f024cdabfd02d537.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-routing-134-6347bc68a15e402c.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-routing-136-f7d3381c4e5d62ee.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-routing-143-541ab5722a853c05.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-routing-144-42a0a88efb7145d7.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-routing-145-ab46767ed6601884.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-routing-146-3ce132985d73221e.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-ticket-13-99d36ab91722b863.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-ticket-14-5bcf569ab80f36a8.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-ticket-15-f406662429cfa7f5.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-ticket-16-2ecedfef4ea6d981.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-ticket-17-17679167546e1542.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-ticket-18-da5a01323e42e4a7.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-ticket-19-6be5f0f6692e22b3.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/actions-ticket-20-7c4d3172aa7b79b7.json",
+      "sha256": "7c910a80a19f5551d9b6ef78961ca659319d377294a9301aff13b2f8e48eb137",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-0-limit-10-origin-all-bd2bc8e07f265e1e.json",
+      "sha256": "28c9c3f99d0a53c02544ad37a356f760ad036ffa78bf047af9fc3069b15b34bd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-0-limit-10-origin-historical-71e52d4272390a29.json",
+      "sha256": "f917378c323e7d76b0208160acacd5aa6b3bfeddf82eeb3ae0d64bfc182827b2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-0-limit-10-origin-live-2d23e0a11c11f3c9.json",
+      "sha256": "f917378c323e7d76b0208160acacd5aa6b3bfeddf82eeb3ae0d64bfc182827b2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-0-limit-10-origin-synthetic-b1bf72f0ce50f1f3.json",
+      "sha256": "32c125cf3465e51553d9bb5dc37a26c33099c66f3c89331ea2527d97ae083118",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-0-limit-10-origin-unattributed-88eeed095042ae80.json",
+      "sha256": "7bcaac73240abd36387ff9bebaac22d9b06f299d1158dbc28ac30d88bc067d58",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-0-limit-6-origin-all-200b0c67cd7d1f99.json",
+      "sha256": "f91dd4479d7ffbbd23ad61bf0061f188453940143df4de7b3857db306a9e408c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-0-limit-6-origin-historical-2822addf90dc06ae.json",
+      "sha256": "c18fd403769d2d6e5d51736967804e52a6faaa8b14d6aa2d6788954b9fc8acae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-0-limit-6-origin-live-2dd52e10e49e8838.json",
+      "sha256": "c18fd403769d2d6e5d51736967804e52a6faaa8b14d6aa2d6788954b9fc8acae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-0-limit-6-origin-synthetic-9e5cbe6e0eaa0023.json",
+      "sha256": "a3de74bce4e489b01ae894649ba8999483e39279ab02f997a9a5e3f5f708372f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-0-limit-6-origin-unattributed-d6e0c75028d091e0.json",
+      "sha256": "c91c32eee8144c7541e7f38137f72662827495120eb2d7a9c3d51226f967eac2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-30-limit-10-origin-all-51d7149e27fd837c.json",
+      "sha256": "28c9c3f99d0a53c02544ad37a356f760ad036ffa78bf047af9fc3069b15b34bd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-30-limit-10-origin-historical-900b7e3bb6e02666.json",
+      "sha256": "f917378c323e7d76b0208160acacd5aa6b3bfeddf82eeb3ae0d64bfc182827b2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-30-limit-10-origin-live-c1eaa47109b3204a.json",
+      "sha256": "f917378c323e7d76b0208160acacd5aa6b3bfeddf82eeb3ae0d64bfc182827b2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-30-limit-10-origin-synthetic-de86fc6ef6264017.json",
+      "sha256": "32c125cf3465e51553d9bb5dc37a26c33099c66f3c89331ea2527d97ae083118",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-30-limit-10-origin-unattributed-c483eb92663603ed.json",
+      "sha256": "7bcaac73240abd36387ff9bebaac22d9b06f299d1158dbc28ac30d88bc067d58",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-30-limit-6-origin-all-5ccd7ef092428e2f.json",
+      "sha256": "f91dd4479d7ffbbd23ad61bf0061f188453940143df4de7b3857db306a9e408c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-30-limit-6-origin-historical-1efb7677e8d25bf1.json",
+      "sha256": "c18fd403769d2d6e5d51736967804e52a6faaa8b14d6aa2d6788954b9fc8acae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-30-limit-6-origin-live-0ee7d062e3250b26.json",
+      "sha256": "c18fd403769d2d6e5d51736967804e52a6faaa8b14d6aa2d6788954b9fc8acae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-30-limit-6-origin-synthetic-bf2417813c592087.json",
+      "sha256": "a3de74bce4e489b01ae894649ba8999483e39279ab02f997a9a5e3f5f708372f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-30-limit-6-origin-unattributed-7584a7c76d204e56.json",
+      "sha256": "c91c32eee8144c7541e7f38137f72662827495120eb2d7a9c3d51226f967eac2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-7-limit-10-origin-all-10e24cdaf1878683.json",
+      "sha256": "28c9c3f99d0a53c02544ad37a356f760ad036ffa78bf047af9fc3069b15b34bd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-7-limit-10-origin-historical-df5419ba7b31d477.json",
+      "sha256": "f917378c323e7d76b0208160acacd5aa6b3bfeddf82eeb3ae0d64bfc182827b2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-7-limit-10-origin-live-64bf089621f77984.json",
+      "sha256": "f917378c323e7d76b0208160acacd5aa6b3bfeddf82eeb3ae0d64bfc182827b2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-7-limit-10-origin-synthetic-9027a52624540fb3.json",
+      "sha256": "32c125cf3465e51553d9bb5dc37a26c33099c66f3c89331ea2527d97ae083118",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-7-limit-10-origin-unattributed-5a9c1824caa49d95.json",
+      "sha256": "7bcaac73240abd36387ff9bebaac22d9b06f299d1158dbc28ac30d88bc067d58",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-7-limit-6-origin-all-567401f4fc95bef7.json",
+      "sha256": "f91dd4479d7ffbbd23ad61bf0061f188453940143df4de7b3857db306a9e408c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-7-limit-6-origin-historical-ca8f8eead88b13be.json",
+      "sha256": "c18fd403769d2d6e5d51736967804e52a6faaa8b14d6aa2d6788954b9fc8acae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-7-limit-6-origin-live-cd4ca765f4e36190.json",
+      "sha256": "c18fd403769d2d6e5d51736967804e52a6faaa8b14d6aa2d6788954b9fc8acae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-7-limit-6-origin-synthetic-9c2fab9b1db70aae.json",
+      "sha256": "a3de74bce4e489b01ae894649ba8999483e39279ab02f997a9a5e3f5f708372f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-7-limit-6-origin-unattributed-cbf4fc2278da1b6f.json",
+      "sha256": "c91c32eee8144c7541e7f38137f72662827495120eb2d7a9c3d51226f967eac2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-90-limit-10-origin-all-34ab7900d505ffb9.json",
+      "sha256": "28c9c3f99d0a53c02544ad37a356f760ad036ffa78bf047af9fc3069b15b34bd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-90-limit-10-origin-historical-a12f8866f38a5cd9.json",
+      "sha256": "f917378c323e7d76b0208160acacd5aa6b3bfeddf82eeb3ae0d64bfc182827b2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-90-limit-10-origin-live-f0a9670609d980f4.json",
+      "sha256": "f917378c323e7d76b0208160acacd5aa6b3bfeddf82eeb3ae0d64bfc182827b2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-90-limit-10-origin-synthetic-b5c0eaefaff64147.json",
+      "sha256": "32c125cf3465e51553d9bb5dc37a26c33099c66f3c89331ea2527d97ae083118",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-90-limit-10-origin-unattributed-24410bfd9fdcff1e.json",
+      "sha256": "7bcaac73240abd36387ff9bebaac22d9b06f299d1158dbc28ac30d88bc067d58",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-90-limit-6-origin-all-42c298c76cda1e06.json",
+      "sha256": "f91dd4479d7ffbbd23ad61bf0061f188453940143df4de7b3857db306a9e408c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-90-limit-6-origin-historical-3b30855b6feda632.json",
+      "sha256": "c18fd403769d2d6e5d51736967804e52a6faaa8b14d6aa2d6788954b9fc8acae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-90-limit-6-origin-live-93b9ebf7c2b6e7f9.json",
+      "sha256": "c18fd403769d2d6e5d51736967804e52a6faaa8b14d6aa2d6788954b9fc8acae",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-90-limit-6-origin-synthetic-b7e2c14850015fe1.json",
+      "sha256": "a3de74bce4e489b01ae894649ba8999483e39279ab02f997a9a5e3f5f708372f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/activity-days-90-limit-6-origin-unattributed-d2142c2379c56c83.json",
+      "sha256": "c91c32eee8144c7541e7f38137f72662827495120eb2d7a9c3d51226f967eac2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/health-62484e22a6a5ade1.json",
+      "sha256": "b27b75f3e9a8f903e2b63a8b0030f5fad69456ab9c413dedbd86790eefe43c51",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-0-limit-20-origin-all-f1697be457b60f30.json",
+      "sha256": "3e2bc58842d17a5a6e08ec1dd74e2a1abbc41719b19f4b8199f02079fbf8ca74",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-0-limit-20-origin-historical-e533910c2c165b16.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-0-limit-20-origin-live-b61b12f0543ab786.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-0-limit-20-origin-synthetic-fc0aba79e726e7a7.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-0-limit-20-origin-unattributed-7f27f4bcaf9ffd7e.json",
+      "sha256": "3e2bc58842d17a5a6e08ec1dd74e2a1abbc41719b19f4b8199f02079fbf8ca74",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-30-limit-20-origin-all-2040fb6e8d40820f.json",
+      "sha256": "3e2bc58842d17a5a6e08ec1dd74e2a1abbc41719b19f4b8199f02079fbf8ca74",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-30-limit-20-origin-historical-f00e4f3dae1c58ee.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-30-limit-20-origin-live-8ccaf9d0bd852154.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-30-limit-20-origin-synthetic-23b08d731a57cba9.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-30-limit-20-origin-unattributed-8436275d821e3fff.json",
+      "sha256": "3e2bc58842d17a5a6e08ec1dd74e2a1abbc41719b19f4b8199f02079fbf8ca74",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-7-limit-20-origin-all-629b3ce8a253519a.json",
+      "sha256": "3e2bc58842d17a5a6e08ec1dd74e2a1abbc41719b19f4b8199f02079fbf8ca74",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-7-limit-20-origin-historical-4ca9e6e5caf0810d.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-7-limit-20-origin-live-6e16699f32b1d491.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-7-limit-20-origin-synthetic-aa89efe6128b7b9f.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-7-limit-20-origin-unattributed-8b6ab414d8edb269.json",
+      "sha256": "3e2bc58842d17a5a6e08ec1dd74e2a1abbc41719b19f4b8199f02079fbf8ca74",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-90-limit-20-origin-all-a429ab725c7e61c5.json",
+      "sha256": "3e2bc58842d17a5a6e08ec1dd74e2a1abbc41719b19f4b8199f02079fbf8ca74",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-90-limit-20-origin-historical-cb41cb165e6008b1.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-90-limit-20-origin-live-641e957786a4db4b.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-90-limit-20-origin-synthetic-9d7dd0406c3f3d63.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-executions-days-90-limit-20-origin-unattributed-15f585718c204a88.json",
+      "sha256": "3e2bc58842d17a5a6e08ec1dd74e2a1abbc41719b19f4b8199f02079fbf8ca74",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-0-limit-20-origin-all-3c60c78623e459ab.json",
+      "sha256": "c9642d097a68af373d6c706449bf3a572ce7076d2282907b9146d4490e1a8cdb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-0-limit-20-origin-historical-51c2d875fd7cc461.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-0-limit-20-origin-live-3d68e2c1d6236690.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-0-limit-20-origin-synthetic-28a81a082f19dfa8.json",
+      "sha256": "c9642d097a68af373d6c706449bf3a572ce7076d2282907b9146d4490e1a8cdb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-0-limit-20-origin-unattributed-c9ff511aee0abf2f.json",
+      "sha256": "2a2ff8914d93049ab667e51cd5afbd407cdfa19794f7e85241a98199a2c242da",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-30-limit-20-origin-all-02a77791a1f7f2d8.json",
+      "sha256": "c9642d097a68af373d6c706449bf3a572ce7076d2282907b9146d4490e1a8cdb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-30-limit-20-origin-historical-2ade79aeefda7974.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-30-limit-20-origin-live-37d4e7d3325a9e07.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-30-limit-20-origin-synthetic-fb9f8d7598ce2bfe.json",
+      "sha256": "c9642d097a68af373d6c706449bf3a572ce7076d2282907b9146d4490e1a8cdb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-30-limit-20-origin-unattributed-27c59345064b282e.json",
+      "sha256": "2a2ff8914d93049ab667e51cd5afbd407cdfa19794f7e85241a98199a2c242da",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-7-limit-20-origin-all-ddfe0f06e3380f6b.json",
+      "sha256": "c9642d097a68af373d6c706449bf3a572ce7076d2282907b9146d4490e1a8cdb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-7-limit-20-origin-historical-12378a02bf0ac535.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-7-limit-20-origin-live-1158d9328950304e.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-7-limit-20-origin-synthetic-f849bb93dbe840fe.json",
+      "sha256": "c9642d097a68af373d6c706449bf3a572ce7076d2282907b9146d4490e1a8cdb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-7-limit-20-origin-unattributed-5496cf8df8275fa6.json",
+      "sha256": "2a2ff8914d93049ab667e51cd5afbd407cdfa19794f7e85241a98199a2c242da",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-90-limit-20-origin-all-3bbd09de42c148a5.json",
+      "sha256": "c9642d097a68af373d6c706449bf3a572ce7076d2282907b9146d4490e1a8cdb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-90-limit-20-origin-historical-26d4faf4a3f82ddd.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-90-limit-20-origin-live-8100945126867a2c.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-90-limit-20-origin-synthetic-93c20bbe578b449e.json",
+      "sha256": "c9642d097a68af373d6c706449bf3a572ce7076d2282907b9146d4490e1a8cdb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-failures-days-90-limit-20-origin-unattributed-830ba1a22ff490a5.json",
+      "sha256": "2a2ff8914d93049ab667e51cd5afbd407cdfa19794f7e85241a98199a2c242da",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-incidents-4a6e3aab9f2da514.json",
+      "sha256": "a81208e5f077775c9c792f5c8fc8e2d71d276e7b51b04846af747175326d09b5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-0-origin-all-4e797d92b5f08658.json",
+      "sha256": "113a1c911e2af5661d2c82c1ec74653cb23be8fe8daf740df505173c525e80a8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-0-origin-historical-2dc30a5b0bfb4940.json",
+      "sha256": "f8fe7f4539647d8e24cc41af92505157b80d6f9fa8595221c848182af2e243b8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-0-origin-live-849a8df8c56b4846.json",
+      "sha256": "e8f5cce44e2c697e47a7f196a80e7f907887e5159f7fc9ee3dc4f6e8dfb07b55",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-0-origin-synthetic-e4dcef194c2c9832.json",
+      "sha256": "11cd2b6733a570e0982003233b8e83539fa8931f3c6b4870cdd42f3f96a122ed",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-0-origin-unattributed-47f735be9fa6e509.json",
+      "sha256": "c6d289b1aae2fc86bc4014364180b39c2c9f88e65a838d17f8cb240c0c1993df",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-30-origin-all-0b030b2267fde023.json",
+      "sha256": "05da2109a01e4391dd3ed932ac5bd55e2b19c75bd11d509dbcc8437cfd7bef5d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-30-origin-historical-709351d8736cc71c.json",
+      "sha256": "d609da6c301dc17169694c415d615a808b86d6df7298d23e71c5f5d677d0b490",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-30-origin-live-83345f7044f77007.json",
+      "sha256": "c39eabde0a4b666ffc711f9d6beb9dbf3c098edb2a2c5203f1c5efebc6e908eb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-30-origin-synthetic-44d479541cb6472f.json",
+      "sha256": "89f1ae90f3522dbaa4adffb972e898562a539a42b70fb83626b623695c4add83",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-30-origin-unattributed-21dc26239e778c9c.json",
+      "sha256": "df7aaf9f9162b0fab70f6a6f803688d134a44212b4de8d0dfdda1f1779b32be1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-7-origin-all-80233f5f51af2af1.json",
+      "sha256": "7216fdf936291a65b5a62bd131064d6db0bb35311d032e179309c7b0c2c40089",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-7-origin-historical-3bbbba12cf558278.json",
+      "sha256": "52e729ca11fba754ededb2b1ca20e48585a5a2222984a3e995f23805d480f782",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-7-origin-live-b209654f8a48d1c7.json",
+      "sha256": "e9f6ee09afd91ca6180e9c2831420c6112127abdfd06b7f34c6715074f401580",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-7-origin-synthetic-048b9d2116821a2e.json",
+      "sha256": "b9b48edbde722d1aa5d79a0622c7a41f76b7d0a9fee0fe62763e98a0ee09d22e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-7-origin-unattributed-003047f3d42a91c5.json",
+      "sha256": "80e161c853feb33d354eeaca83dd2c886191f44167e61d35888d6483368ea9ff",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-90-origin-all-36360071a4dafe8d.json",
+      "sha256": "bda17997f47f0cd8619f10d6d5e7e1071f24fc3d552219b44e4f1e413e1b645b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-90-origin-historical-f4b728c8613ba0a2.json",
+      "sha256": "ed129a433d42bc898b5c0e36b3a54b7f4d95cc5239f08604f20b534968870131",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-90-origin-live-723d5f8e1711dba0.json",
+      "sha256": "b6fb6276cbad89a02f59ae08edbfc549ad005b05b9b8973208360db95fb32964",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-90-origin-synthetic-0ed67dd9ae742724.json",
+      "sha256": "7cd53aa785bc7ed1209521467e427719099792b7fd6fc610a46d2e64b225f1bc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-queues-days-90-origin-unattributed-6e6128f4f6b17eff.json",
+      "sha256": "8822c5654b6128a795c7ceff4e1a018919cd8a7fab20890ffd6921b8f7df3be0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-0-origin-all-9474eadae3104e49.json",
+      "sha256": "e8ac2c4a2972a44254c246e10ad24256608bfd10bee8dd68979303be8e25fe3e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-0-origin-historical-212c0a9ff592f63b.json",
+      "sha256": "9e95e4bbbe9f6b201c3e65dcaad15d34530e6658e0a94fbdd42880dc9bb22038",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-0-origin-live-db11bf05d8d56f30.json",
+      "sha256": "9ced1f32b18a179f68bd2b34cef179c58dde84798d022ec22c6fc56efeef4bf2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-0-origin-synthetic-788488c248d0172e.json",
+      "sha256": "2be4371bcfa749e433822cf02b1ac6edef523ab09bf46a11bd6dbeca28082a96",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-0-origin-unattributed-1385cc0b8c235bc4.json",
+      "sha256": "db2bee8e678c0aafc7bcfbe2b7b4b0d3a3c3600e4024a1e746740f80767cd46c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-30-origin-all-d6ce2542bf48dac3.json",
+      "sha256": "901944d63127122fbbd828fdc1407a0d77736ba8c5f85e64d3998b5a72bb903f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-30-origin-historical-8b4300700b1f4e96.json",
+      "sha256": "dc1980d33ba01466f51be3eb4fd272dccca5357bd6359ff37268b02852e89419",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-30-origin-live-50988e177b674ab7.json",
+      "sha256": "40609cd0005b39854af2b40465122e40de3f8f5f8ec0dd307d9157ad9d4dd3bb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-30-origin-synthetic-c5640f14a7f7f8e0.json",
+      "sha256": "7a1bdb786784a6936011d6aacad3e37ebd788285d77ebcae16ea3bc21021d783",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-30-origin-unattributed-268c5e588d2ab82f.json",
+      "sha256": "c3b900b0a86afbd4f78730ece3438105f60d1f92bd648b9aa516becc0036f0a4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-7-origin-all-58875eba08ea3380.json",
+      "sha256": "5e668a6823aef97ccf929fe9bfa3fe3c3aebee7cdfd9f3d9ffae5722190ddddb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-7-origin-historical-f91352ace4cec6a1.json",
+      "sha256": "f52872e2948073e37a99b486ad68717ea922586dd582b2089ee83c18375795f8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-7-origin-live-6009b308ad2660ed.json",
+      "sha256": "a378cdb81aba2fe9e2d4c20c40751c9db797cf05ab3c8f8dac06d9b3ea2193d9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-7-origin-synthetic-02031d483b706966.json",
+      "sha256": "2c9b313266dc03a409ffe028ce28882ebc66d1870cb22307840eceba87fff28c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-7-origin-unattributed-5d0d40cf86351718.json",
+      "sha256": "e479153e43fdb0440562a20293dd179631c2aee97e9d0f1b2bc5896f16430508",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-90-origin-all-656c86366f739b27.json",
+      "sha256": "1fb9f0c6345ea34792a303d32bfad80118f5fe2f9e616771eadccc85c8ab9533",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-90-origin-historical-bc6e32470564666e.json",
+      "sha256": "e5728b58834ae9f4478edcc5ce6b65772b2601143b64d9a9addf7ea7175cc956",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-90-origin-live-aae1cb8e4fd9d951.json",
+      "sha256": "6dd57b207aaac76da26d0d96c275d0a03fcb9c39e54dd8387636328c0ace3923",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-90-origin-synthetic-97a948f1b5d4d478.json",
+      "sha256": "a8ada3b1a3adc3088320f3781c2c3065731c54d1d25541e30380d4e0e05295b0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-summary-days-90-origin-unattributed-435d7469e47898a0.json",
+      "sha256": "075c03aaadb89f2b4278e67066cd2505d0eea5c6a8644dfada98f5f667e60f45",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-0-limit-20-origin-all-de2c690114663d17.json",
+      "sha256": "a480d22b7d67a98aa9a68549ae94f503fe4ccce283df37e409e38161c24d569f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-0-limit-20-origin-historical-9fb114ca0d1e008d.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-0-limit-20-origin-live-a958ec2eda0cd136.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-0-limit-20-origin-synthetic-5c4de4008ae054fc.json",
+      "sha256": "332ca7796a9601141b8c22d21d7cd51cbe0c26747a7d9dbcd397d4d751be661e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-0-limit-20-origin-unattributed-0162717d14b0ca14.json",
+      "sha256": "01d0ec93493566be194d6baf762573f719813be59046d3ac80837392244482c3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-30-limit-20-origin-all-b1f062960f506475.json",
+      "sha256": "a480d22b7d67a98aa9a68549ae94f503fe4ccce283df37e409e38161c24d569f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-30-limit-20-origin-historical-15fac3fc522359d8.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-30-limit-20-origin-live-62d2f5b0e7914b50.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-30-limit-20-origin-synthetic-a48af7c11dc2f411.json",
+      "sha256": "332ca7796a9601141b8c22d21d7cd51cbe0c26747a7d9dbcd397d4d751be661e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-30-limit-20-origin-unattributed-b9a6802389e0323e.json",
+      "sha256": "01d0ec93493566be194d6baf762573f719813be59046d3ac80837392244482c3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-7-limit-20-origin-all-71747c711fb3368e.json",
+      "sha256": "a480d22b7d67a98aa9a68549ae94f503fe4ccce283df37e409e38161c24d569f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-7-limit-20-origin-historical-ad29771d0782a699.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-7-limit-20-origin-live-15269eb2f2d23a53.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-7-limit-20-origin-synthetic-59fded195e56fa1c.json",
+      "sha256": "332ca7796a9601141b8c22d21d7cd51cbe0c26747a7d9dbcd397d4d751be661e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-7-limit-20-origin-unattributed-345feefe558968aa.json",
+      "sha256": "01d0ec93493566be194d6baf762573f719813be59046d3ac80837392244482c3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-90-limit-20-origin-all-df461b5a4144bb7f.json",
+      "sha256": "a480d22b7d67a98aa9a68549ae94f503fe4ccce283df37e409e38161c24d569f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-90-limit-20-origin-historical-b0aa40303d48cf00.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-90-limit-20-origin-live-60d1f0159fa76175.json",
+      "sha256": "ea0f5a42ec8353aaa3ec93c14255cd7258465e379b3f624d38c04b176c5845f1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-90-limit-20-origin-synthetic-2aa6b40b167c23f9.json",
+      "sha256": "332ca7796a9601141b8c22d21d7cd51cbe0c26747a7d9dbcd397d4d751be661e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-traces-days-90-limit-20-origin-unattributed-256b5ed1b70f16a3.json",
+      "sha256": "01d0ec93493566be194d6baf762573f719813be59046d3ac80837392244482c3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/monitoring-workflows-eede4b354f6a61fa.json",
+      "sha256": "e96b3af56c236fba7866fa79578fd9b67a7a306191911ae162604e62aba836c6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-0-origin-all-03f1f028a1c1d535.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-0-origin-historical-54d45b62d1bd1d38.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-0-origin-live-c14dc6fbe361add4.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-0-origin-synthetic-73642dc52e2a3375.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-0-origin-unattributed-8aca0932d8adb4b9.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-30-origin-all-0ba9f989d5e4b4d0.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-30-origin-historical-97524f0b516412c7.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-30-origin-live-b6c45371bddd3a24.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-30-origin-synthetic-494a7214cba3ae6b.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-30-origin-unattributed-8d1709fc95eba949.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-7-origin-all-ea9266791b398dc5.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-7-origin-historical-530b404605102ef5.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-7-origin-live-301de4f85c44a9f3.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-7-origin-synthetic-b5e2918ee4a01832.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-7-origin-unattributed-0b088619b5dcd004.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-90-origin-all-e55104548d182278.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-90-origin-historical-9bbc10cf9bd61681.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-90-origin-live-bc0abad580e1c4e5.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-90-origin-synthetic-68d601e4de7ebdf5.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/opportunities-days-90-origin-unattributed-149a7ccc22df261b.json",
+      "sha256": "7ddc0e1d0ef1cc780360c9d2c2ad8fc6047b680f8943effdb71684ca79a3065d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-0-origin-all-64867bb5049160ce.json",
+      "sha256": "63a891760ed18930ce84cf3359db23f96100466bb72a84bec89c8a4151c8117e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-0-origin-historical-530c8b3d6be9f5a8.json",
+      "sha256": "36300545071532d90e933f9973c7f1127d8f213973bafdc71f4c269141cf6a28",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-0-origin-live-04a706aaeb9faa48.json",
+      "sha256": "54122b0b8504d2dd314f9121413f7c26737118a77c84cdba2aa92037f52a4e82",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-0-origin-synthetic-a1c9fd4c79db0809.json",
+      "sha256": "3d072e8a3d8c6dc512f39ec9f8510b6e1f639c7c05df93724852c2c151ccfe8a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-0-origin-unattributed-41ff30fef19aa43b.json",
+      "sha256": "6865387455670f2c1b61981f2d5535d33b8e3519adbcfd48cc0f360f0e831cb6",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-30-origin-all-4df613ecf794b683.json",
+      "sha256": "3303d58caa6311cca47456c8d19fb7d939ebdada4bc4111ac59c4488339439a0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-30-origin-historical-a1da1b3c41cdb481.json",
+      "sha256": "c633828385d619a6cae7d46167a5de84772a803c4824c3a91fd6188f5fe286ea",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-30-origin-live-b2345a4dc08cfa6c.json",
+      "sha256": "f105e4ad8958c2af06b918b95cb6bb50e16bb436864acbb8a4030d828df293d2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-30-origin-synthetic-5971f34699493ea5.json",
+      "sha256": "afffa5a0ba7c0e63bf2b1c3f1b10de58c1da181b2e92edc3c3b67032017fe8c3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-30-origin-unattributed-05a6310773552927.json",
+      "sha256": "ed8fd88e71800d2e6f3f3f5df3c779988669d1d7a4b1f3bb83e8bcd16e58659f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-7-origin-all-5eb4ea0a22f17d92.json",
+      "sha256": "5b27336560fd3213130f19133dad3d246d6111b7cdec14e69d8136545493b996",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-7-origin-historical-1df173110fb17e08.json",
+      "sha256": "df0dbbc9c22357c19569ec412ef8a444730bd541d1e74027164963a17c9fa4d2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-7-origin-live-d44281bcf1c0538e.json",
+      "sha256": "c2afa39a3e0727ce12a249cedfefab14de4a1366e9f5185fb10aecab258af8cb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-7-origin-synthetic-ae1e72ded7a54b65.json",
+      "sha256": "19fc2fd21aa82496fc062f5e5fd3a1284a68fbca37d21601733e5d3c0e9a0902",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-7-origin-unattributed-e8f8de0e40b4593e.json",
+      "sha256": "a258c4edbfccabd8ca83d7f91021841fa61c9a1bb2ad438618c88a0540fd9bea",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-90-origin-all-8eafa0d795c6c95a.json",
+      "sha256": "d8c1eb7c88f217fd07697c42bea6967bb1dd9a14c08d52e5b8bc91a6ef02c046",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-90-origin-historical-df0e986c98cdbc7d.json",
+      "sha256": "6be3b51cc11460c1a9901c5337d9225258719dbc7e77a3639477056be389e424",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-90-origin-live-5d706c7c4ad051fe.json",
+      "sha256": "1385cadf7571082dcb5ac0a7cc6d668b7bfda230fa47d95ee639a3f92f74ae42",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-90-origin-synthetic-12fd7668e3dea739.json",
+      "sha256": "f91a6aad45684cbd86844e5858ddf47dee4c618a5486a3011d08f6db08b61a57",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/overview-days-90-origin-unattributed-1fe9654355aa5cab.json",
+      "sha256": "f7d29be410323d7c5390be9a3ef792831e411019dc0aa63302d5d840e891b058",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/session-3f3af1ecebbd1410.json",
+      "sha256": "81531e1c48dd0651efc3c38be7396df23e8dc35319f4e83542bbb6b0467743e2",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-37-limit-20-page-1-188513ded0eb1a1c.json",
+      "sha256": "9ea01f2f2962b42875adafa5d021143443ddba74b21fe4f28b9dc6cab16f69d3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-38-limit-20-page-1-05ceb23471b638f2.json",
+      "sha256": "ccecce574b5b0c41dc601d696ba84943d2d948088cdc10a32160ca3e5933bd9f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-39-limit-20-page-1-29c9ef9f18832ae4.json",
+      "sha256": "bb1b82cf49aa2cba6bee74e5f9500aa830e25db3626201c5c81ff7942ac1ed85",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-40-limit-20-page-1-1e6a14be94f6a7d7.json",
+      "sha256": "45fcb71ccf5902a0f655ed8a99fa25ac1c5ac088e2f69ff50257d5ecb1461f76",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-41-limit-20-page-1-0a77fe281262857a.json",
+      "sha256": "2356db7c0eedccd229343d9d31ab4b1ec1c70a8863b5348b89fcf8af8277cee8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-42-limit-20-page-1-fbe7918c1e6630ff.json",
+      "sha256": "fbd39766743a9a46b00e868c876cb9ac7b68deb409d0836aa96af49bd6bfd94c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-43-limit-20-page-1-f3de708a07d600e9.json",
+      "sha256": "149dd4c11527479aaf25e3b441aa0be1c6623b5d61626d170cf42db316b1ff63",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-44-limit-20-page-1-dcc443237ac1feca.json",
+      "sha256": "113fa4338e1ad128d7b3f78b422fd32262190fc3f688ac6d2c005397eb529e7a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-57-limit-20-page-1-21c0e2dc5ec8d3af.json",
+      "sha256": "2b5ed0ba69903467dbe9b5ba6cc324de68d0cb61c090399b693db5469ba715cc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-58-limit-20-page-1-cd497e7bbf3e1541.json",
+      "sha256": "05a5488e77ad55290770b1af3252a0fa11a0d2b18593c016288e4d8e37eae162",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-0-limit-15-origin-all-page-1-fcae3d4d0859cf02.json",
+      "sha256": "dcf4a60b23e57ea626e2e85cdf20194b36dc0c169372c9142ed0f2d0788ead6a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-0-limit-15-origin-all-page-2-9c576d54b163f8e9.json",
+      "sha256": "57324e83f53b53b41fd6612a6e372cd4e695dbdb0ed2bfc20110cb3b533149cb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-0-limit-15-origin-historical-page-1-6d898eda609f59d2.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-0-limit-15-origin-live-page-1-082838d72574097b.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-0-limit-15-origin-synthetic-page-1-0aeda3f202964ed7.json",
+      "sha256": "3d105bedd27613b8c80eb941934d3239b402618cf4cee5f6e36c6d10bbeeca31",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-0-limit-15-origin-unattributed-page-1-c7db625b1f33a556.json",
+      "sha256": "043b72c8cfe40fd65683bb6633bb3e473ce058636baf8733fb4522ec4d8ff05d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-30-limit-15-origin-all-page-1-ed8f6d54baba975a.json",
+      "sha256": "dcf4a60b23e57ea626e2e85cdf20194b36dc0c169372c9142ed0f2d0788ead6a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-30-limit-15-origin-historical-page-1-af51f7d5c63e41f8.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-30-limit-15-origin-live-page-1-691b5518f46d54fd.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-30-limit-15-origin-synthetic-page-1-790d8e55740d3529.json",
+      "sha256": "3d105bedd27613b8c80eb941934d3239b402618cf4cee5f6e36c6d10bbeeca31",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-30-limit-15-origin-unattributed-page-1-bb795aaedb716366.json",
+      "sha256": "043b72c8cfe40fd65683bb6633bb3e473ce058636baf8733fb4522ec4d8ff05d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-7-limit-15-origin-all-page-1-88858919fbf6af89.json",
+      "sha256": "dcf4a60b23e57ea626e2e85cdf20194b36dc0c169372c9142ed0f2d0788ead6a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-7-limit-15-origin-historical-page-1-04faaf0f167c592c.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-7-limit-15-origin-live-page-1-cb2e0845c56c08fe.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-7-limit-15-origin-synthetic-page-1-764555186a3658ce.json",
+      "sha256": "3d105bedd27613b8c80eb941934d3239b402618cf4cee5f6e36c6d10bbeeca31",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-7-limit-15-origin-unattributed-page-1-18e96df0be5f70ec.json",
+      "sha256": "043b72c8cfe40fd65683bb6633bb3e473ce058636baf8733fb4522ec4d8ff05d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-90-limit-15-origin-all-page-1-e7f889eafb02e3c4.json",
+      "sha256": "dcf4a60b23e57ea626e2e85cdf20194b36dc0c169372c9142ed0f2d0788ead6a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-90-limit-15-origin-historical-page-1-ede5d785e7872b52.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-90-limit-15-origin-live-page-1-fa8403167dbce976.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-90-limit-15-origin-synthetic-page-1-a60f1b5b393e0a4a.json",
+      "sha256": "3d105bedd27613b8c80eb941934d3239b402618cf4cee5f6e36c6d10bbeeca31",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-approval-days-90-limit-15-origin-unattributed-page-1-6d74cdc6d812a7fa.json",
+      "sha256": "043b72c8cfe40fd65683bb6633bb3e473ce058636baf8733fb4522ec4d8ff05d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-1000000000383-limit-20-page-1-5fbda556fc82d9f1.json",
+      "sha256": "2317d8be04e36642d4d2b8bad9859b65d2060e541e2e57c9a53c05392d7d6a3e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-1000000000384-limit-20-page-1-c32393c13e12420e.json",
+      "sha256": "9b2fe7d79e9cf6c2fd9266ca86dd8b74478c5384afcf4d88ed37f12df3a57070",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-1000000000385-limit-20-page-1-a4b00e13d0c7749b.json",
+      "sha256": "2b6b1e7a68a23ae2a913187ee68a304cf036f165a94ae4087813cd8a08eef0e5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-1000000000386-limit-20-page-1-0913f23e369537f3.json",
+      "sha256": "507841ca99fe6673094ddbadc6a2989bd8dd90812af0a6b41f9d8190a36ec20d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-1000000000387-limit-20-page-1-caf7aedbaa5848f7.json",
+      "sha256": "a2aeb5253b11861d5dd320399149a38c9f351a17edf77001322267a81c44c804",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-1000000000388-limit-20-page-1-02ccd114aab2a230.json",
+      "sha256": "5ac28b28e860e57a46b704ed2c132dd652e318d510060fa76717aebb6d201b69",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-11000000000029-limit-20-page-1-83cbdbd5cd38e80b.json",
+      "sha256": "0d26379a1f61ea3c78fbefc8f080424de02efbe9b99a0895b97e0fcabddbd579",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-11000000000030-limit-20-page-1-64960615760c09ab.json",
+      "sha256": "dd2395b2a7f7c7ea009f71f1cbd02d89543c4d3a7626655d39c0263b117b1c45",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-0-limit-15-origin-all-page-1-c5d7f182d5ecb8c7.json",
+      "sha256": "ff0090dabf8668ff949f8345c4aafbf762dee38b22e09b54aa5f8f3ff9d7f9bd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-0-limit-15-origin-all-page-2-d896292f758a3878.json",
+      "sha256": "f6af454032fe2358dcdfe706fb1567baa05697b3a83bb929ede2a019cfcf8944",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-0-limit-15-origin-historical-page-1-ceb30f717fa20c1c.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-0-limit-15-origin-live-page-1-58fe69f149be75c2.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-0-limit-15-origin-synthetic-page-1-550f5acd0e30546b.json",
+      "sha256": "a292b128e61fd07668f82b13c17fb33947ffb3d24e41f5344616fde40f3b9d62",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-0-limit-15-origin-unattributed-page-1-5d3a341a1034f86d.json",
+      "sha256": "d04403c9f497d864fc4a48fe7c3fe9fa33cc3952763790108f8a79794c8711de",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-30-limit-15-origin-all-page-1-40ca64330d222074.json",
+      "sha256": "ff0090dabf8668ff949f8345c4aafbf762dee38b22e09b54aa5f8f3ff9d7f9bd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-30-limit-15-origin-historical-page-1-2912017843cc065d.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-30-limit-15-origin-live-page-1-385d745ecdaf4cf8.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-30-limit-15-origin-synthetic-page-1-9c40846a0b558fb4.json",
+      "sha256": "a292b128e61fd07668f82b13c17fb33947ffb3d24e41f5344616fde40f3b9d62",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-30-limit-15-origin-unattributed-page-1-a10820c7f65de822.json",
+      "sha256": "d04403c9f497d864fc4a48fe7c3fe9fa33cc3952763790108f8a79794c8711de",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-7-limit-15-origin-all-page-1-49085a747aa6f532.json",
+      "sha256": "ff0090dabf8668ff949f8345c4aafbf762dee38b22e09b54aa5f8f3ff9d7f9bd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-7-limit-15-origin-historical-page-1-0f0913b408c0123c.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-7-limit-15-origin-live-page-1-d838d7435e064f2b.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-7-limit-15-origin-synthetic-page-1-0aa7e210263efb15.json",
+      "sha256": "a292b128e61fd07668f82b13c17fb33947ffb3d24e41f5344616fde40f3b9d62",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-7-limit-15-origin-unattributed-page-1-7f2202d3a2b1547f.json",
+      "sha256": "d04403c9f497d864fc4a48fe7c3fe9fa33cc3952763790108f8a79794c8711de",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-90-limit-15-origin-all-page-1-5d0cce1b259c2669.json",
+      "sha256": "ff0090dabf8668ff949f8345c4aafbf762dee38b22e09b54aa5f8f3ff9d7f9bd",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-90-limit-15-origin-historical-page-1-fa25bc292af5c423.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-90-limit-15-origin-live-page-1-68491becaca4a4f9.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-90-limit-15-origin-synthetic-page-1-0332784bec577ed7.json",
+      "sha256": "a292b128e61fd07668f82b13c17fb33947ffb3d24e41f5344616fde40f3b9d62",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-audit-days-90-limit-15-origin-unattributed-page-1-de969e124f62f2b7.json",
+      "sha256": "d04403c9f497d864fc4a48fe7c3fe9fa33cc3952763790108f8a79794c8711de",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-27-limit-20-page-1-29ac7c1f1591f17a.json",
+      "sha256": "4bdf1eba40e4665685fc908695700831dfa152eaf881f0a4a252bfaf00d48523",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-29-limit-20-page-1-b8e347f249dab621.json",
+      "sha256": "3ba2803dae9430fda00a6f1d2a5ac2d7894bee5c9c901387ad7d4ad84d056010",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-30-limit-20-page-1-3b66efa2223531bb.json",
+      "sha256": "908774b214e35d5078665eece82695e8f1b36b491252ea5e8cb8c566368f066c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-31-limit-20-page-1-9dd04f784784e232.json",
+      "sha256": "605348c5fd6eba72d1ec613147c71eff2a8e007a44307c8e9531e2677add33a9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-33-limit-20-page-1-444b454dd606c43f.json",
+      "sha256": "f0b1708bb8c1ef38fcac36ecacef5da40feb655dc238a751d5d8e053108eed33",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-34-limit-20-page-1-322f4c18eb0a1d47.json",
+      "sha256": "04d07537cf4dd07d5840b7bdb20cf44fda8dd95319c65e37ea018707dbe29c8f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-0-limit-15-origin-all-page-1-0094c409d91a6039.json",
+      "sha256": "0bb1474b31c529d379980de81c25d350551bda41a5e747aa7606e686314f6672",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-0-limit-15-origin-all-page-2-e7e077fb377bcb77.json",
+      "sha256": "f2217bb8350ce304fa0915b00233d64dcaa3a80107e4c676976aaaec5e5318b0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-0-limit-15-origin-historical-page-1-25e30e9b1364ae3a.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-0-limit-15-origin-live-page-1-263854a6ac5b8f52.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-0-limit-15-origin-synthetic-page-1-6901e9cfa5a29631.json",
+      "sha256": "2db24004580c85f126d937790e47f851bb01a89973d32f1c9bf4a5b0e9a20e1b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-0-limit-15-origin-unattributed-page-1-28fcb39649b795f9.json",
+      "sha256": "8ba2c8a6c71e68503f3c6bcafbd39de7fa87bacc4086272da2131298dafc8047",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-30-limit-15-origin-all-page-1-77ca163c91f67a7a.json",
+      "sha256": "0bb1474b31c529d379980de81c25d350551bda41a5e747aa7606e686314f6672",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-30-limit-15-origin-historical-page-1-dc49ca54f17f9090.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-30-limit-15-origin-live-page-1-1f65481185f7e29e.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-30-limit-15-origin-synthetic-page-1-200920d83699d11a.json",
+      "sha256": "2db24004580c85f126d937790e47f851bb01a89973d32f1c9bf4a5b0e9a20e1b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-30-limit-15-origin-unattributed-page-1-c7aca4a50cf22918.json",
+      "sha256": "8ba2c8a6c71e68503f3c6bcafbd39de7fa87bacc4086272da2131298dafc8047",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-7-limit-15-origin-all-page-1-ee4780c20928d0f0.json",
+      "sha256": "0bb1474b31c529d379980de81c25d350551bda41a5e747aa7606e686314f6672",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-7-limit-15-origin-historical-page-1-209c6ba5069b86d2.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-7-limit-15-origin-live-page-1-35ca72e2140f6adc.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-7-limit-15-origin-synthetic-page-1-1e226030a816243d.json",
+      "sha256": "2db24004580c85f126d937790e47f851bb01a89973d32f1c9bf4a5b0e9a20e1b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-7-limit-15-origin-unattributed-page-1-2bacdad1beaf965e.json",
+      "sha256": "8ba2c8a6c71e68503f3c6bcafbd39de7fa87bacc4086272da2131298dafc8047",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-90-limit-15-origin-all-page-1-2701029530f65d69.json",
+      "sha256": "0bb1474b31c529d379980de81c25d350551bda41a5e747aa7606e686314f6672",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-90-limit-15-origin-historical-page-1-7ef0cac4c5527abe.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-90-limit-15-origin-live-page-1-81f24159333cc578.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-90-limit-15-origin-synthetic-page-1-16e14c7361a062e0.json",
+      "sha256": "2db24004580c85f126d937790e47f851bb01a89973d32f1c9bf4a5b0e9a20e1b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-crm-days-90-limit-15-origin-unattributed-page-1-65ca53ed18d72217.json",
+      "sha256": "8ba2c8a6c71e68503f3c6bcafbd39de7fa87bacc4086272da2131298dafc8047",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-127-limit-20-page-1-e015fe7a72fa90d4.json",
+      "sha256": "5da78759445374a0d1a476455d5ab2ab6e18d980c87691554f1c8155dd4fbeab",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-128-limit-20-page-1-a0b9aab1f099856a.json",
+      "sha256": "0556ed17b629420b379dd2b143d2035ae1ce281c58f5f4543ceec55a05223053",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-129-limit-20-page-1-3911d55e2de6a41f.json",
+      "sha256": "0571d6b2fa0ab3aaa202755136041ff10980ba0df1a097b621514cf99e72ec0f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-130-limit-20-page-1-d43768cd78ba17c5.json",
+      "sha256": "03d1eec58355188cd20876bd42da3d2262903e5adf0f1452865b1372b6cabd97",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-131-limit-20-page-1-2b8dda4088fae963.json",
+      "sha256": "999bb2bf5d023f9346d9b0cbd65c573893ca42b385f0bf1a14ba4c83caed0b1c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-133-limit-20-page-1-3d9b9aaec7832124.json",
+      "sha256": "07d93b9bd73fa0043dff6357d4fdd1af0a0fa07a93a82a05eef716064a5e712b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-134-limit-20-page-1-294693c5306c7f9b.json",
+      "sha256": "58d63063b835d8133c780e101c381026646f4985d16c43a616e4e0ae75b9f515",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-136-limit-20-page-1-7ec85dee940d7ce6.json",
+      "sha256": "ba33ec2039cae8adc49990a182e682d916effb1c00c5f7d146abb9e929d3dfed",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-143-limit-20-page-1-fce097a81d693401.json",
+      "sha256": "02e7b27b32c6ce1aed6f858bcea143a1c8eb588f0263bd0274126e42f3d7fbdc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-144-limit-20-page-1-bb8c2f4568c37776.json",
+      "sha256": "1d77e270d3ffcfaefed3badc0733a40b28bf0ac1f6913de58dd15c4b7ec78cce",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-145-limit-20-page-1-3a72aae4dbc3f943.json",
+      "sha256": "462a21691f39baf0df21d1a6ca30343a2d8c9bef8e2ec1e366e1a539fae00b19",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-146-limit-20-page-1-0231d6c2b46c3729.json",
+      "sha256": "1b5a9328abfcb1b3c3bb669bb78b51c96e7e4d8c0e07e5b8fb93a70d8bb0d634",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-0-limit-15-origin-all-page-1-fcce19d2bf020b6c.json",
+      "sha256": "8ab68e0118f110064614a7755716ba42085c0a0ed499daab4b7c60cbbd571e79",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-0-limit-15-origin-all-page-2-06ac1ea121d38d29.json",
+      "sha256": "767db824e2e2709538fd793234b06c7f97aa104607694c76daa584733bb7e673",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-0-limit-15-origin-historical-page-1-969d48104ef81496.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-0-limit-15-origin-live-page-1-1fe7aab08fa1cbdf.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-0-limit-15-origin-synthetic-page-1-13b34f19f2e8d5f0.json",
+      "sha256": "8ab68e0118f110064614a7755716ba42085c0a0ed499daab4b7c60cbbd571e79",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-0-limit-15-origin-unattributed-page-1-41847c918148df69.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-30-limit-15-origin-all-page-1-aeeb3ff7a3bd9593.json",
+      "sha256": "8ab68e0118f110064614a7755716ba42085c0a0ed499daab4b7c60cbbd571e79",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-30-limit-15-origin-historical-page-1-8a23811f79cbe604.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-30-limit-15-origin-live-page-1-765348dfcc2ba05c.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-30-limit-15-origin-synthetic-page-1-86337a6dca282355.json",
+      "sha256": "8ab68e0118f110064614a7755716ba42085c0a0ed499daab4b7c60cbbd571e79",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-30-limit-15-origin-unattributed-page-1-e335bea12d5310df.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-7-limit-15-origin-all-page-1-922271634473d2b6.json",
+      "sha256": "8ab68e0118f110064614a7755716ba42085c0a0ed499daab4b7c60cbbd571e79",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-7-limit-15-origin-historical-page-1-b831f7a732e85bda.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-7-limit-15-origin-live-page-1-ff0cc29b331bcefb.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-7-limit-15-origin-synthetic-page-1-c774eb37c2145639.json",
+      "sha256": "8ab68e0118f110064614a7755716ba42085c0a0ed499daab4b7c60cbbd571e79",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-7-limit-15-origin-unattributed-page-1-a987f45bf26bf058.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-90-limit-15-origin-all-page-1-6a061fb738d1bf96.json",
+      "sha256": "8ab68e0118f110064614a7755716ba42085c0a0ed499daab4b7c60cbbd571e79",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-90-limit-15-origin-historical-page-1-6a52d10bdde7f36e.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-90-limit-15-origin-live-page-1-25b6107cb7564e43.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-90-limit-15-origin-synthetic-page-1-d6c8e6a116c1bb68.json",
+      "sha256": "8ab68e0118f110064614a7755716ba42085c0a0ed499daab4b7c60cbbd571e79",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-email-days-90-limit-15-origin-unattributed-page-1-cbb3e93b56fdccf8.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-1000000000083-limit-20-page-1-c04ff86d73f29007.json",
+      "sha256": "c76ca0cc792057eae60bd4d7900d2d7f62fa7ba35fcf80672c093e7e47b29665",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-1000000000095-limit-20-page-1-9e01ef4344e67ccf.json",
+      "sha256": "998bb3b29255f18f13f3194c068a4598041bd5a29d14095ed53d91bbafb44eb9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-1000000000096-limit-20-page-1-d2703df69f5df2bf.json",
+      "sha256": "bc700075fca009d7b78d0bd51685cfb05a67bb2d3f91c601cd92414039ecd1ff",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-1000000000098-limit-20-page-1-8120f3c40e6ed897.json",
+      "sha256": "32731a75ae6c1acaa0e0ac608ec9b3fa5776c7ca6bda20b7f313805252b537d7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-0-limit-15-origin-all-page-1-3989f417ddb3df42.json",
+      "sha256": "a45dfec61db3631c0b622f6af177aac3f38a9bbead874e67e6b4dc521429bc0d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-0-limit-15-origin-historical-page-1-8ab4d4dee75d00f3.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-0-limit-15-origin-live-page-1-66e5c049396bed8e.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-0-limit-15-origin-synthetic-page-1-b28968837f38c8ba.json",
+      "sha256": "a45dfec61db3631c0b622f6af177aac3f38a9bbead874e67e6b4dc521429bc0d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-0-limit-15-origin-unattributed-page-1-ea6fca2a6e802ac5.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-30-limit-15-origin-all-page-1-7ba32c542d7c86c8.json",
+      "sha256": "a45dfec61db3631c0b622f6af177aac3f38a9bbead874e67e6b4dc521429bc0d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-30-limit-15-origin-historical-page-1-e3fc03e9990f8b18.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-30-limit-15-origin-live-page-1-0215eb2be38d3acb.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-30-limit-15-origin-synthetic-page-1-fd6b68014cd956bf.json",
+      "sha256": "a45dfec61db3631c0b622f6af177aac3f38a9bbead874e67e6b4dc521429bc0d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-30-limit-15-origin-unattributed-page-1-fd82d8896949dcc5.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-7-limit-15-origin-all-page-1-aacd72f48340b03d.json",
+      "sha256": "a45dfec61db3631c0b622f6af177aac3f38a9bbead874e67e6b4dc521429bc0d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-7-limit-15-origin-historical-page-1-4bea7cca042ca7fa.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-7-limit-15-origin-live-page-1-abdb6c6e97a457da.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-7-limit-15-origin-synthetic-page-1-c2b78922f6e96964.json",
+      "sha256": "a45dfec61db3631c0b622f6af177aac3f38a9bbead874e67e6b4dc521429bc0d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-7-limit-15-origin-unattributed-page-1-ae9eaf0f9f97306f.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-90-limit-15-origin-all-page-1-0cbe550de3c99b5d.json",
+      "sha256": "a45dfec61db3631c0b622f6af177aac3f38a9bbead874e67e6b4dc521429bc0d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-90-limit-15-origin-historical-page-1-baec3d9277a6f2e1.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-90-limit-15-origin-live-page-1-b2999b007ef40620.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-90-limit-15-origin-synthetic-page-1-aca23736878882b0.json",
+      "sha256": "a45dfec61db3631c0b622f6af177aac3f38a9bbead874e67e6b4dc521429bc0d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-error-days-90-limit-15-origin-unattributed-page-1-ecbd128da9cc26b9.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-34-limit-20-page-1-919277bbd1ce90f5.json",
+      "sha256": "c35fb2056eba049120b8a11005d981a5121540847a4245eaa61f06c1735aeea8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-35-limit-20-page-1-3102c8d169052450.json",
+      "sha256": "c77e44e5c108978febee91735e0cfaa708b9a1d0825995ea1a8bd8e2ee8e623f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-36-limit-20-page-1-11aa2c15d363d189.json",
+      "sha256": "78749c925a5b1a61098ab61daa6e35b1ee5ae5a4f140874dbf4ab15e82d03cdc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-37-limit-20-page-1-96f4b78e4df77ccd.json",
+      "sha256": "2efa6c8c0fca1a3fcd16622700ce8310edc0a4f2c2674d04c4afbc5d770bcd3d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-38-limit-20-page-1-2bf9b02fe1e2206a.json",
+      "sha256": "8787af05f60f7e922e1880a9a56183c694a0040cfae3411d97f479488e11659c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-39-limit-20-page-1-2cc2aac3e2b6f9e6.json",
+      "sha256": "ab4d8081ad086ef939fc7bf1533ee350613c9d4bed28f4fa8fcf200b3646ad46",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-40-limit-20-page-1-30e360bfd93832c6.json",
+      "sha256": "01c8d76c4e4e4a9863c5c8eb09a841f7933304899466421ad15897e413f9a55a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-41-limit-20-page-1-4b733b3d761add1f.json",
+      "sha256": "db5e7220c257e01a8d0c22dbf3a94a0949adf41af07462dcf6d9d9f8159ada6b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-42-limit-20-page-1-baf2bef9157f7c42.json",
+      "sha256": "404a8965b56e37c6c4fbb647637c7269e248f1e04fea864ac114b35ef51aa340",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-43-limit-20-page-1-dc9445190880b5de.json",
+      "sha256": "4ac713f67fd5ffabb80fcde0cac1760e391941abd82d78add0bca26d1e2514ea",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-44-limit-20-page-1-c8873d2abe5f97e4.json",
+      "sha256": "8f9298e517a81702ba1fd813f9260a3b0af8b9d730d40507b1737f49ccdd2041",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-45-limit-20-page-1-2a3cb49bda6c8dbe.json",
+      "sha256": "7f81dec03a25d2c0698bcb1e71ab34a9850703fa3c3120899b757968200ef6fa",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-46-limit-20-page-1-d69a557032e47eb9.json",
+      "sha256": "722aae3c835204b654a03b97f42ec5f578a73729548cb3102ddbd3074091a2e4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-47-limit-20-page-1-46392e8dfa16543b.json",
+      "sha256": "a94e67a0457d212b25dd05c4e6f424cf9f7f849999b697fbcfeb1f1e2219ee78",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-48-limit-20-page-1-e1602f3277af8c3a.json",
+      "sha256": "5655d5f322a372b1edd0f29319ded92fe357f5a9ac340c23e79781ea1e8176c7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-0-limit-15-origin-all-page-1-d23c7e00a6c14396.json",
+      "sha256": "c381993e8a0a3ed661f3ef4bd6b70a6def46719a989b1de78517ba2abdbf4432",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-0-limit-15-origin-all-page-2-21fb4119fd4aca35.json",
+      "sha256": "07811ea693b244cbc16bf9ae68672bcfe8dc065bd6245427b2413dfdd39dd2b8",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-0-limit-15-origin-historical-page-1-0b8a045228e023fe.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-0-limit-15-origin-live-page-1-b223fddfc285d831.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-0-limit-15-origin-synthetic-page-1-d11661e876f60eb1.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-0-limit-15-origin-unattributed-page-1-fd0ea54f2d3286b2.json",
+      "sha256": "c381993e8a0a3ed661f3ef4bd6b70a6def46719a989b1de78517ba2abdbf4432",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-30-limit-15-origin-all-page-1-5de31fb44e65247d.json",
+      "sha256": "c381993e8a0a3ed661f3ef4bd6b70a6def46719a989b1de78517ba2abdbf4432",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-30-limit-15-origin-historical-page-1-4ca69db2e4769ab1.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-30-limit-15-origin-live-page-1-6b1b19f9c3bf9f0b.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-30-limit-15-origin-synthetic-page-1-30200e3f2c0f6e3c.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-30-limit-15-origin-unattributed-page-1-26ddec16ee4bd4ac.json",
+      "sha256": "c381993e8a0a3ed661f3ef4bd6b70a6def46719a989b1de78517ba2abdbf4432",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-7-limit-15-origin-all-page-1-251b1cffefb5c2f5.json",
+      "sha256": "c381993e8a0a3ed661f3ef4bd6b70a6def46719a989b1de78517ba2abdbf4432",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-7-limit-15-origin-historical-page-1-f99379a0fc5ddd77.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-7-limit-15-origin-live-page-1-c9ed916e50f7172b.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-7-limit-15-origin-synthetic-page-1-6dfee68936424178.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-7-limit-15-origin-unattributed-page-1-b1451aa7e6c825b2.json",
+      "sha256": "c381993e8a0a3ed661f3ef4bd6b70a6def46719a989b1de78517ba2abdbf4432",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-90-limit-15-origin-all-page-1-e285c21013f1d1d9.json",
+      "sha256": "c381993e8a0a3ed661f3ef4bd6b70a6def46719a989b1de78517ba2abdbf4432",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-90-limit-15-origin-historical-page-1-458fa62c666608e3.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-90-limit-15-origin-live-page-1-48c5d4b349cc3afd.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-90-limit-15-origin-synthetic-page-1-aedd0a894e834fe0.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-invoice-days-90-limit-15-origin-unattributed-page-1-fdce6e6c2ebcf48f.json",
+      "sha256": "c381993e8a0a3ed661f3ef4bd6b70a6def46719a989b1de78517ba2abdbf4432",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-3-limit-20-page-1-16eb27573d99ea59.json",
+      "sha256": "fbde71cb02247a876b1f58fc50859797815d45b0d27ce11163a91d01aac22c0a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-4-limit-20-page-1-419097b5d624af55.json",
+      "sha256": "c6e779d79e2747c1194ca64c9685ffba361855cf51937671311802a7589e20d3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-5-limit-20-page-1-3b439d33fe1dc543.json",
+      "sha256": "0daef1474e8821a250b28fd68fee6a3be58fca6c66d2df22bfb04ab61c1a84d0",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-6-limit-20-page-1-f0633a7350299868.json",
+      "sha256": "62a28cd84dc5dacbb5e3ce5c4643d10c508416631877e71de955f9a48f5067d4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-7-limit-20-page-1-f251800f3763b43a.json",
+      "sha256": "fb484d1dedf5c29ceeb1fc84f5817209cdeba87b903dacf4b16244041ec89f87",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-8-limit-20-page-1-331b4a6299096de7.json",
+      "sha256": "e8362bb0bbbe241fe1da618b0c32668d210f754dd181d200da120f677a361d7d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-0-limit-15-origin-all-page-1-b8ac0f9b73f4baf1.json",
+      "sha256": "3beb2ff4b9f83d77da34149c6e058ae6b047dcb928633f996a37410159046ed4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-0-limit-15-origin-historical-page-1-705dab6054e89710.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-0-limit-15-origin-live-page-1-c927cb211a4e450f.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-0-limit-15-origin-synthetic-page-1-e87b86d6d18c23e6.json",
+      "sha256": "3beb2ff4b9f83d77da34149c6e058ae6b047dcb928633f996a37410159046ed4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-0-limit-15-origin-unattributed-page-1-476ad77b1c89f7f8.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-30-limit-15-origin-all-page-1-5ef2997b22ad216b.json",
+      "sha256": "3beb2ff4b9f83d77da34149c6e058ae6b047dcb928633f996a37410159046ed4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-30-limit-15-origin-historical-page-1-c22c16a3abe7b6e3.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-30-limit-15-origin-live-page-1-c88b4f9163071682.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-30-limit-15-origin-synthetic-page-1-ac3ab4913bd46397.json",
+      "sha256": "3beb2ff4b9f83d77da34149c6e058ae6b047dcb928633f996a37410159046ed4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-30-limit-15-origin-unattributed-page-1-26f85b6f067866e7.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-7-limit-15-origin-all-page-1-f83845a2f45dcbd6.json",
+      "sha256": "3beb2ff4b9f83d77da34149c6e058ae6b047dcb928633f996a37410159046ed4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-7-limit-15-origin-historical-page-1-68048b5b0ecd1156.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-7-limit-15-origin-live-page-1-b881fc3a85a79a48.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-7-limit-15-origin-synthetic-page-1-35025e082149893b.json",
+      "sha256": "3beb2ff4b9f83d77da34149c6e058ae6b047dcb928633f996a37410159046ed4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-7-limit-15-origin-unattributed-page-1-59ca8e690f9f37a8.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-90-limit-15-origin-all-page-1-48e982c6584282ab.json",
+      "sha256": "3beb2ff4b9f83d77da34149c6e058ae6b047dcb928633f996a37410159046ed4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-90-limit-15-origin-historical-page-1-86a2421f656aa773.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-90-limit-15-origin-live-page-1-c41ff23a1701e944.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-90-limit-15-origin-synthetic-page-1-2468888e9c9b207d.json",
+      "sha256": "3beb2ff4b9f83d77da34149c6e058ae6b047dcb928633f996a37410159046ed4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-notification-days-90-limit-15-origin-unattributed-page-1-984510626ec60227.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-2000000000022-limit-20-page-1-8fd6da6d5bc52b9a.json",
+      "sha256": "2b709375487756155041b0660cc086590d8fe76d3433bf30ce244c4b354abb17",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-2000000000023-limit-20-page-1-c2b9a9373bc19856.json",
+      "sha256": "82913a87597e609ad194e071e2beaace8e785e04dd7b19a6c2dd1ec9c2b59ed3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-5000000000018-limit-20-page-1-63c1f87f2214b1bc.json",
+      "sha256": "f64004af3ad0a603f7b47588d49cf2e48980f1d341033a22c00a922cbb8fa5af",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-5000000000019-limit-20-page-1-0853255ce43cca73.json",
+      "sha256": "5f3d78c14f8403217d9dc323efd150036525bbafa5a9bfc7c45784d2ed1c316d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-5000000000020-limit-20-page-1-2e4a2430a7ea4bfe.json",
+      "sha256": "cab73c73e38cf2550fbda7d99aa11293ddd64cde02158e844efe17d16959143a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-6000000000020-limit-20-page-1-fbeba25553e629c0.json",
+      "sha256": "2fc73690bfa3bcf907579a14b777a902bbc0c8d34277960615240a1fe275bee3",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-6000000000021-limit-20-page-1-c18ef8b441855c51.json",
+      "sha256": "8f4f53795235d9ba15df375efc459ec9fa97355289a7f64510be06534a59fee1",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-6000000000022-limit-20-page-1-f1bc82bc43fb9d8d.json",
+      "sha256": "4ca65ff52c1a4572299ff4d92644a2344bd89663716c3501a299748de581731e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-6000000000023-limit-20-page-1-0e503fc33a7c68b4.json",
+      "sha256": "4e9f4fdfb626f154d3608cba1ebf41dddb5875c07f0fd571fb4a159112a9acf4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-7000000000004-limit-20-page-1-877a24209da4e122.json",
+      "sha256": "e89081df8266853993993625faa7a9072096f2ab1b1133c6486bf2ea10d83d49",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-0-limit-15-origin-all-page-1-8adf973386c5c2eb.json",
+      "sha256": "8fe90e4781c6818cbcf810bdb60c3213c772646743b316417407f8ba234c3e41",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-0-limit-15-origin-all-page-2-e0053f7ff79bccb9.json",
+      "sha256": "700eea3fb12b5836dd732853dd94a8fa00a772446560d0a3f2d9da62ed763412",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-0-limit-15-origin-historical-page-1-3fd28cf1746bcc62.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-0-limit-15-origin-live-page-1-1e7ba861d52e1982.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-0-limit-15-origin-synthetic-page-1-1ccef7f8eb2bdf78.json",
+      "sha256": "d113b00bb05b5d5af722dd604bfad968b9346450a0202bedb86c90f492702899",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-0-limit-15-origin-unattributed-page-1-58c9d03f9137d179.json",
+      "sha256": "c3166737ee3778569db7c5c4a2518844fad4c02c7eaf7c8d75474a2bf1150cec",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-30-limit-15-origin-all-page-1-fac73470a4ea348a.json",
+      "sha256": "8fe90e4781c6818cbcf810bdb60c3213c772646743b316417407f8ba234c3e41",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-30-limit-15-origin-historical-page-1-c53086aaceb4a406.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-30-limit-15-origin-live-page-1-1d6d52084dc1fca2.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-30-limit-15-origin-synthetic-page-1-237fd8406d9afb5b.json",
+      "sha256": "d113b00bb05b5d5af722dd604bfad968b9346450a0202bedb86c90f492702899",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-30-limit-15-origin-unattributed-page-1-bf3feeb1f16b2c2d.json",
+      "sha256": "c3166737ee3778569db7c5c4a2518844fad4c02c7eaf7c8d75474a2bf1150cec",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-7-limit-15-origin-all-page-1-232f00e9ffbb6e8f.json",
+      "sha256": "8fe90e4781c6818cbcf810bdb60c3213c772646743b316417407f8ba234c3e41",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-7-limit-15-origin-historical-page-1-d033a2d505700f4a.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-7-limit-15-origin-live-page-1-7051cb660fb93d16.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-7-limit-15-origin-synthetic-page-1-5e67ed5ea35099e4.json",
+      "sha256": "d113b00bb05b5d5af722dd604bfad968b9346450a0202bedb86c90f492702899",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-7-limit-15-origin-unattributed-page-1-4fed0045c8114484.json",
+      "sha256": "c3166737ee3778569db7c5c4a2518844fad4c02c7eaf7c8d75474a2bf1150cec",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-90-limit-15-origin-all-page-1-e797cf38760a49e8.json",
+      "sha256": "8fe90e4781c6818cbcf810bdb60c3213c772646743b316417407f8ba234c3e41",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-90-limit-15-origin-historical-page-1-bfa74539cdb82218.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-90-limit-15-origin-live-page-1-e09933147b06a2f4.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-90-limit-15-origin-synthetic-page-1-64db292105781362.json",
+      "sha256": "d113b00bb05b5d5af722dd604bfad968b9346450a0202bedb86c90f492702899",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-review-days-90-limit-15-origin-unattributed-page-1-301fb0961221dc7e.json",
+      "sha256": "c3166737ee3778569db7c5c4a2518844fad4c02c7eaf7c8d75474a2bf1150cec",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-16-limit-20-page-1-06315bf2d66c935d.json",
+      "sha256": "222325723cc1f5554886c69e2cc0d3e24749c0b681a6fbb6bfc978725160179e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-17-limit-20-page-1-fc435544f78a4fcd.json",
+      "sha256": "fa0c668ccbe29518a29d6aecce0b82c0a0ffa99bf7718b1f861f939a111bbcac",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-18-limit-20-page-1-ed0a15804645396f.json",
+      "sha256": "685b9f43bd241e8656aa2ff8d2faa2210dd65fbdde487bdc00cdb1e7dc58f1ee",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-19-limit-20-page-1-2427d1ac7d2c41b8.json",
+      "sha256": "d402e347fcfd27106a4678643ddf5023893db5a128fb1360e7300fb1c1a18478",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-20-limit-20-page-1-ad5a96dc7f639f6a.json",
+      "sha256": "f6a98d83e12cad331f99ebf1fe61089ed1c71567e54247d44fc392980e841931",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-21-limit-20-page-1-42d5f9bb9ccf32ce.json",
+      "sha256": "a3f54fbb121db0b6af110ec5689b39de8f361c1b8bd94291c7b1488d55cdd33c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-22-limit-20-page-1-d24abacb2690e29e.json",
+      "sha256": "861f4c5d52fb617705555715f0c1c53ae6dcdd455ac10535ca561d5150851cdc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-23-limit-20-page-1-7b250a7d54005699.json",
+      "sha256": "9f7da4d9424cfff8bf0e617d7c2ab867cbe0d87bf483fe22679255be8b461f9b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-0-limit-15-origin-all-page-1-7e32c068dfd14c0b.json",
+      "sha256": "bb3bb6cd4a98d19b2f357dbca6c6687442fc085a8dc59f7b1b4af03693d5539b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-0-limit-15-origin-all-page-2-59be4d5372e0e8f4.json",
+      "sha256": "975c3b43b0503c04d1e63c92ddf0eb9d3b915589e2c4362a34b1dfc3edad71d9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-0-limit-15-origin-historical-page-1-9c79c6eedfd7051f.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-0-limit-15-origin-live-page-1-372702198bc0cf93.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-0-limit-15-origin-synthetic-page-1-d6d458117930e3c3.json",
+      "sha256": "bb3bb6cd4a98d19b2f357dbca6c6687442fc085a8dc59f7b1b4af03693d5539b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-0-limit-15-origin-unattributed-page-1-25043d56b02bfd6b.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-30-limit-15-origin-all-page-1-915513092b7f1ec9.json",
+      "sha256": "bb3bb6cd4a98d19b2f357dbca6c6687442fc085a8dc59f7b1b4af03693d5539b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-30-limit-15-origin-historical-page-1-f24c65f415b121d1.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-30-limit-15-origin-live-page-1-8b4f9efb3710a12b.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-30-limit-15-origin-synthetic-page-1-c1104a82ae1592a6.json",
+      "sha256": "bb3bb6cd4a98d19b2f357dbca6c6687442fc085a8dc59f7b1b4af03693d5539b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-30-limit-15-origin-unattributed-page-1-bda40ef5ae58f879.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-7-limit-15-origin-all-page-1-c804114b3b6a7cb7.json",
+      "sha256": "bb3bb6cd4a98d19b2f357dbca6c6687442fc085a8dc59f7b1b4af03693d5539b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-7-limit-15-origin-historical-page-1-241dc19bd3e9cff8.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-7-limit-15-origin-live-page-1-fdeb36515671449a.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-7-limit-15-origin-synthetic-page-1-975012e9fafc6c16.json",
+      "sha256": "bb3bb6cd4a98d19b2f357dbca6c6687442fc085a8dc59f7b1b4af03693d5539b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-7-limit-15-origin-unattributed-page-1-3c170fe74e9752aa.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-90-limit-15-origin-all-page-1-09ed5bb5600d4d16.json",
+      "sha256": "bb3bb6cd4a98d19b2f357dbca6c6687442fc085a8dc59f7b1b4af03693d5539b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-90-limit-15-origin-historical-page-1-90077bd01ba9d47b.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-90-limit-15-origin-live-page-1-99256a0caaa50f67.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-90-limit-15-origin-synthetic-page-1-bcd2778c9c97e1d0.json",
+      "sha256": "bb3bb6cd4a98d19b2f357dbca6c6687442fc085a8dc59f7b1b4af03693d5539b",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-sale-days-90-limit-15-origin-unattributed-page-1-db03ab45ea5f3f75.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-13-limit-20-page-1-951cefd0611acb64.json",
+      "sha256": "90c6d6608153a4ce74640f026e764c441003f1c60c8846287b01c59b6d10152e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-14-limit-20-page-1-a948737e4f262f6d.json",
+      "sha256": "1520ae4b7be4c79b7c0cfac1f51e14cc4fabeeeb5e1a0bc301780376b2230d3f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-15-limit-20-page-1-5acb1de1f8b470dc.json",
+      "sha256": "a55e019079aa53558538262b2128cdffb1efc762db01b635382e1e1e5f3abff5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-16-limit-20-page-1-1d4e6a07af25c6dd.json",
+      "sha256": "147e0e25d11192c82dd5d1661ede9f95d6530f44fb2c822cf472f7bfa809010d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-17-limit-20-page-1-7bb903ca17db9585.json",
+      "sha256": "00fb0353ee39a4a60289918f8a7f6cbff32c562c0e3ce5084aa4c3eb25453faa",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-18-limit-20-page-1-223f634621368a91.json",
+      "sha256": "d51f0e1cba9e22d1f34ab76392b0661406b9246e5fa65bc9db6fefc67fa15c3e",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-19-limit-20-page-1-29d3c23827fbabc1.json",
+      "sha256": "73b1dbb43b727a8a0cbbb78abecb3a2d2ddbdc39e8309419530f72fbb3b0924c",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-20-limit-20-page-1-9eddcc1ab61897c7.json",
+      "sha256": "35a31121c55999b061ce46860b6904c928180fb6a7255da8e774ab5f095fa16f",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-0-limit-15-origin-all-page-1-aefc2f6ac790e511.json",
+      "sha256": "d8c6de993ef25d24a5393cc48b25c0607ad089240d2b3798bb3fd4f0f6edc865",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-0-limit-15-origin-all-page-2-83bec0d7a3ed237d.json",
+      "sha256": "a3b915e7f2b541e9aa4ce50fb3fd36db009fff537a3d025b3b094b8b2aa4ad13",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-0-limit-15-origin-historical-page-1-0ac72280da7d5c68.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-0-limit-15-origin-live-page-1-1fe9d80bc0870299.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-0-limit-15-origin-synthetic-page-1-698e78aedc845001.json",
+      "sha256": "d8c6de993ef25d24a5393cc48b25c0607ad089240d2b3798bb3fd4f0f6edc865",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-0-limit-15-origin-unattributed-page-1-8cec670dfdf78d17.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-30-limit-15-origin-all-page-1-8782fdc8acdeb1ff.json",
+      "sha256": "d8c6de993ef25d24a5393cc48b25c0607ad089240d2b3798bb3fd4f0f6edc865",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-30-limit-15-origin-historical-page-1-e3a6aab67326eb9d.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-30-limit-15-origin-live-page-1-0c7a4bf2e5d40110.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-30-limit-15-origin-synthetic-page-1-341889d78b191a41.json",
+      "sha256": "d8c6de993ef25d24a5393cc48b25c0607ad089240d2b3798bb3fd4f0f6edc865",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-30-limit-15-origin-unattributed-page-1-140c9f4c66c33430.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-7-limit-15-origin-all-page-1-764a34d6d8012d1e.json",
+      "sha256": "d8c6de993ef25d24a5393cc48b25c0607ad089240d2b3798bb3fd4f0f6edc865",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-7-limit-15-origin-historical-page-1-16cf1335d7b583a0.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-7-limit-15-origin-live-page-1-6ac4b792e28bf8f7.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-7-limit-15-origin-synthetic-page-1-b206cec325effb7d.json",
+      "sha256": "d8c6de993ef25d24a5393cc48b25c0607ad089240d2b3798bb3fd4f0f6edc865",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-7-limit-15-origin-unattributed-page-1-4b5d022d1488ae20.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-90-limit-15-origin-all-page-1-d02437ed87e736cc.json",
+      "sha256": "d8c6de993ef25d24a5393cc48b25c0607ad089240d2b3798bb3fd4f0f6edc865",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-90-limit-15-origin-historical-page-1-c0a20dc5651d2cd5.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-90-limit-15-origin-live-page-1-f443d0489d026e38.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-90-limit-15-origin-synthetic-page-1-fb5e0303f727c55e.json",
+      "sha256": "d8c6de993ef25d24a5393cc48b25c0607ad089240d2b3798bb3fd4f0f6edc865",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/public/showcase-data/routes/workspace-ticket-days-90-limit-15-origin-unattributed-page-1-754e5911acf84dac.json",
+      "sha256": "114609972eb1ae7388cfd637e862df63a9c43adead100a42c610805e01c19fbb",
       "personal_mail_hits": 0
     },
     {
@@ -148,12 +2683,12 @@
     },
     {
       "path": "dashboard/src/actions.tsx",
-      "sha256": "5cb59e0c3653a34502f674ade812e398896d30807a36d47083dc93357c0f274c",
+      "sha256": "671d8074e3bc914df8e290370ab7cb02e85be5ffa1796cb509e3f72e0e71ad19",
       "personal_mail_hits": 0
     },
     {
       "path": "dashboard/src/main.tsx",
-      "sha256": "d6c04c6b1c9a5a80f67486ffa06b4ace3852b2989b2b65c5b8bcea1a8a146129",
+      "sha256": "8022c1f22e541d6b2e8f296924e8b36d90ef4ec493849316f93eed82d37a8361",
       "personal_mail_hits": 0
     },
     {
@@ -162,13 +2697,23 @@
       "personal_mail_hits": 0
     },
     {
+      "path": "dashboard/src/showcase.ts",
+      "sha256": "474c0d84841478e108cc544f74c0588d66c3ccff146b7f77621611664f034b6f",
+      "personal_mail_hits": 0
+    },
+    {
       "path": "dashboard/src/style.css",
-      "sha256": "e37b04143b63be46f7906b910cb1a0098ab83e577f35bfd796e41df296aba2cf",
+      "sha256": "7c1a36b6197ef47b1a5d52a233e120e0d47e79d0fae66ff08535612519ae34ce",
       "personal_mail_hits": 0
     },
     {
       "path": "dashboard/src/ui.tsx",
-      "sha256": "7e048cfab6e716a07d3d7f1d0a570ae54fdfa2603df9c9021334afeeae0e61a5",
+      "sha256": "594b983c61abd52578824522a39328ef643e9fc89397c899074b67264d2793bc",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/src/vite-env.d.ts",
+      "sha256": "e65e93863214867ffdf4a016f9ec4b1a86828e6de66c19882d3feeeaf7e7a12a",
       "personal_mail_hits": 0
     },
     {
@@ -179,6 +2724,11 @@
     {
       "path": "dashboard/tsconfig.json",
       "sha256": "ff887f6c66fff55465e24024e618099f2135297bd43ec3f291af0cb15beb3381",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "dashboard/wrangler.toml",
+      "sha256": "21ca6a3b22011080d4a2a936186eceba2b866b582dc36f7ced1ab32d329a88a7",
       "personal_mail_hits": 0
     },
     {
@@ -1103,7 +3653,7 @@
     },
     {
       "path": "docs/phase-9-roadmap.md",
-      "sha256": "e9db51c5e3c9bbd9b19712e082facd36b91eadf18f83ea9d24fed709780f6320",
+      "sha256": "b714d34f53b7c537500559baaaa12ed0a0e7dbc0d1c531c2e983e15b892453d6",
       "personal_mail_hits": 0
     },
     {
@@ -1153,12 +3703,17 @@
     },
     {
       "path": "docs/phase-9e-customer-exposure-readiness.md",
-      "sha256": "09152a74469e370de8f4b807c3cc82040ea6ff02099c98fb559a1906136e3b5e",
+      "sha256": "c35c1e460fa52906b722995c91a3f62dee70f14896790a2e4b4faf830864f1d2",
       "personal_mail_hits": 0
     },
     {
       "path": "docs/phase-9e-disaster-recovery.md",
       "sha256": "eebfa62b03686a26c2b092f3cbf471aa2ecb916c3fc5088f80c1821fa6ff19a5",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9e-public-verification.md",
+      "sha256": "da279956ded13bfbeeadc71baa3daeb34060edcb4d7df9dca5975c8bffe5f92a",
       "personal_mail_hits": 0
     },
     {
@@ -1184,6 +3739,21 @@
     {
       "path": "docs/phase-9e1-security-remediation.md",
       "sha256": "d743d5949c753ffcc9d296bdfa2a9a653eb5933692dc5a829a038e559169d6d7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9f-feasibility-proposal.md",
+      "sha256": "f73d21d55503cd8bd4dfc12315833e4d1268a5b10d2e69c0a4011cf51a255b7a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9f-public-showcase.md",
+      "sha256": "be89bec13bc46296fc3d440e196b8b01d1145f5c08e5d3dd4c246bc4eed72d41",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/phase-9f-supervised-walkthrough.md",
+      "sha256": "49a7837d3c3cb55f3fbaa53ebe7444e4c4d13dc6da23a1f94ef7ac78994fe302",
       "personal_mail_hits": 0
     },
     {
@@ -1267,6 +3837,11 @@
       "personal_mail_hits": 0
     },
     {
+      "path": "docs/superpowers/plans/2026-12-04-phase-9f-showcase.md",
+      "sha256": "309889ceebe9e63e22db19fab983eaf770558b1ca84a3e123ccd5decd3def618",
+      "personal_mail_hits": 0
+    },
+    {
       "path": "docs/superpowers/specs/2026-12-04-phase-9b-greenfield-deployment-design.md",
       "sha256": "b21448f85136f836b926f03c40f5f6b0a9cf953b2f4ead8fc794cd719fc3873b",
       "personal_mail_hits": 0
@@ -1279,6 +3854,11 @@
     {
       "path": "docs/superpowers/specs/2026-12-04-phase-9e-security-reliability-design.md",
       "sha256": "9e83337e074518ae20b3ef0473afd784be88e93fa4f7cc806811a24b72c957cf",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "docs/superpowers/specs/2026-12-04-phase-9f-showcase-design.md",
+      "sha256": "b9cd22857e48f74970d1723542ddbd9c2a4f33bcc2ff911cf6c5964ab7d94468",
       "personal_mail_hits": 0
     },
     {
@@ -1438,7 +4018,7 @@
     },
     {
       "path": "eval/results/phase-9d-release-candidate.json",
-      "sha256": "2a66db7082b79454227403d5fb58865ff7857d653d8ccb65f74f500503236847",
+      "sha256": "c71d5ddac228e6c7a91cade3ae1ab9a322fa901e1527860c8c402b783303fc8d",
       "personal_mail_hits": 0
     },
     {
@@ -1558,7 +4138,7 @@
     },
     {
       "path": "eval/results/phase-9e-release-candidate.json",
-      "sha256": "2a66db7082b79454227403d5fb58865ff7857d653d8ccb65f74f500503236847",
+      "sha256": "c71d5ddac228e6c7a91cade3ae1ab9a322fa901e1527860c8c402b783303fc8d",
       "personal_mail_hits": 0
     },
     {
@@ -1624,6 +4204,51 @@
     {
       "path": "eval/results/phase-9e1-trivy-dashboard.json",
       "sha256": "4a070941bceaff66b94dcce9c08298e4bcc9ae3e21f52caf6d0df1d00b3b90de",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9f-public-screenshots/desktop-filtered-synthetic.png",
+      "sha256": "bc1d3a0e0f8254511d22ceaf71b8b5722f7aaa20354415ca218678a5b2180328",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9f-public-screenshots/desktop-finance-detail.png",
+      "sha256": "ec5ba6db9bbe4ae0c2afaa8d7841c5a1cd4b12333d59b4d8c64517273d31fb9a",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9f-public-screenshots/desktop-monitoring.png",
+      "sha256": "b11e83cdab4c93fb57ef1d868729e1e7a7ae52974cbc262e7cfbe4b36314af39",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9f-public-screenshots/desktop-overview.png",
+      "sha256": "db0cd6078a425881ae18374c12c18faded13cf9b8548aa500c201224ace805e7",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9f-public-screenshots/mobile-inbox.png",
+      "sha256": "85ce696edb6d25e5aab0a83d3a38e359eb8913e921ffcec5fdf1455688300552",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9f-public-screenshots/mobile-overview.png",
+      "sha256": "21502e77908330693b64a450f2e079a71c72d58ca0085882d6b9e0ae742190c9",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9f-public-verification.json",
+      "sha256": "5208b8e637c2e58e198d596ead428bcb3d9ced668b7fbb1bdef6c2c6686a6bd4",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9f-sanitization-scan.json",
+      "sha256": "d57763b6ac04f19dedb25141c60bc479624ec71724c2ba640850fcd9ab826a51",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "eval/results/phase-9f-showcase-verification.json",
+      "sha256": "e243b1175ec52d02422f8332b0d7a8a98f17c40d2f02b510dd0330a3c01c80dc",
       "personal_mail_hits": 0
     },
     {
@@ -1992,6 +4617,11 @@
       "personal_mail_hits": 0
     },
     {
+      "path": "scripts/export_phase_9f_showcase_fixtures.py",
+      "sha256": "0b9cad75b61499d32ed8d63c9e7958d2947c59a5c2d64044f9fe3757d0fd6ec6",
+      "personal_mail_hits": 0
+    },
+    {
       "path": "scripts/force_phase_9c_harness.py",
       "sha256": "2ad8531ac50be9f8c7fa8f78b820ec37ab2537527eeb748239bdf93e559468dc",
       "personal_mail_hits": 0
@@ -2083,7 +4713,7 @@
     },
     {
       "path": "scripts/package_phase_9d_release.py",
-      "sha256": "beb09f337fa883d453cc4e07bf10e35c9c47cb156f3dcafca959da0c5f833c8b",
+      "sha256": "beebc720fda12f098c391c3a657ea9819af1d2958fa59f0f07adfc6c86286c08",
       "personal_mail_hits": 0
     },
     {
@@ -2257,6 +4887,11 @@
       "personal_mail_hits": 0
     },
     {
+      "path": "scripts/scan_phase_9f_showcase_sanitization.py",
+      "sha256": "94f9e7776f3cc1ede8f05696447f1d04749380000f2fe3b1990ae28c1509882f",
+      "personal_mail_hits": 0
+    },
+    {
       "path": "scripts/snapshot-monitor-workflows.ps1",
       "sha256": "7bf8506a14af836152252577b93fb4df54c35247b12658c37d33fc9d7e101bb3",
       "personal_mail_hits": 0
@@ -2339,6 +4974,16 @@
     {
       "path": "scripts/verify-workflow-parity.py",
       "sha256": "feeb6fa70ecf26b7c8f01327507101ef8077bb8776fbd51e9677c5ed98eef7be",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify_phase_9f_public_deploy.mjs",
+      "sha256": "41f71898b0cd01a5b98ba1dcf1a703aba80ea0bdd8c7be2ae5d37d7079d5ea9d",
+      "personal_mail_hits": 0
+    },
+    {
+      "path": "scripts/verify_phase_9f_showcase.py",
+      "sha256": "e98097f5bc99843424ee7d76f248227d37241318e0c24ba5e90e36cc592f3241",
       "personal_mail_hits": 0
     },
     {

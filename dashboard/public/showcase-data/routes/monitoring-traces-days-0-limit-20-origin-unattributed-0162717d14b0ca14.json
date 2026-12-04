@@ -1,0 +1,127 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T18:29:53.845492+00:00",
+      "origin": "unattributed",
+      "trace": "approval:57"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T18:29:53.845492+00:00",
+      "origin": "unattributed",
+      "trace": "approval:58"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T16:57:24.622933+00:00",
+      "origin": "unattributed",
+      "trace": "approval:43"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T16:57:24.622933+00:00",
+      "origin": "unattributed",
+      "trace": "approval:44"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:45:20.516343+00:00",
+      "origin": "unattributed",
+      "trace": "approval:42"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:45:12.729056+00:00",
+      "origin": "unattributed",
+      "trace": "approval:41"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:45:05.057711+00:00",
+      "origin": "unattributed",
+      "trace": "approval:40"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:44:57.118405+00:00",
+      "origin": "unattributed",
+      "trace": "approval:39"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:42:21.409346+00:00",
+      "origin": "unattributed",
+      "trace": "crm:33"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:41:48.418750+00:00",
+      "origin": "unattributed",
+      "trace": "crm:29"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:41:40.539165+00:00",
+      "origin": "unattributed",
+      "trace": "document:48"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:41:39.409801+00:00",
+      "origin": "unattributed",
+      "trace": "document:47"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:41:38.290701+00:00",
+      "origin": "unattributed",
+      "trace": "document:46"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:41:37.216400+00:00",
+      "origin": "unattributed",
+      "trace": "document:45"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:41:36.132594+00:00",
+      "origin": "unattributed",
+      "trace": "document:44"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:39:27.284000+00:00",
+      "origin": "unattributed",
+      "trace": "approval:36"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:39:19.348530+00:00",
+      "origin": "unattributed",
+      "trace": "approval:35"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:39:11.193600+00:00",
+      "origin": "unattributed",
+      "trace": "approval:34"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:39:02.494471+00:00",
+      "origin": "unattributed",
+      "trace": "approval:33"
+    },
+    {
+      "association": "unlinked",
+      "occurred_at": "2026-12-04T15:36:22.801846+00:00",
+      "origin": "unattributed",
+      "trace": "crm:26"
+    }
+  ],
+  "limit": 20,
+  "page": 1
+}

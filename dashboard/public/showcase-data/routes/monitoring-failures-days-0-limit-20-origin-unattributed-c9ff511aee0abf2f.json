@@ -1,0 +1,22 @@
+{
+  "has_next": false,
+  "items": [
+    {
+      "attempt": 1,
+      "audit": false,
+      "eligibility": "no_open_queue_record",
+      "error_category": "processing_error",
+      "event_key": "document:31",
+      "execution_id": null,
+      "occurred_at": "2026-12-04T15:25:31.327798+00:00",
+      "origin": "unattributed",
+      "record_id": 31,
+      "resource": "invoice",
+      "stage": "document_processing",
+      "state": "failed",
+      "trace": "document:31"
+    }
+  ],
+  "limit": 20,
+  "page": 1
+}

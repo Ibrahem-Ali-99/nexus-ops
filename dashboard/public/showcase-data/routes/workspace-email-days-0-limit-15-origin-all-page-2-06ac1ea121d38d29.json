@@ -1,0 +1,214 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "operations",
+        "priority": "normal",
+        "routing": "processing"
+      },
+      "occurred_at": "2026-12-04T15:39:11.194981+00:00",
+      "origin": "synthetic",
+      "record_id": 123,
+      "resource": "email",
+      "status": "processing",
+      "title": "Email #123"
+    },
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "operations",
+        "priority": "normal",
+        "routing": "processing"
+      },
+      "occurred_at": "2026-12-04T15:39:02.497235+00:00",
+      "origin": "synthetic",
+      "record_id": 122,
+      "resource": "email",
+      "status": "processing",
+      "title": "Email #122"
+    },
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "support",
+        "priority": "normal",
+        "routing": "succeeded",
+        "ticket": 17
+      },
+      "occurred_at": "2026-12-04T15:36:07.038283+00:00",
+      "origin": "synthetic",
+      "record_id": 115,
+      "resource": "email",
+      "status": "succeeded",
+      "title": "Email #115"
+    },
+    {
+      "attributes": {
+        "attachments": "none"
+      },
+      "occurred_at": "2026-12-04T15:36:02.412708+00:00",
+      "origin": "synthetic",
+      "record_id": 113,
+      "resource": "email",
+      "status": "received",
+      "title": "Email #113"
+    },
+    {
+      "attributes": {
+        "attachments": "none"
+      },
+      "occurred_at": "2026-12-04T15:35:56.844009+00:00",
+      "origin": "synthetic",
+      "record_id": 112,
+      "resource": "email",
+      "status": "received",
+      "title": "Email #112"
+    },
+    {
+      "attributes": {
+        "attachments": "none"
+      },
+      "occurred_at": "2026-12-04T15:35:55.296173+00:00",
+      "origin": "synthetic",
+      "record_id": 110,
+      "resource": "email",
+      "status": "received",
+      "title": "Email #110"
+    },
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "support",
+        "priority": "high",
+        "routing": "succeeded",
+        "ticket": 16
+      },
+      "occurred_at": "2026-12-04T15:35:54.715402+00:00",
+      "origin": "synthetic",
+      "record_id": 109,
+      "resource": "email",
+      "status": "succeeded",
+      "title": "Email #109"
+    },
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "support",
+        "priority": "normal",
+        "routing": "succeeded",
+        "ticket": 15
+      },
+      "occurred_at": "2026-12-04T15:35:54.140766+00:00",
+      "origin": "synthetic",
+      "record_id": 108,
+      "resource": "email",
+      "status": "succeeded",
+      "title": "Email #108"
+    },
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "sales",
+        "inquiry": 18,
+        "priority": "normal",
+        "routing": "succeeded"
+      },
+      "occurred_at": "2026-12-04T15:35:51.448564+00:00",
+      "origin": "synthetic",
+      "record_id": 107,
+      "resource": "email",
+      "status": "succeeded",
+      "title": "Email #107"
+    },
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "sales",
+        "inquiry": 17,
+        "priority": "normal",
+        "routing": "succeeded"
+      },
+      "occurred_at": "2026-12-04T15:35:48.705275+00:00",
+      "origin": "synthetic",
+      "record_id": 106,
+      "resource": "email",
+      "status": "succeeded",
+      "title": "Email #106"
+    },
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "sales",
+        "inquiry": 16,
+        "priority": "normal",
+        "routing": "succeeded"
+      },
+      "occurred_at": "2026-12-04T15:35:46.042604+00:00",
+      "origin": "synthetic",
+      "record_id": 105,
+      "resource": "email",
+      "status": "succeeded",
+      "title": "Email #105"
+    },
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "operations",
+        "priority": "normal",
+        "routing": "processing"
+      },
+      "occurred_at": "2026-12-04T15:32:34.463133+00:00",
+      "origin": "synthetic",
+      "record_id": 104,
+      "resource": "email",
+      "status": "processing",
+      "title": "Email #104"
+    },
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "operations",
+        "priority": "normal",
+        "routing": "processing"
+      },
+      "occurred_at": "2026-12-04T15:32:26.273038+00:00",
+      "origin": "synthetic",
+      "record_id": 103,
+      "resource": "email",
+      "status": "processing",
+      "title": "Email #103"
+    },
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "operations",
+        "priority": "normal",
+        "routing": "processing"
+      },
+      "occurred_at": "2026-12-04T15:32:18.014919+00:00",
+      "origin": "synthetic",
+      "record_id": 102,
+      "resource": "email",
+      "status": "processing",
+      "title": "Email #102"
+    },
+    {
+      "attributes": {
+        "attachments": "none",
+        "classification": "operations",
+        "priority": "normal",
+        "routing": "processing"
+      },
+      "occurred_at": "2026-12-04T15:32:09.707190+00:00",
+      "origin": "synthetic",
+      "record_id": 101,
+      "resource": "email",
+      "status": "processing",
+      "title": "Email #101"
+    }
+  ],
+  "limit": 15,
+  "page": 2
+}

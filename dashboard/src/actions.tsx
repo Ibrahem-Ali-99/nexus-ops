@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { ApiError, Badge, Panel, QueryState, api, display, formatTime, useQuery } from './ui';
+import { isShowcase } from './showcase';
 
 type AuditEvent = { event_id: number; actor: string; action: string; outcome: string; occurred_at: string; recovery_status?: string };
 type Capabilities = { enabled: boolean; actions: string[]; history: AuditEvent[]; version?: string; csrf?: string };
@@ -46,6 +47,10 @@ export function ActionPanel({ resource, id, refresh, expire, onComplete }: {
   const [choice, setChoice] = useState<{ action: string; version: string; key: string; csrf: string }>();
 
   function choose(action: string) {
+    if (isShowcase) {
+      setError('Operator mutations are disabled in the public showcase. Approval history below is precomputed.');
+      return;
+    }
     if (!result.data?.version || !result.data.csrf) return;
     setChoice({ action, version: result.data.version, key: crypto.randomUUID(), csrf: result.data.csrf });
     setError('');
@@ -54,6 +59,10 @@ export function ActionPanel({ resource, id, refresh, expire, onComplete }: {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isShowcase) {
+      setError('Operator mutations are disabled in the public showcase.');
+      return;
+    }
     if (!choice || pending) return;
     setPending(true);
     setError('');
@@ -78,15 +87,18 @@ export function ActionPanel({ resource, id, refresh, expire, onComplete }: {
   }
 
   if (!result.data) return result.error ? <Panel title="Operator actions"><QueryState error={result.error} /></Panel> : null;
-  const { actions, history } = result.data;
-  if (!actions.length && !history.length) return null;
-  return <Panel title="Operator actions">
+  const actions = isShowcase ? [] : result.data.actions;
+  const history = result.data.history;
+  if (!actions.length && !history.length && !isShowcase) return null;
+  return <Panel title={isShowcase ? 'Approval / action history' : 'Operator actions'} note={isShowcase ? 'Precomputed history only. Live decisions are unavailable here.' : undefined}>
+    {isShowcase && error && <p className="message error" role="alert">{error}</p>}
     {!!actions.length && <div className="segments">{actions.map(action =>
       <button key={action} onClick={() => choose(action)}>{labels[action] || display(action)}</button>)}</div>}
     {!!history.length && <ol className="operator-events">{history.map(item => <li key={item.event_id}>
       <span><strong>{labels[item.action] || display(item.action)}</strong><small>{item.actor} · {formatTime(item.occurred_at)} · #{item.event_id}</small></span>
       <Badge value={item.recovery_status || item.outcome} />
     </li>)}</ol>}
+    {isShowcase && !history.length && <div className="empty">No precomputed approval events for this record.</div>}
     <dialog ref={dialog} className="action-dialog" onCancel={event => { if (pending) event.preventDefault(); }}>
       {choice && <form key={choice.key} onSubmit={submit}>
         <h2>{labels[choice.action]}</h2>

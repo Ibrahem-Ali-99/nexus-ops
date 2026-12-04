@@ -1,0 +1,168 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {
+          "email": 127
+        },
+        "event_id": 12000000000021,
+        "occurred_at": "2026-12-04T15:41:48.419902+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 106
+        },
+        "event_id": 12000000000017,
+        "occurred_at": "2026-12-04T15:35:48.705275+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "crm_queue": 23
+        },
+        "event_id": 15000000000023,
+        "occurred_at": "2026-12-04T15:35:48.704520+00:00",
+        "section": "crm_mappings",
+        "status": "pending",
+        "title": "sales_lead"
+      },
+      {
+        "attributes": {},
+        "event_id": 14000000000039,
+        "occurred_at": "2026-12-04T15:35:48.704520+00:00",
+        "section": "sales_audit",
+        "status": "recorded",
+        "title": "sales_inquiry_processed"
+      },
+      {
+        "attributes": {},
+        "event_id": 14000000000038,
+        "occurred_at": "2026-12-04T15:35:48.704520+00:00",
+        "section": "sales_audit",
+        "status": "recorded",
+        "title": "lead_qualified"
+      },
+      {
+        "attributes": {
+          "draft_preview": "Suggested follow-up: thank the contact, confirm the requested product or service, and propose the next qualification step. Do not send automatically.",
+          "draft_state": "review_required",
+          "due_at": "2026-12-09T15:35:48.70452+00:00",
+          "priority": "normal"
+        },
+        "event_id": 13000000000017,
+        "occurred_at": "2026-12-04T15:35:48.704520+00:00",
+        "section": "follow_up",
+        "status": "open",
+        "title": "Follow-up task #17"
+      },
+      {
+        "attributes": {
+          "email": 85
+        },
+        "event_id": 12000000000014,
+        "occurred_at": "2026-12-04T15:28:49.279179+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 62
+        },
+        "event_id": 12000000000011,
+        "occurred_at": "2026-12-04T15:20:58.029039+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 47
+        },
+        "event_id": 12000000000008,
+        "occurred_at": "2026-12-04T15:12:12.632490+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 32
+        },
+        "event_id": 12000000000005,
+        "occurred_at": "2026-12-04T15:06:17.013726+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 17
+        },
+        "event_id": 12000000000002,
+        "occurred_at": "2026-12-04T15:00:42.686076+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "crm_queue": 1
+        },
+        "event_id": 15000000000001,
+        "occurred_at": "2026-12-04T15:00:42.685313+00:00",
+        "section": "crm_mappings",
+        "status": "pending",
+        "title": "contact"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "crm_state": "pending",
+      "currency": "USD",
+      "customer": "Riley Chen",
+      "email": 106,
+      "extraction": "valid",
+      "lead": 19,
+      "lifecycle": "qualified",
+      "organization": "Orbit Support Desk",
+      "priority": "normal",
+      "product": "Enterprise",
+      "qualification_reason": "EXPLICIT_BUDGET_OR_TIMELINE_WITH_PRODUCT_INTEREST",
+      "timeline": "60 days"
+    },
+    "occurred_at": "2026-12-04T15:35:48.704520+00:00",
+    "origin": "synthetic",
+    "record_id": 17,
+    "resource": "sale",
+    "status": "qualified",
+    "title": "Inquiry #17"
+  },
+  "sections": [
+    {
+      "count": 2,
+      "section": "crm_mappings"
+    },
+    {
+      "count": 1,
+      "section": "follow_up"
+    },
+    {
+      "count": 7,
+      "section": "interactions"
+    },
+    {
+      "count": 2,
+      "section": "sales_audit"
+    }
+  ]
+}

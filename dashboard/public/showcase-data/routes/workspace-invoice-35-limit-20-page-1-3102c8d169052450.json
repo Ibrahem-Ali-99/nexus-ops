@@ -1,0 +1,111 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {},
+        "event_id": 8000000110001,
+        "occurred_at": "2026-12-04T15:30:48.664199+00:00",
+        "section": "discrepancies",
+        "status": "review",
+        "title": "MISSING_PURCHASE_ORDER"
+      },
+      {
+        "attributes": {
+          "receipt_lines": 0,
+          "receipts": 0
+        },
+        "event_id": 7000000000011,
+        "occurred_at": "2026-12-04T15:30:48.664199+00:00",
+        "section": "matching",
+        "status": "missing_purchase_order",
+        "title": "Purchase order and goods receipts"
+      },
+      {
+        "attributes": {},
+        "event_id": 9000000000032,
+        "occurred_at": "2026-12-04T15:28:41.336613+00:00",
+        "section": "invoice_audit",
+        "status": "validated",
+        "title": "invoice_processed"
+      },
+      {
+        "attributes": {
+          "latency_ms": 5,
+          "method": "pdf_text"
+        },
+        "event_id": 6000000000035,
+        "occurred_at": "2026-12-04T15:28:41.336613+00:00",
+        "section": "document_processing",
+        "status": "validated",
+        "title": "Extraction attempt"
+      },
+      {
+        "attributes": {
+          "currency": "USD",
+          "discount": "0.0000",
+          "line": 1,
+          "line_total": "12.5000",
+          "quantity": "1.000000",
+          "tax": "0.0000",
+          "unit_price": "12.500000"
+        },
+        "event_id": 5000000000038,
+        "occurred_at": "2026-12-04T15:28:41.336613+00:00",
+        "section": "line_items",
+        "status": "recorded",
+        "title": "Line 1"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "amount": "14.7500",
+      "approval_state": "not_required",
+      "currency": "USD",
+      "discount": "0.0000",
+      "document": 35,
+      "document_status": "validated",
+      "due_date": "2026-12-10",
+      "extraction_method": "pdf_text",
+      "integrity": "valid",
+      "invoice_date": "2026-11-10",
+      "invoice_number": "INV-9C-NOPO-78ab9f06",
+      "processing": "validated",
+      "subtotal": "12.5000",
+      "supplier": "Cedar Ridge Parts",
+      "tax": "2.2500",
+      "validation": "valid"
+    },
+    "occurred_at": "2026-12-04T15:28:41.336613+00:00",
+    "origin": "unattributed",
+    "record_id": 35,
+    "resource": "invoice",
+    "status": "missing_purchase_order",
+    "title": "Invoice #35"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "discrepancies"
+    },
+    {
+      "count": 1,
+      "section": "document_processing"
+    },
+    {
+      "count": 1,
+      "section": "invoice_audit"
+    },
+    {
+      "count": 1,
+      "section": "line_items"
+    },
+    {
+      "count": 1,
+      "section": "matching"
+    }
+  ]
+}

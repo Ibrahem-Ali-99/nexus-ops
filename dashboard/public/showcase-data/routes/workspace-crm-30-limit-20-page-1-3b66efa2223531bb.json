@@ -1,0 +1,22 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "attempts": 0,
+      "entity": "sales_lead",
+      "inquiry": 21
+    },
+    "occurred_at": "2026-12-04T15:41:48.418750+00:00",
+    "origin": "synthetic",
+    "record_id": 30,
+    "resource": "crm",
+    "status": "pending",
+    "title": "CRM queue #30"
+  },
+  "sections": []
+}

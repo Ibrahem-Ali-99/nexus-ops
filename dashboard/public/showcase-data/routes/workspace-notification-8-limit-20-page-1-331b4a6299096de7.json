@@ -1,0 +1,40 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {
+          "attempts": 0,
+          "eligibility": "isolated"
+        },
+        "event_id": 20000000000008,
+        "occurred_at": "2026-12-04T15:42:52.120216+00:00",
+        "section": "notification_delivery",
+        "status": "pending",
+        "title": "Notification delivery"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "attempts": 0,
+      "available_at": "2026-12-04T15:42:52.120216+00:00",
+      "eligibility": "isolated",
+      "event": "business_approval_required"
+    },
+    "occurred_at": "2026-12-04T15:42:52.120216+00:00",
+    "origin": "synthetic",
+    "record_id": 8,
+    "resource": "notification",
+    "status": "pending",
+    "title": "Notification #8"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "notification_delivery"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {},
+        "event_id": 11000000000026,
+        "occurred_at": "2026-12-04T15:42:52.120216+00:00",
+        "section": "approval_history",
+        "status": "recorded",
+        "title": "created"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "email": 140,
+      "entity": "human_review",
+      "expires_at": "2026-12-04T16:42:52.120216+00:00",
+      "requested_action": "approve"
+    },
+    "occurred_at": "2026-12-04T15:42:52.120216+00:00",
+    "origin": "synthetic",
+    "record_id": 38,
+    "resource": "approval",
+    "status": "expired",
+    "title": "Approval #38"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "approval_history"
+    }
+  ]
+}

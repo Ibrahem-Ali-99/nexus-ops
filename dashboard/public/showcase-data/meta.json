@@ -1,0 +1,20 @@
+{
+  "phase": "9F",
+  "kind": "public_showcase_fixtures",
+  "generated_at": "2026-12-04T20:03:38+00:00",
+  "source": {
+    "project": "nexus-ops-9b-greenfield",
+    "dashboard_host": "127.0.0.1 (export only; not published)",
+    "label": "Sanitized precomputed records from verified NEXUS OPS workflows",
+    "live_ai_workflows": false,
+    "acceptance_evidence": "eval/results/phase-9c-acceptance-results.json"
+  },
+  "disclosure": "This public environment uses precomputed, sanitized business records. It does not execute live AI workflows and does not connect to operational infrastructure.",
+  "links": {
+    "github": "https://github.com/Ibrahem-Ali-99/nexus-ops",
+    "ci": "https://github.com/Ibrahem-Ali-99/nexus-ops/actions",
+    "acceptance": "https://github.com/Ibrahem-Ali-99/nexus-ops/blob/main/docs/phase-9c-end-to-end-acceptance.md"
+  },
+  "route_count": 502,
+  "errors": []
+}

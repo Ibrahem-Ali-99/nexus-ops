@@ -1,0 +1,21 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "email": 138,
+      "failure_code": "UNSUPPORTED_CATEGORY_EVIDENCE"
+    },
+    "occurred_at": "2026-12-04T15:42:31.949583+00:00",
+    "origin": "synthetic",
+    "record_id": 1000000000095,
+    "resource": "error",
+    "status": "review",
+    "title": "Classification attempt #95"
+  },
+  "sections": []
+}

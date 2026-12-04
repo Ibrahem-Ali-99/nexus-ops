@@ -1,0 +1,81 @@
+{
+  "deadlines": [],
+  "delivery": [],
+  "groups": [
+    {
+      "count": 26,
+      "metric": "approvals",
+      "origin": "unattributed",
+      "status": "expired"
+    },
+    {
+      "count": 7,
+      "metric": "approvals",
+      "origin": "unattributed",
+      "status": "approved"
+    },
+    {
+      "count": 5,
+      "metric": "approvals",
+      "origin": "unattributed",
+      "status": "rejected"
+    },
+    {
+      "count": 9,
+      "metric": "crm",
+      "origin": "unattributed",
+      "status": "pending"
+    },
+    {
+      "count": 22,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "not_reconciled"
+    },
+    {
+      "count": 7,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "missing_purchase_order"
+    },
+    {
+      "count": 4,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "human_review_required"
+    },
+    {
+      "count": 4,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "missing_goods_receipt"
+    },
+    {
+      "count": 4,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "price_mismatch"
+    },
+    {
+      "count": 2,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "matched"
+    },
+    {
+      "count": 2,
+      "metric": "invoices",
+      "origin": "unattributed",
+      "status": "quantity_mismatch"
+    }
+  ],
+  "overdue": {
+    "milestones": 0,
+    "tickets": 0
+  },
+  "snapshot": {
+    "latest_at": "2026-12-04T18:29:53.845492+00:00",
+    "refreshed_at": "2026-12-04T20:04:15.497673+00:00"
+  },
+  "trend": []
+}

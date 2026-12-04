@@ -1,0 +1,152 @@
+{
+  "has_next": false,
+  "items": [
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "sales_lead",
+        "inquiry": 11
+      },
+      "occurred_at": "2026-12-04T15:20:58.027885+00:00",
+      "origin": "synthetic",
+      "record_id": 15,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #15"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:20:58.027885+00:00",
+      "origin": "unattributed",
+      "record_id": 14,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #14"
+    },
+    {
+      "attributes": {
+        "attempts": 1,
+        "entity": "support_ticket",
+        "failure_code": "service_unavailable",
+        "http_status": 503,
+        "retry_at": "2026-12-04T15:12:32.08832+00:00",
+        "ticket": 8
+      },
+      "occurred_at": "2026-12-04T15:12:30.088320+00:00",
+      "origin": "synthetic",
+      "record_id": 12,
+      "resource": "crm",
+      "status": "retryable_failure",
+      "title": "CRM queue #12"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "sales_lead",
+        "inquiry": 8
+      },
+      "occurred_at": "2026-12-04T15:12:12.631715+00:00",
+      "origin": "synthetic",
+      "record_id": 11,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #11"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:12:12.631715+00:00",
+      "origin": "unattributed",
+      "record_id": 10,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #10"
+    },
+    {
+      "attributes": {
+        "attempts": 1,
+        "entity": "support_ticket",
+        "failure_code": "service_unavailable",
+        "http_status": 503,
+        "retry_at": "2026-12-04T15:06:34.987557+00:00",
+        "ticket": 5
+      },
+      "occurred_at": "2026-12-04T15:06:32.987557+00:00",
+      "origin": "synthetic",
+      "record_id": 8,
+      "resource": "crm",
+      "status": "retryable_failure",
+      "title": "CRM queue #8"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "sales_lead",
+        "inquiry": 5
+      },
+      "occurred_at": "2026-12-04T15:06:17.012778+00:00",
+      "origin": "synthetic",
+      "record_id": 7,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #7"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:06:17.012778+00:00",
+      "origin": "unattributed",
+      "record_id": 6,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #6"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "sales_lead",
+        "inquiry": 2
+      },
+      "occurred_at": "2026-12-04T15:00:42.685313+00:00",
+      "origin": "synthetic",
+      "record_id": 3,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #3"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:00:42.685313+00:00",
+      "origin": "unattributed",
+      "record_id": 2,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #2"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "contact",
+        "inquiry": 2
+      },
+      "occurred_at": "2026-12-04T15:00:42.685313+00:00",
+      "origin": "synthetic",
+      "record_id": 1,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #1"
+    }
+  ],
+  "limit": 15,
+  "page": 2
+}

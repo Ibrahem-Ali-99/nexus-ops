@@ -1,0 +1,51 @@
+{
+  "services": [
+    {
+      "checked_at": "2026-12-04T20:03:38+00:00",
+      "last_success_at": null,
+      "name": "PostgreSQL",
+      "status": "not_probed"
+    },
+    {
+      "checked_at": "2026-12-04T20:03:38+00:00",
+      "last_success_at": null,
+      "name": "n8n",
+      "status": "not_probed"
+    },
+    {
+      "checked_at": "2026-12-04T20:03:38+00:00",
+      "last_success_at": null,
+      "name": "Ollama",
+      "status": "not_probed"
+    },
+    {
+      "checked_at": "2026-12-04T20:03:38+00:00",
+      "last_success_at": null,
+      "name": "EspoCRM",
+      "status": "not_probed"
+    },
+    {
+      "checked_at": "2026-12-04T20:03:38+00:00",
+      "last_success_at": null,
+      "name": "Dashboard API",
+      "status": "not_probed"
+    },
+    {
+      "checked_at": "2026-12-04T20:03:38+00:00",
+      "last_success_at": null,
+      "name": "EspoCRM database",
+      "status": "not_probed"
+    },
+    {
+      "checked_at": "2026-12-04T20:03:38+00:00",
+      "last_success_at": null,
+      "name": "EspoCRM daemon",
+      "status": "not_probed"
+    }
+  ],
+  "showcase": {
+    "live_services": false,
+    "mode": "precomputed",
+    "note": "Public showcase serves a frozen health snapshot. Live infrastructure is not connected."
+  }
+}

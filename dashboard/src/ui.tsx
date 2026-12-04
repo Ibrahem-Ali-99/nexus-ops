@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Server } from "lucide-react";
+import { isShowcase, showcaseApi, ShowcaseError } from './showcase';
 
 type Service = { name: string; status: string };
 
@@ -20,6 +21,14 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  if (isShowcase) {
+    try {
+      return await showcaseApi<T>(path, init);
+    } catch (problem) {
+      if (problem instanceof ShowcaseError) throw new ApiError(problem.status, problem.message, problem.outcome);
+      throw problem;
+    }
+  }
   const response = await fetch('/api/' + path, { ...init, cache: 'no-store' });
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));

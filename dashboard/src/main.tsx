@@ -8,6 +8,7 @@ import {
 import { api, ApiError, AppLink, Badge, countFormat, display, formatTime, Panel, QueryState, statusTone, useQuery } from './ui';
 import { BusinessPage, pages, recordPath } from './workspace';
 import { Monitoring, monitoringSections } from './monitoring';
+import { isShowcase, loadShowcaseMeta, type ShowcaseMeta } from './showcase';
 import './style.css';
 
 type Group = { metric: string; status: string; origin: string; count: number };
@@ -21,7 +22,30 @@ type ActivityItem = { metric: string; record_id: number; occurred_at: string; or
 const dayLabel = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 function Brand() {
-  return <div className="brand"><div className="brand-icon"><Workflow size={22} /></div><div>NEXUS OPS<span>Operations workspace</span></div></div>;
+  return <div className="brand"><div className="brand-icon"><Workflow size={22} /></div><div>NEXUS OPS<span>{isShowcase ? 'Public showcase' : 'Operations workspace'}</span></div></div>;
+}
+
+function ShowcaseBanner({ meta }: { meta?: ShowcaseMeta }) {
+  if (!isShowcase) return null;
+  const disclosure = meta?.disclosure
+    || 'This public environment uses precomputed, sanitized business records. It does not execute live AI workflows.';
+  const links = meta?.links || {
+    github: 'https://github.com/Ibrahem-Ali-99/nexus-ops',
+    ci: 'https://github.com/Ibrahem-Ali-99/nexus-ops/actions',
+    acceptance: 'https://github.com/Ibrahem-Ali-99/nexus-ops/blob/main/docs/phase-9c-end-to-end-acceptance.md',
+  };
+  return <aside className="showcase-banner" role="note">
+    <ShieldCheck size={16} />
+    <div>
+      <strong>Precomputed showcase</strong>
+      <p>{disclosure}</p>
+      <p className="showcase-links">
+        <a href={links.github} target="_blank" rel="noreferrer">GitHub</a>
+        <a href={links.ci} target="_blank" rel="noreferrer">CI results</a>
+        <a href={links.acceptance} target="_blank" rel="noreferrer">Acceptance evidence</a>
+      </p>
+    </div>
+  </aside>;
 }
 
 function Trend({ trend }: { trend: Overview['trend'] }) {
@@ -160,11 +184,16 @@ function OverviewPage({ base, refresh, expire, reload }: { base: string; refresh
 
 function Operations({ onLogout }: { onLogout: () => void }) {
   const [path, setPath] = useState(location.pathname);
-  const [origin, setOrigin] = useState(() => sessionStorage.getItem('nexus-origin') || 'live');
+  const [origin, setOrigin] = useState(() => sessionStorage.getItem('nexus-origin') || (isShowcase ? 'all' : 'live'));
   const [days, setDays] = useState(() => sessionStorage.getItem('nexus-days') || '30');
   const [refresh, setRefresh] = useState(0);
   const [error, setError] = useState('');
-  const [dark, setDark] = useState(() => localStorage.getItem('nexus-theme') === 'dark');
+  const [meta, setMeta] = useState<ShowcaseMeta>();
+  const [dark, setDark] = useState(() => {
+    const stored = localStorage.getItem('nexus-theme');
+    if (stored === 'dark' || stored === 'light') return stored === 'dark';
+    return isShowcase;
+  });
   const [route = '', record, nested] = path.split('/').filter(Boolean);
   const config = pages[route];
   const base = new URLSearchParams({ origin, days }).toString();
@@ -185,8 +214,16 @@ function Operations({ onLogout }: { onLogout: () => void }) {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     localStorage.setItem('nexus-theme', dark ? 'dark' : 'light');
   }, [dark]);
+  useEffect(() => {
+    if (!isShowcase) return;
+    loadShowcaseMeta().then(setMeta).catch(() => undefined);
+  }, []);
 
   async function signOut() {
+    if (isShowcase) {
+      setError('Public showcase sessions are read-only. Sign-out is not required.');
+      return;
+    }
     try { await api('session', { method: 'DELETE' }); onLogout(); }
     catch (problem) {
       if (problem instanceof ApiError && problem.status === 401) onLogout();
@@ -198,7 +235,8 @@ function Operations({ onLogout }: { onLogout: () => void }) {
     <aside className="sidebar"><Brand />
       <nav aria-label="Dashboard sections">{navigation.map(({ route: target, name, icon: Icon }) =>
         <AppLink key={target} to={'/' + target} className={route === target ? 'selected' : ''} current={route === target}><Icon size={18} />{name}</AppLink>)}</nav>
-      <div className="sidebar-foot"><div><ShieldCheck size={16} /> {session.data?.access === 'scoped_actions' ? 'Scoped action operator' : 'Read-only operator'}</div><button onClick={signOut}><LogOut size={16} /> Sign out</button></div>
+      <div className="sidebar-foot"><div><ShieldCheck size={16} /> {isShowcase ? 'Public read-only showcase' : session.data?.access === 'scoped_actions' ? 'Scoped action operator' : 'Read-only operator'}</div>
+        {!isShowcase && <button onClick={signOut}><LogOut size={16} /> Sign out</button>}</div>
     </aside>
     <main className="workspace">
       <header className="topbar"><div aria-label="Breadcrumb"><LayoutDashboard size={15} /><AppLink to="/">Workspace</AppLink><ChevronRight size={14} />
@@ -208,30 +246,35 @@ function Operations({ onLogout }: { onLogout: () => void }) {
           : <strong>{overview ? 'Overview' : title}</strong>}</div>
         <button className="icon-button" aria-label={dark ? 'Enable light theme' : 'Enable dark theme'} onClick={() => setDark(value => !value)}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button></header>
       <div className="content">
-        <div className="page-heading"><div><h1>{title}</h1><p>{overview ? 'Business activity and operating status across NEXUS OPS.' : config?.note}</p></div>
+        <ShowcaseBanner meta={meta} />
+        <div className="page-heading"><div><h1>{title}</h1><p>{overview ? (isShowcase ? 'Interactive precomputed operations view built from verified NEXUS OPS workflows.' : 'Business activity and operating status across NEXUS OPS.') : config?.note}</p></div>
           <div className="filters"><label className="sr-only" htmlFor="origin">Record origin</label><select id="origin" value={origin} onChange={e => setOrigin(e.target.value)}>
             {['live', 'all', 'synthetic', 'historical', 'unattributed'].map(value => <option key={value} value={value}>{display(value)}</option>)}</select>
           <label className="sr-only" htmlFor="range">Date range</label><select id="range" value={days} onChange={e => setDays(e.target.value)}>
             <option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="0">All time</option>
           </select><button className="icon-button" aria-label="Refresh dashboard" onClick={pageProps.reload}><RefreshCw size={17} /></button></div></div>
-        <div className="origin-note"><CircleHelp size={16} /><span>{record && (!monitor || nested) ? 'Record detail uses the record’s original provenance.' :
-          monitor && record==='incidents' ? 'Incidents and thresholds apply to the entire environment.' :
-          origin === 'live' ? 'Live origin contains controlled operational records captured under the closed live gate.' :
-          origin === 'all' ? 'All origins include live, synthetic, historical, and unattributed records.' :
-          'Showing ' + display(origin).toLowerCase() + ' records.'} <span className="timezone">Times in Africa/Cairo.</span></span></div>
+        <div className="origin-note"><CircleHelp size={16} /><span>{isShowcase ? 'Filters apply to the precomputed showcase corpus. No live AI workflows run in this environment. '
+          : record && (!monitor || nested) ? 'Record detail uses the record’s original provenance. '
+          : monitor && record==='incidents' ? 'Incidents and thresholds apply to the entire environment. '
+          : origin === 'live' ? 'Live origin contains controlled operational records captured under the closed live gate. '
+          : origin === 'all' ? 'All origins include live, synthetic, historical, and unattributed records. '
+          : 'Showing ' + display(origin).toLowerCase() + ' records. '}<span className="timezone">Times in Africa/Cairo.</span></span></div>
         {error && <div role="alert" className="message error">{error}</div>}
         {overview ? <OverviewPage {...pageProps} /> : monitor ? <Monitoring section={record || ''} trace={nested} {...pageProps} />
           : <BusinessPage path={path} {...pageProps} />}
-        <footer><Database size={14} /> PostgreSQL reporting <span>Local workspace</span></footer>
+        <footer><Database size={14} /> {isShowcase ? 'Precomputed reporting fixtures' : 'PostgreSQL reporting'} <span>{isShowcase ? 'Public showcase · no live stack' : 'Local workspace'}</span></footer>
       </div>
     </main>
   </div>;
 }
 
 function App() {
-  const [signedIn, setSignedIn] = useState<boolean>();
-  const expire = useCallback(() => setSignedIn(false), []);
-  useEffect(() => { api('session').then(() => setSignedIn(true)).catch(expire); }, [expire]);
+  const [signedIn, setSignedIn] = useState<boolean | undefined>(isShowcase ? true : undefined);
+  const expire = useCallback(() => { if (!isShowcase) setSignedIn(false); }, []);
+  useEffect(() => {
+    if (isShowcase) return;
+    api('session').then(() => setSignedIn(true)).catch(expire);
+  }, [expire]);
   return signedIn === undefined ? <main className="login" role="status">Checking session…</main>
     : signedIn ? <Operations onLogout={expire} /> : <LoginScreen onLogin={() => setSignedIn(true)} />;
 }

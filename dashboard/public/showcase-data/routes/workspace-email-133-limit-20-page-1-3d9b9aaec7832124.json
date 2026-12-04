@@ -1,0 +1,34 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {},
+        "event_id": 1000000000354,
+        "occurred_at": "2026-12-04T15:41:56.725321+00:00",
+        "section": "processing",
+        "status": "accepted",
+        "title": "email_persisted"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "attachments": "none"
+    },
+    "occurred_at": "2026-12-04T15:41:56.725741+00:00",
+    "origin": "synthetic",
+    "record_id": 133,
+    "resource": "email",
+    "status": "received",
+    "title": "Email #133"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "processing"
+    }
+  ]
+}

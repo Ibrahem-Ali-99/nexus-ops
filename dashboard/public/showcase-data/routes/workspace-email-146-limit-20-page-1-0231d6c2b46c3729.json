@@ -1,0 +1,83 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {
+          "category": "operations",
+          "priority": "normal"
+        },
+        "event_id": 3000000000088,
+        "occurred_at": "2026-12-04T15:45:20.516343+00:00",
+        "section": "routing",
+        "status": "processing",
+        "title": "Business routing attempt"
+      },
+      {
+        "attributes": {
+          "attempt": 1,
+          "latency_ms": 1
+        },
+        "event_id": 2000000000102,
+        "occurred_at": "2026-12-04T15:45:20.516343+00:00",
+        "section": "classification",
+        "status": "succeeded",
+        "title": "Classification attempt"
+      },
+      {
+        "attributes": {},
+        "event_id": 1000000000388,
+        "occurred_at": "2026-12-04T15:45:20.516343+00:00",
+        "section": "processing",
+        "status": "processing",
+        "title": "routing_claimed"
+      },
+      {
+        "attributes": {},
+        "event_id": 1000000000387,
+        "occurred_at": "2026-12-04T15:45:20.516343+00:00",
+        "section": "processing",
+        "status": "succeeded",
+        "title": "classification_succeeded"
+      },
+      {
+        "attributes": {},
+        "event_id": 1000000000386,
+        "occurred_at": "2026-12-04T15:45:20.516343+00:00",
+        "section": "processing",
+        "status": "accepted",
+        "title": "email_persisted"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "attachments": "none",
+      "classification": "operations",
+      "priority": "normal",
+      "routing": "processing"
+    },
+    "occurred_at": "2026-12-04T15:45:20.517733+00:00",
+    "origin": "synthetic",
+    "record_id": 146,
+    "resource": "email",
+    "status": "processing",
+    "title": "Email #146"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "classification"
+    },
+    {
+      "count": 3,
+      "section": "processing"
+    },
+    {
+      "count": 1,
+      "section": "routing"
+    }
+  ]
+}

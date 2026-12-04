@@ -1,0 +1,127 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:45:20.517733+00:00",
+      "origin": "synthetic",
+      "trace": "email:146"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:45:12.730785+00:00",
+      "origin": "synthetic",
+      "trace": "email:145"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:45:05.059072+00:00",
+      "origin": "synthetic",
+      "trace": "email:144"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:44:57.120295+00:00",
+      "origin": "synthetic",
+      "trace": "email:143"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:42:06.757719+00:00",
+      "origin": "synthetic",
+      "trace": "email:136"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:42:02.543008+00:00",
+      "origin": "synthetic",
+      "trace": "email:134"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:41:56.725741+00:00",
+      "origin": "synthetic",
+      "trace": "email:133"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:41:55.130906+00:00",
+      "origin": "synthetic",
+      "trace": "email:131"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:41:54.503899+00:00",
+      "origin": "synthetic",
+      "trace": "email:130"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:41:53.885437+00:00",
+      "origin": "synthetic",
+      "trace": "email:129"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:41:51.162613+00:00",
+      "origin": "synthetic",
+      "trace": "email:128"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:41:48.419902+00:00",
+      "origin": "synthetic",
+      "trace": "email:127"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:41:45.587256+00:00",
+      "origin": "synthetic",
+      "trace": "email:126"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:39:27.285866+00:00",
+      "origin": "synthetic",
+      "trace": "email:125"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:39:19.350193+00:00",
+      "origin": "synthetic",
+      "trace": "email:124"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:39:11.194981+00:00",
+      "origin": "synthetic",
+      "trace": "email:123"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:39:02.497235+00:00",
+      "origin": "synthetic",
+      "trace": "email:122"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:36:07.038283+00:00",
+      "origin": "synthetic",
+      "trace": "email:115"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:36:02.412708+00:00",
+      "origin": "synthetic",
+      "trace": "email:113"
+    },
+    {
+      "association": "linked",
+      "occurred_at": "2026-12-04T15:35:56.844009+00:00",
+      "origin": "synthetic",
+      "trace": "email:112"
+    }
+  ],
+  "limit": 20,
+  "page": 1
+}

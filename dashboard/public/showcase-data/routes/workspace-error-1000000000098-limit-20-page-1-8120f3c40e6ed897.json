@@ -1,0 +1,21 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "email": 142,
+      "failure_code": "UNTRUSTED_INSTRUCTION_REVIEW"
+    },
+    "occurred_at": "2026-12-04T15:43:16.403568+00:00",
+    "origin": "synthetic",
+    "record_id": 1000000000098,
+    "resource": "error",
+    "status": "review",
+    "title": "Classification attempt #98"
+  },
+  "sections": []
+}

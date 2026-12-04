@@ -1,0 +1,202 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "attributes": {
+        "related_id": 42,
+        "related_resource": "approval",
+        "section": "approval_history"
+      },
+      "occurred_at": "2026-12-04T15:45:26.367674+00:00",
+      "origin": "unattributed",
+      "record_id": 11000000000030,
+      "resource": "audit",
+      "status": "recorded",
+      "title": "approved"
+    },
+    {
+      "attributes": {
+        "related_id": 41,
+        "related_resource": "approval",
+        "section": "approval_history"
+      },
+      "occurred_at": "2026-12-04T15:45:18.444611+00:00",
+      "origin": "unattributed",
+      "record_id": 11000000000029,
+      "resource": "audit",
+      "status": "recorded",
+      "title": "unauthorized"
+    },
+    {
+      "attributes": {
+        "related_id": 40,
+        "related_resource": "approval",
+        "section": "approval_history"
+      },
+      "occurred_at": "2026-12-04T15:45:10.600072+00:00",
+      "origin": "unattributed",
+      "record_id": 11000000000028,
+      "resource": "audit",
+      "status": "recorded",
+      "title": "rejected"
+    },
+    {
+      "attributes": {
+        "related_id": 39,
+        "related_resource": "approval",
+        "section": "approval_history"
+      },
+      "occurred_at": "2026-12-04T15:45:02.829646+00:00",
+      "origin": "unattributed",
+      "record_id": 11000000000027,
+      "resource": "audit",
+      "status": "recorded",
+      "title": "approved"
+    },
+    {
+      "attributes": {
+        "related_id": 48,
+        "related_resource": "invoice",
+        "section": "invoice_audit"
+      },
+      "occurred_at": "2026-12-04T15:41:40.539165+00:00",
+      "origin": "unattributed",
+      "record_id": 9000000000051,
+      "resource": "audit",
+      "status": "review",
+      "title": "invoice_processed"
+    },
+    {
+      "attributes": {
+        "related_id": 47,
+        "related_resource": "invoice",
+        "section": "invoice_audit"
+      },
+      "occurred_at": "2026-12-04T15:41:39.409801+00:00",
+      "origin": "unattributed",
+      "record_id": 9000000000050,
+      "resource": "audit",
+      "status": "validated",
+      "title": "invoice_processed"
+    },
+    {
+      "attributes": {
+        "related_id": 46,
+        "related_resource": "invoice",
+        "section": "invoice_audit"
+      },
+      "occurred_at": "2026-12-04T15:41:38.290701+00:00",
+      "origin": "unattributed",
+      "record_id": 9000000000049,
+      "resource": "audit",
+      "status": "validated",
+      "title": "invoice_processed"
+    },
+    {
+      "attributes": {
+        "related_id": 45,
+        "related_resource": "invoice",
+        "section": "invoice_audit"
+      },
+      "occurred_at": "2026-12-04T15:41:37.216400+00:00",
+      "origin": "unattributed",
+      "record_id": 9000000000048,
+      "resource": "audit",
+      "status": "validated",
+      "title": "invoice_processed"
+    },
+    {
+      "attributes": {
+        "related_id": 44,
+        "related_resource": "invoice",
+        "section": "invoice_audit"
+      },
+      "occurred_at": "2026-12-04T15:41:36.132594+00:00",
+      "origin": "unattributed",
+      "record_id": 9000000000047,
+      "resource": "audit",
+      "status": "validated",
+      "title": "invoice_processed"
+    },
+    {
+      "attributes": {
+        "related_id": 36,
+        "related_resource": "approval",
+        "section": "approval_history"
+      },
+      "occurred_at": "2026-12-04T15:39:32.945438+00:00",
+      "origin": "unattributed",
+      "record_id": 11000000000024,
+      "resource": "audit",
+      "status": "recorded",
+      "title": "approved"
+    },
+    {
+      "attributes": {
+        "related_id": 35,
+        "related_resource": "approval",
+        "section": "approval_history"
+      },
+      "occurred_at": "2026-12-04T15:39:25.063259+00:00",
+      "origin": "unattributed",
+      "record_id": 11000000000023,
+      "resource": "audit",
+      "status": "recorded",
+      "title": "unauthorized"
+    },
+    {
+      "attributes": {
+        "related_id": 34,
+        "related_resource": "approval",
+        "section": "approval_history"
+      },
+      "occurred_at": "2026-12-04T15:39:17.140277+00:00",
+      "origin": "unattributed",
+      "record_id": 11000000000022,
+      "resource": "audit",
+      "status": "recorded",
+      "title": "rejected"
+    },
+    {
+      "attributes": {
+        "related_id": 33,
+        "related_resource": "approval",
+        "section": "approval_history"
+      },
+      "occurred_at": "2026-12-04T15:39:09.002152+00:00",
+      "origin": "unattributed",
+      "record_id": 11000000000021,
+      "resource": "audit",
+      "status": "recorded",
+      "title": "approved"
+    },
+    {
+      "attributes": {
+        "related_id": 43,
+        "related_resource": "invoice",
+        "section": "invoice_audit"
+      },
+      "occurred_at": "2026-12-04T15:35:41.154394+00:00",
+      "origin": "unattributed",
+      "record_id": 9000000000043,
+      "resource": "audit",
+      "status": "review",
+      "title": "invoice_processed"
+    },
+    {
+      "attributes": {
+        "related_id": 42,
+        "related_resource": "invoice",
+        "section": "invoice_audit"
+      },
+      "occurred_at": "2026-12-04T15:35:40.124728+00:00",
+      "origin": "unattributed",
+      "record_id": 9000000000042,
+      "resource": "audit",
+      "status": "validated",
+      "title": "invoice_processed"
+    }
+  ],
+  "limit": 15,
+  "page": 1
+}

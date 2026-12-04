@@ -1,0 +1,36 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {},
+        "event_id": 11000000000029,
+        "occurred_at": "2026-12-04T15:45:18.444611+00:00",
+        "section": "approval_history",
+        "status": "recorded",
+        "title": "unauthorized"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "entity": "operations_task",
+      "expires_at": "2026-12-04T17:45:12.738052+00:00",
+      "requested_action": "approve"
+    },
+    "occurred_at": "2026-12-04T15:45:12.729056+00:00",
+    "origin": "unattributed",
+    "record_id": 41,
+    "resource": "approval",
+    "status": "expired",
+    "title": "Approval #41"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "approval_history"
+    }
+  ]
+}

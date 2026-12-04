@@ -1,0 +1,204 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "attributes": {
+        "related_id": 143,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:44:57.118405+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000377,
+      "resource": "audit",
+      "status": "accepted",
+      "title": "email_persisted"
+    },
+    {
+      "attributes": {
+        "related_id": 142,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:43:16.403568+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000376,
+      "resource": "audit",
+      "status": "review",
+      "title": "classification_review"
+    },
+    {
+      "attributes": {
+        "related_id": 142,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:43:14.685502+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000375,
+      "resource": "audit",
+      "status": "accepted",
+      "title": "email_persisted"
+    },
+    {
+      "attributes": {
+        "related_id": 140,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:42:58.821741+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000373,
+      "resource": "audit",
+      "status": "duplicate",
+      "title": "email_duplicate"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "eligibility": "isolated",
+        "related_id": 8,
+        "related_resource": "notification",
+        "section": "notification_delivery"
+      },
+      "occurred_at": "2026-12-04T15:42:52.120216+00:00",
+      "origin": "synthetic",
+      "record_id": 20000000000008,
+      "resource": "audit",
+      "status": "pending",
+      "title": "Notification delivery"
+    },
+    {
+      "attributes": {
+        "related_id": 38,
+        "related_resource": "approval",
+        "section": "approval_history"
+      },
+      "occurred_at": "2026-12-04T15:42:52.120216+00:00",
+      "origin": "synthetic",
+      "record_id": 11000000000026,
+      "resource": "audit",
+      "status": "recorded",
+      "title": "created"
+    },
+    {
+      "attributes": {
+        "related_id": 140,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:42:52.120216+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000372,
+      "resource": "audit",
+      "status": "succeeded",
+      "title": "routing_succeeded"
+    },
+    {
+      "attributes": {
+        "related_id": 140,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:42:52.103932+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000371,
+      "resource": "audit",
+      "status": "processing",
+      "title": "routing_claimed"
+    },
+    {
+      "attributes": {
+        "related_id": 140,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:42:51.941239+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000370,
+      "resource": "audit",
+      "status": "succeeded",
+      "title": "classification_succeeded"
+    },
+    {
+      "attributes": {
+        "related_id": 140,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:42:50.107323+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000369,
+      "resource": "audit",
+      "status": "accepted",
+      "title": "email_persisted"
+    },
+    {
+      "attributes": {
+        "related_id": 139,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:42:41.654431+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000368,
+      "resource": "audit",
+      "status": "review",
+      "title": "classification_review"
+    },
+    {
+      "attributes": {
+        "related_id": 139,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:42:40.023279+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000367,
+      "resource": "audit",
+      "status": "accepted",
+      "title": "email_persisted"
+    },
+    {
+      "attributes": {
+        "related_id": 138,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:42:31.949583+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000366,
+      "resource": "audit",
+      "status": "review",
+      "title": "classification_review"
+    },
+    {
+      "attributes": {
+        "related_id": 138,
+        "related_resource": "email",
+        "section": "processing"
+      },
+      "occurred_at": "2026-12-04T15:42:30.146440+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000365,
+      "resource": "audit",
+      "status": "accepted",
+      "title": "email_persisted"
+    },
+    {
+      "attributes": {
+        "related_id": 23,
+        "related_resource": "sale",
+        "section": "sales_audit"
+      },
+      "occurred_at": "2026-12-04T15:42:21.409346+00:00",
+      "origin": "synthetic",
+      "record_id": 14000000000053,
+      "resource": "audit",
+      "status": "recorded",
+      "title": "sales_inquiry_processed"
+    }
+  ],
+  "limit": 15,
+  "page": 2
+}

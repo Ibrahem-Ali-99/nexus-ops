@@ -1,0 +1,72 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {
+          "draft_preview": "Thank you for contacting support. Your reference is #18.",
+          "email": 129
+        },
+        "event_id": 17000000000018,
+        "occurred_at": "2026-12-04T15:41:53.901240+00:00",
+        "section": "drafts",
+        "status": "review_required",
+        "title": "Response draft #18"
+      },
+      {
+        "attributes": {
+          "email": 129
+        },
+        "event_id": 18000000000018,
+        "occurred_at": "2026-12-04T15:41:53.899751+00:00",
+        "section": "support_events",
+        "status": "recorded",
+        "title": "new_issue"
+      },
+      {
+        "attributes": {
+          "email": 129,
+          "latency_ms": 1
+        },
+        "event_id": 16000000000129,
+        "occurred_at": "2026-12-04T15:41:53.899267+00:00",
+        "section": "conversation",
+        "status": "new_issue",
+        "title": "Incoming customer message"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "category": "access",
+      "email": 129,
+      "first_response_due": "2026-12-07T11:00:00+00:00",
+      "priority": "normal",
+      "resolution_due": "2026-12-08T15:00:00+00:00",
+      "sla_cycle": 1,
+      "sla_state": "outstanding"
+    },
+    "occurred_at": "2026-12-04T15:41:53.884637+00:00",
+    "origin": "synthetic",
+    "record_id": 18,
+    "resource": "ticket",
+    "status": "open",
+    "title": "Ticket #18"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "conversation"
+    },
+    {
+      "count": 1,
+      "section": "drafts"
+    },
+    {
+      "count": 1,
+      "section": "support_events"
+    }
+  ]
+}

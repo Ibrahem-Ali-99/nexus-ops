@@ -1,0 +1,44 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {
+          "attempt": 1,
+          "failure_code": "service_unavailable",
+          "http_status": 503,
+          "latency_ms": 2
+        },
+        "event_id": 19000000000007,
+        "occurred_at": "2026-12-04T15:42:06.756351+00:00",
+        "section": "crm_attempts",
+        "status": "retryable_failure",
+        "title": "Synchronization attempt"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "attempts": 1,
+      "entity": "support_ticket",
+      "failure_code": "service_unavailable",
+      "http_status": 503,
+      "retry_at": "2026-12-04T15:42:08.756351+00:00",
+      "ticket": 20
+    },
+    "occurred_at": "2026-12-04T15:42:06.756351+00:00",
+    "origin": "synthetic",
+    "record_id": 31,
+    "resource": "crm",
+    "status": "retryable_failure",
+    "title": "CRM queue #31"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "crm_attempts"
+    }
+  ]
+}

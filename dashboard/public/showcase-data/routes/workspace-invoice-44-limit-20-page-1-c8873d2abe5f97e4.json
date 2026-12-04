@@ -1,0 +1,121 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {
+          "po_number": "PO-9C-d3d254f217-EXACT",
+          "po_status": "fully_received",
+          "receipt_lines": 2,
+          "receipts": 1
+        },
+        "event_id": 7000000000019,
+        "occurred_at": "2026-12-04T15:43:24.610338+00:00",
+        "section": "matching",
+        "status": "matched",
+        "title": "Purchase order and goods receipts"
+      },
+      {
+        "attributes": {},
+        "event_id": 9000000000047,
+        "occurred_at": "2026-12-04T15:41:36.132594+00:00",
+        "section": "invoice_audit",
+        "status": "validated",
+        "title": "invoice_processed"
+      },
+      {
+        "attributes": {
+          "latency_ms": 5,
+          "method": "pdf_text"
+        },
+        "event_id": 6000000000050,
+        "occurred_at": "2026-12-04T15:41:36.132594+00:00",
+        "section": "document_processing",
+        "status": "validated",
+        "title": "Extraction attempt"
+      },
+      {
+        "attributes": {
+          "currency": "USD",
+          "discount": "0.0000",
+          "item": "SKU-SSD-01",
+          "line": 2,
+          "line_total": "100.0000",
+          "quantity": "5.000000",
+          "tax": "0.0000",
+          "unit_price": "20.000000"
+        },
+        "event_id": 5000000000050,
+        "occurred_at": "2026-12-04T15:41:36.132594+00:00",
+        "section": "line_items",
+        "status": "recorded",
+        "title": "Line 2"
+      },
+      {
+        "attributes": {
+          "currency": "USD",
+          "discount": "0.0000",
+          "item": "SKU-HOST-01",
+          "line": 1,
+          "line_total": "125.0000",
+          "quantity": "10.000000",
+          "tax": "0.0000",
+          "unit_price": "12.500000"
+        },
+        "event_id": 5000000000049,
+        "occurred_at": "2026-12-04T15:41:36.132594+00:00",
+        "section": "line_items",
+        "status": "recorded",
+        "title": "Line 1"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "amount": "265.5000",
+      "approval_state": "not_required",
+      "currency": "USD",
+      "discount": "0.0000",
+      "document": 44,
+      "document_status": "validated",
+      "due_date": "2026-12-10",
+      "extraction_method": "pdf_text",
+      "integrity": "valid",
+      "invoice_date": "2026-11-10",
+      "invoice_number": "INV-9C-EXACT-d3d254f2",
+      "po_number": "PO-9C-d3d254f217-EXACT",
+      "po_status": "fully_received",
+      "processing": "validated",
+      "subtotal": "225.0000",
+      "supplier": "Cedar Ridge Parts",
+      "tax": "40.5000",
+      "validation": "valid"
+    },
+    "occurred_at": "2026-12-04T15:41:36.132594+00:00",
+    "origin": "unattributed",
+    "record_id": 44,
+    "resource": "invoice",
+    "status": "matched",
+    "title": "Invoice #44"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "document_processing"
+    },
+    {
+      "count": 1,
+      "section": "invoice_audit"
+    },
+    {
+      "count": 2,
+      "section": "line_items"
+    },
+    {
+      "count": 1,
+      "section": "matching"
+    }
+  ]
+}

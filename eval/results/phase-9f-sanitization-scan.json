@@ -1,0 +1,17 @@
+{
+  "phase": "9F",
+  "kind": "sanitization_scan",
+  "generated_at": "2026-12-04T20:04:41+00:00",
+  "scanned_files": 508,
+  "ok": true,
+  "structural": {
+    "live_ai_workflows_false": true,
+    "disclosure_present": true,
+    "route_count": 502,
+    "github_links_https": true
+  },
+  "hard_findings": [],
+  "soft_findings": [],
+  "hard_count": 0,
+  "soft_count": 0
+}

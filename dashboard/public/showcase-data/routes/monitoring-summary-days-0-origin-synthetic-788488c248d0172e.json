@@ -1,0 +1,170 @@
+{
+  "latency": [
+    {
+      "median_ms": 1.0,
+      "metric": "classification_inference",
+      "p95_ms": 1867.4,
+      "p99_ms": null,
+      "samples": 97
+    },
+    {
+      "median_ms": 0.0,
+      "metric": "classification_queue",
+      "p95_ms": 11.9,
+      "p99_ms": null,
+      "samples": 97
+    },
+    {
+      "median_ms": 2.0,
+      "metric": "crm_attempt",
+      "p95_ms": null,
+      "p99_ms": null,
+      "samples": 6
+    },
+    {
+      "median_ms": 17.7,
+      "metric": "crm_queue",
+      "p95_ms": null,
+      "p99_ms": null,
+      "samples": 6
+    },
+    {
+      "median_ms": 14.1,
+      "metric": "intake_to_first_pass_routing",
+      "p95_ms": 5740.2,
+      "p99_ms": null,
+      "samples": 48
+    },
+    {
+      "median_ms": 14.1,
+      "metric": "routing_active",
+      "p95_ms": 37.0,
+      "p99_ms": null,
+      "samples": 48
+    },
+    {
+      "median_ms": 1.0,
+      "metric": "sales_inference",
+      "p95_ms": 1837.0,
+      "p99_ms": null,
+      "samples": 23
+    },
+    {
+      "median_ms": 1.0,
+      "metric": "support_inference",
+      "p95_ms": null,
+      "p99_ms": null,
+      "samples": 19
+    }
+  ],
+  "observed_at": "2026-12-04T20:04:04.737387+00:00",
+  "outcomes": [
+    {
+      "count": 11,
+      "metric": "crm",
+      "status": "pending"
+    },
+    {
+      "count": 6,
+      "metric": "crm",
+      "status": "retryable_failure"
+    },
+    {
+      "count": 20,
+      "metric": "duplicate_prevention",
+      "status": "intake"
+    },
+    {
+      "count": 121,
+      "metric": "email",
+      "status": "received"
+    },
+    {
+      "count": 8,
+      "metric": "notifications",
+      "status": "pending"
+    },
+    {
+      "count": 40,
+      "metric": "routing",
+      "status": "automated"
+    },
+    {
+      "count": 8,
+      "metric": "routing",
+      "status": "human_review"
+    },
+    {
+      "count": 37,
+      "metric": "routing",
+      "status": "processing"
+    },
+    {
+      "count": 7,
+      "metric": "sales",
+      "status": "qualified"
+    },
+    {
+      "count": 16,
+      "metric": "sales",
+      "status": "review"
+    },
+    {
+      "count": 5,
+      "metric": "support_priority",
+      "status": "high"
+    },
+    {
+      "count": 14,
+      "metric": "support_priority",
+      "status": "normal"
+    }
+  ],
+  "retries": [
+    {
+      "completed": 85,
+      "failed": 12,
+      "retried": 0,
+      "stage": "classification",
+      "total": 97
+    },
+    {
+      "completed": 0,
+      "failed": 6,
+      "retried": 0,
+      "stage": "crm",
+      "total": 6
+    },
+    {
+      "completed": 48,
+      "failed": 37,
+      "retried": 0,
+      "stage": "routing",
+      "total": 85
+    }
+  ],
+  "sla": [
+    {
+      "count": 19,
+      "milestone": "first_response",
+      "status": "pending"
+    },
+    {
+      "count": 19,
+      "milestone": "resolution",
+      "status": "pending"
+    }
+  ],
+  "throughput": [
+    {
+      "count": 121,
+      "day": "2026-12-04",
+      "metric": "email"
+    },
+    {
+      "count": 48,
+      "day": "2026-12-04",
+      "metric": "routing"
+    }
+  ]
+}

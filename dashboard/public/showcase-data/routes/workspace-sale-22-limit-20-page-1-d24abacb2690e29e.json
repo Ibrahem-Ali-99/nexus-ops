@@ -1,0 +1,144 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {
+          "email": 128
+        },
+        "event_id": 12000000000022,
+        "occurred_at": "2026-12-04T15:41:51.162613+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {},
+        "event_id": 14000000000050,
+        "occurred_at": "2026-12-04T15:41:51.161395+00:00",
+        "section": "sales_audit",
+        "status": "recorded",
+        "title": "sales_inquiry_processed"
+      },
+      {
+        "attributes": {},
+        "event_id": 14000000000049,
+        "occurred_at": "2026-12-04T15:41:51.161395+00:00",
+        "section": "sales_audit",
+        "status": "recorded",
+        "title": "lead_qualified"
+      },
+      {
+        "attributes": {
+          "draft_preview": "Suggested follow-up: request the missing product, requirement, budget, or timeline details before proposing next steps. Do not send automatically.",
+          "draft_state": "review_required",
+          "due_at": "2026-12-09T15:41:51.161395+00:00",
+          "priority": "normal"
+        },
+        "event_id": 13000000000022,
+        "occurred_at": "2026-12-04T15:41:51.161395+00:00",
+        "section": "follow_up",
+        "status": "open",
+        "title": "Follow-up task #22"
+      },
+      {
+        "attributes": {
+          "email": 107
+        },
+        "event_id": 12000000000018,
+        "occurred_at": "2026-12-04T15:35:51.448564+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 86
+        },
+        "event_id": 12000000000015,
+        "occurred_at": "2026-12-04T15:28:52.171933+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 63
+        },
+        "event_id": 12000000000012,
+        "occurred_at": "2026-12-04T15:21:03.985189+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 48
+        },
+        "event_id": 12000000000009,
+        "occurred_at": "2026-12-04T15:12:15.195838+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 33
+        },
+        "event_id": 12000000000006,
+        "occurred_at": "2026-12-04T15:06:19.227429+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 18
+        },
+        "event_id": 12000000000003,
+        "occurred_at": "2026-12-04T15:00:44.771123+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "budget": "40000.00",
+      "currency": "USD",
+      "customer": "Riley Chen",
+      "email": 128,
+      "extraction": "review",
+      "lead": 24,
+      "lifecycle": "new",
+      "organization": "Orbit Support Desk",
+      "priority": "normal",
+      "product": "Enterprise",
+      "qualification_reason": "EXTRACTION_REQUIRES_REVIEW",
+      "timeline": "60 days"
+    },
+    "occurred_at": "2026-12-04T15:41:51.161395+00:00",
+    "origin": "synthetic",
+    "record_id": 22,
+    "resource": "sale",
+    "status": "review",
+    "title": "Inquiry #22"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "follow_up"
+    },
+    {
+      "count": 7,
+      "section": "interactions"
+    },
+    {
+      "count": 2,
+      "section": "sales_audit"
+    }
+  ]
+}

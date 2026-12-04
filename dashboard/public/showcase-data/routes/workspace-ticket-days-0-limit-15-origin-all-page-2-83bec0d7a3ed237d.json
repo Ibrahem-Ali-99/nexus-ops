@@ -1,0 +1,75 @@
+{
+  "has_next": false,
+  "items": [
+    {
+      "attributes": {
+        "category": "other",
+        "email": 41,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:06:32.987557+00:00",
+      "origin": "synthetic",
+      "record_id": 5,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #5"
+    },
+    {
+      "attributes": {
+        "category": "other",
+        "email": 35,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:06:21.864545+00:00",
+      "origin": "synthetic",
+      "record_id": 4,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #4"
+    },
+    {
+      "attributes": {
+        "category": "access",
+        "email": 34,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:06:21.341984+00:00",
+      "origin": "synthetic",
+      "record_id": 3,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #3"
+    },
+    {
+      "attributes": {
+        "category": "access",
+        "email": 19,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:00:47.217416+00:00",
+      "origin": "synthetic",
+      "record_id": 1,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #1"
+    }
+  ],
+  "limit": 15,
+  "page": 2
+}

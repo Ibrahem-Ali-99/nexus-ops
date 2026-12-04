@@ -1,0 +1,21 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "attempts": 0,
+      "entity": "inquiry"
+    },
+    "occurred_at": "2026-12-04T15:42:21.409346+00:00",
+    "origin": "unattributed",
+    "record_id": 33,
+    "resource": "crm",
+    "status": "pending",
+    "title": "CRM queue #33"
+  },
+  "sections": []
+}

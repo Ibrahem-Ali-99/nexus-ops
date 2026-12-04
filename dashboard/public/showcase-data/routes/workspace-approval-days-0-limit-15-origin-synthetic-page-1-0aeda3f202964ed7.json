@@ -1,0 +1,119 @@
+{
+  "has_next": false,
+  "items": [
+    {
+      "attributes": {
+        "email": 140,
+        "entity": "human_review",
+        "expires_at": "2026-12-04T16:42:52.120216+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:42:52.120216+00:00",
+      "origin": "synthetic",
+      "record_id": 38,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #38"
+    },
+    {
+      "attributes": {
+        "email": 137,
+        "entity": "sales_lead",
+        "expires_at": "2026-12-04T16:42:19.273288+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:42:19.273288+00:00",
+      "origin": "synthetic",
+      "record_id": 37,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #37"
+    },
+    {
+      "attributes": {
+        "email": 119,
+        "entity": "human_review",
+        "expires_at": "2026-12-04T16:36:55.132+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:36:55.132000+00:00",
+      "origin": "synthetic",
+      "record_id": 32,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #32"
+    },
+    {
+      "attributes": {
+        "email": 116,
+        "entity": "sales_lead",
+        "expires_at": "2026-12-04T16:36:20.564902+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:36:20.564902+00:00",
+      "origin": "synthetic",
+      "record_id": 31,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #31"
+    },
+    {
+      "attributes": {
+        "email": 98,
+        "entity": "human_review",
+        "expires_at": "2026-12-04T16:29:58.983448+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:29:58.983448+00:00",
+      "origin": "synthetic",
+      "record_id": 26,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #26"
+    },
+    {
+      "attributes": {
+        "email": 95,
+        "entity": "sales_lead",
+        "expires_at": "2026-12-04T16:29:24.108331+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:29:24.108331+00:00",
+      "origin": "synthetic",
+      "record_id": 25,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #25"
+    },
+    {
+      "attributes": {
+        "email": 75,
+        "entity": "human_review",
+        "expires_at": "2026-12-04T16:23:39.577975+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:23:39.577975+00:00",
+      "origin": "synthetic",
+      "record_id": 18,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #18"
+    },
+    {
+      "attributes": {
+        "email": 72,
+        "entity": "sales_lead",
+        "expires_at": "2026-12-04T16:23:00.406975+00:00",
+        "requested_action": "approve"
+      },
+      "occurred_at": "2026-12-04T15:23:00.406975+00:00",
+      "origin": "synthetic",
+      "record_id": 17,
+      "resource": "approval",
+      "status": "expired",
+      "title": "Approval #17"
+    }
+  ],
+  "limit": 15,
+  "page": 1
+}

@@ -1,0 +1,119 @@
+{
+  "has_next": false,
+  "items": [
+    {
+      "attributes": {
+        "attempts": 0,
+        "available_at": "2026-12-04T15:42:52.120216+00:00",
+        "eligibility": "isolated",
+        "event": "business_approval_required"
+      },
+      "occurred_at": "2026-12-04T15:42:52.120216+00:00",
+      "origin": "synthetic",
+      "record_id": 8,
+      "resource": "notification",
+      "status": "pending",
+      "title": "Notification #8"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "available_at": "2026-12-04T15:42:19.273288+00:00",
+        "eligibility": "isolated",
+        "event": "business_approval_required"
+      },
+      "occurred_at": "2026-12-04T15:42:19.273288+00:00",
+      "origin": "synthetic",
+      "record_id": 7,
+      "resource": "notification",
+      "status": "pending",
+      "title": "Notification #7"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "available_at": "2026-12-04T15:36:55.132+00:00",
+        "eligibility": "isolated",
+        "event": "business_approval_required"
+      },
+      "occurred_at": "2026-12-04T15:36:55.132000+00:00",
+      "origin": "synthetic",
+      "record_id": 6,
+      "resource": "notification",
+      "status": "pending",
+      "title": "Notification #6"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "available_at": "2026-12-04T15:36:20.564902+00:00",
+        "eligibility": "isolated",
+        "event": "business_approval_required"
+      },
+      "occurred_at": "2026-12-04T15:36:20.564902+00:00",
+      "origin": "synthetic",
+      "record_id": 5,
+      "resource": "notification",
+      "status": "pending",
+      "title": "Notification #5"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "available_at": "2026-12-04T15:29:58.983448+00:00",
+        "eligibility": "isolated",
+        "event": "business_approval_required"
+      },
+      "occurred_at": "2026-12-04T15:29:58.983448+00:00",
+      "origin": "synthetic",
+      "record_id": 4,
+      "resource": "notification",
+      "status": "pending",
+      "title": "Notification #4"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "available_at": "2026-12-04T15:29:24.108331+00:00",
+        "eligibility": "isolated",
+        "event": "business_approval_required"
+      },
+      "occurred_at": "2026-12-04T15:29:24.108331+00:00",
+      "origin": "synthetic",
+      "record_id": 3,
+      "resource": "notification",
+      "status": "pending",
+      "title": "Notification #3"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "available_at": "2026-12-04T15:23:39.577975+00:00",
+        "eligibility": "isolated",
+        "event": "business_approval_required"
+      },
+      "occurred_at": "2026-12-04T15:23:39.577975+00:00",
+      "origin": "synthetic",
+      "record_id": 2,
+      "resource": "notification",
+      "status": "pending",
+      "title": "Notification #2"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "available_at": "2026-12-04T15:23:00.406975+00:00",
+        "eligibility": "isolated",
+        "event": "business_approval_required"
+      },
+      "occurred_at": "2026-12-04T15:23:00.406975+00:00",
+      "origin": "synthetic",
+      "record_id": 1,
+      "resource": "notification",
+      "status": "pending",
+      "title": "Notification #1"
+    }
+  ],
+  "limit": 15,
+  "page": 1
+}

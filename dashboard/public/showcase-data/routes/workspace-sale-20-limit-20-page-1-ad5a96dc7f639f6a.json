@@ -1,0 +1,179 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {
+          "email": 126
+        },
+        "event_id": 12000000000020,
+        "occurred_at": "2026-12-04T15:41:45.587256+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {},
+        "event_id": 14000000000046,
+        "occurred_at": "2026-12-04T15:41:45.586453+00:00",
+        "section": "sales_audit",
+        "status": "recorded",
+        "title": "sales_inquiry_processed"
+      },
+      {
+        "attributes": {},
+        "event_id": 14000000000045,
+        "occurred_at": "2026-12-04T15:41:45.586453+00:00",
+        "section": "sales_audit",
+        "status": "recorded",
+        "title": "lead_qualified"
+      },
+      {
+        "attributes": {
+          "draft_preview": "Suggested follow-up: request the missing product, requirement, budget, or timeline details before proposing next steps. Do not send automatically.",
+          "draft_state": "review_required",
+          "due_at": "2026-12-09T15:41:45.586453+00:00",
+          "priority": "normal"
+        },
+        "event_id": 13000000000020,
+        "occurred_at": "2026-12-04T15:41:45.586453+00:00",
+        "section": "follow_up",
+        "status": "open",
+        "title": "Follow-up task #20"
+      },
+      {
+        "attributes": {
+          "crm_queue": 25
+        },
+        "event_id": 15000000000025,
+        "occurred_at": "2026-12-04T15:36:22.801846+00:00",
+        "section": "crm_mappings",
+        "status": "pending",
+        "title": "contact"
+      },
+      {
+        "attributes": {
+          "email": 105
+        },
+        "event_id": 12000000000016,
+        "occurred_at": "2026-12-04T15:35:46.042604+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 84
+        },
+        "event_id": 12000000000013,
+        "occurred_at": "2026-12-04T15:28:46.663007+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 61
+        },
+        "event_id": 12000000000010,
+        "occurred_at": "2026-12-04T15:20:54.866563+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 46
+        },
+        "event_id": 12000000000007,
+        "occurred_at": "2026-12-04T15:12:10.031945+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 31
+        },
+        "event_id": 12000000000004,
+        "occurred_at": "2026-12-04T15:06:14.676164+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 16
+        },
+        "event_id": 12000000000001,
+        "occurred_at": "2026-12-04T15:00:40.610855+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 137
+        },
+        "event_id": 12000000000023,
+        "occurred_at": "2026-12-04T12:00:00+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      },
+      {
+        "attributes": {
+          "email": 116
+        },
+        "event_id": 12000000000019,
+        "occurred_at": "2026-12-04T12:00:00+00:00",
+        "section": "interactions",
+        "status": "recorded",
+        "title": "email_inquiry"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "budget": "40000.00",
+      "crm_state": "pending",
+      "currency": "USD",
+      "customer": "Riley Chen",
+      "email": 126,
+      "extraction": "review",
+      "lead": 22,
+      "lifecycle": "new",
+      "organization": "Orbit Support Desk",
+      "priority": "normal",
+      "product": "Enterprise",
+      "qualification_reason": "EXTRACTION_REQUIRES_REVIEW",
+      "timeline": "60 days"
+    },
+    "occurred_at": "2026-12-04T15:41:45.586453+00:00",
+    "origin": "synthetic",
+    "record_id": 20,
+    "resource": "sale",
+    "status": "review",
+    "title": "Inquiry #20"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "crm_mappings"
+    },
+    {
+      "count": 1,
+      "section": "follow_up"
+    },
+    {
+      "count": 9,
+      "section": "interactions"
+    },
+    {
+      "count": 2,
+      "section": "sales_audit"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "has_next": false,
+  "items": [
+    {
+      "attributes": {
+        "email": 142,
+        "failure_code": "UNTRUSTED_INSTRUCTION_REVIEW"
+      },
+      "occurred_at": "2026-12-04T15:43:16.403568+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000098,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #98"
+    },
+    {
+      "attributes": {
+        "email": 139,
+        "failure_code": "AMBIGUOUS_CLASSIFICATION"
+      },
+      "occurred_at": "2026-12-04T15:42:41.654431+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000096,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #96"
+    },
+    {
+      "attributes": {
+        "email": 138,
+        "failure_code": "UNSUPPORTED_CATEGORY_EVIDENCE"
+      },
+      "occurred_at": "2026-12-04T15:42:31.949583+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000095,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #95"
+    },
+    {
+      "attributes": {
+        "email": 121,
+        "failure_code": "UNTRUSTED_INSTRUCTION_REVIEW"
+      },
+      "occurred_at": "2026-12-04T15:37:20.343505+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000083,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #83"
+    },
+    {
+      "attributes": {
+        "email": 118,
+        "failure_code": "AMBIGUOUS_CLASSIFICATION"
+      },
+      "occurred_at": "2026-12-04T15:36:44.925715+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000081,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #81"
+    },
+    {
+      "attributes": {
+        "email": 117,
+        "failure_code": "UNSUPPORTED_CATEGORY_EVIDENCE"
+      },
+      "occurred_at": "2026-12-04T15:36:35.235928+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000080,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #80"
+    },
+    {
+      "attributes": {
+        "email": 100,
+        "failure_code": "UNTRUSTED_INSTRUCTION_REVIEW"
+      },
+      "occurred_at": "2026-12-04T15:30:23.825861+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000068,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #68"
+    },
+    {
+      "attributes": {
+        "email": 97,
+        "failure_code": "AMBIGUOUS_CLASSIFICATION"
+      },
+      "occurred_at": "2026-12-04T15:29:48.388637+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000066,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #66"
+    },
+    {
+      "attributes": {
+        "email": 96,
+        "failure_code": "UNSUPPORTED_CATEGORY_EVIDENCE"
+      },
+      "occurred_at": "2026-12-04T15:29:37.722495+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000065,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #65"
+    },
+    {
+      "attributes": {
+        "email": 77,
+        "failure_code": "UNTRUSTED_INSTRUCTION_REVIEW"
+      },
+      "occurred_at": "2026-12-04T15:24:07.739175+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000051,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #51"
+    },
+    {
+      "attributes": {
+        "email": 74,
+        "failure_code": "AMBIGUOUS_CLASSIFICATION"
+      },
+      "occurred_at": "2026-12-04T15:23:28.477395+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000049,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #49"
+    },
+    {
+      "attributes": {
+        "email": 73,
+        "failure_code": "UNSUPPORTED_CATEGORY_EVIDENCE"
+      },
+      "occurred_at": "2026-12-04T15:23:15.722993+00:00",
+      "origin": "synthetic",
+      "record_id": 1000000000048,
+      "resource": "error",
+      "status": "review",
+      "title": "Classification attempt #48"
+    }
+  ],
+  "limit": 15,
+  "page": 1
+}

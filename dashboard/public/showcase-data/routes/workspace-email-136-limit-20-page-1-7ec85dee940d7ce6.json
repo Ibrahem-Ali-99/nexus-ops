@@ -1,0 +1,92 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {
+          "category": "support",
+          "priority": "normal"
+        },
+        "event_id": 3000000000082,
+        "occurred_at": "2026-12-04T15:42:06.770731+00:00",
+        "section": "routing",
+        "status": "succeeded",
+        "title": "Business routing attempt"
+      },
+      {
+        "attributes": {
+          "attempt": 1,
+          "latency_ms": 1
+        },
+        "event_id": 2000000000093,
+        "occurred_at": "2026-12-04T15:42:06.756351+00:00",
+        "section": "classification",
+        "status": "succeeded",
+        "title": "Classification attempt"
+      },
+      {
+        "attributes": {},
+        "event_id": 1000000000360,
+        "occurred_at": "2026-12-04T15:42:06.756351+00:00",
+        "section": "processing",
+        "status": "succeeded",
+        "title": "routing_succeeded"
+      },
+      {
+        "attributes": {},
+        "event_id": 1000000000359,
+        "occurred_at": "2026-12-04T15:42:06.756351+00:00",
+        "section": "processing",
+        "status": "processing",
+        "title": "routing_claimed"
+      },
+      {
+        "attributes": {},
+        "event_id": 1000000000358,
+        "occurred_at": "2026-12-04T15:42:06.756351+00:00",
+        "section": "processing",
+        "status": "succeeded",
+        "title": "classification_succeeded"
+      },
+      {
+        "attributes": {},
+        "event_id": 1000000000357,
+        "occurred_at": "2026-12-04T15:42:06.756351+00:00",
+        "section": "processing",
+        "status": "accepted",
+        "title": "email_persisted"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "attachments": "none",
+      "classification": "support",
+      "priority": "normal",
+      "routing": "succeeded",
+      "ticket": 20
+    },
+    "occurred_at": "2026-12-04T15:42:06.757719+00:00",
+    "origin": "synthetic",
+    "record_id": 136,
+    "resource": "email",
+    "status": "succeeded",
+    "title": "Email #136"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "classification"
+    },
+    {
+      "count": 4,
+      "section": "processing"
+    },
+    {
+      "count": 1,
+      "section": "routing"
+    }
+  ]
+}

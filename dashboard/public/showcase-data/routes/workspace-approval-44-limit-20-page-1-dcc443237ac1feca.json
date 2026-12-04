@@ -1,0 +1,22 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "entity": "operations_task",
+      "expires_at": "2026-12-04T17:57:24.628637+00:00",
+      "requested_action": "approve"
+    },
+    "occurred_at": "2026-12-04T16:57:24.622933+00:00",
+    "origin": "unattributed",
+    "record_id": 44,
+    "resource": "approval",
+    "status": "expired",
+    "title": "Approval #44"
+  },
+  "sections": []
+}

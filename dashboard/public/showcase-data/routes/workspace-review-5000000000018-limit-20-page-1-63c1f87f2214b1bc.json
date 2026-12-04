@@ -1,0 +1,22 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "draft": 18,
+      "reason": "human_review_required",
+      "ticket": 18
+    },
+    "occurred_at": "2026-12-04T15:41:53.901240+00:00",
+    "origin": "synthetic",
+    "record_id": 5000000000018,
+    "resource": "review",
+    "status": "review_required",
+    "title": "Support response draft"
+  },
+  "sections": []
+}

@@ -53,6 +53,12 @@ select { font-size: 12px; }
 .icon-button:hover:not(:disabled), .message button:hover { background: var(--row); }
 .origin-note { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: var(--surface); font-size: 12px; line-height: 1.4; }
 .origin-note svg { color: var(--accent); flex-shrink: 0; }
+.showcase-banner { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--accent-soft); color: var(--text); font-size: 12px; line-height: 1.45; }
+.showcase-banner svg { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.showcase-banner strong { display: block; font-size: 13px; margin-bottom: 4px; }
+.showcase-banner p { margin: 0; color: var(--muted); }
+.showcase-links { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 8px !important; }
+.showcase-links a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
 .timezone { white-space: nowrap; }
 .panel { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 17px; background: var(--surface); }
 .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; margin-bottom: 14px; }

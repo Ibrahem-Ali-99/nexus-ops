@@ -1,0 +1,22 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "inquiry": 20,
+      "reason": "human_review_required",
+      "task": 20
+    },
+    "occurred_at": "2026-12-04T15:41:45.586453+00:00",
+    "origin": "synthetic",
+    "record_id": 6000000000020,
+    "resource": "review",
+    "status": "review_required",
+    "title": "Sales follow-up draft"
+  },
+  "sections": []
+}

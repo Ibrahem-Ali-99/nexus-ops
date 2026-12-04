@@ -1,0 +1,21 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "email": 139,
+      "failure_code": "AMBIGUOUS_CLASSIFICATION"
+    },
+    "occurred_at": "2026-12-04T15:42:41.654431+00:00",
+    "origin": "synthetic",
+    "record_id": 1000000000096,
+    "resource": "error",
+    "status": "review",
+    "title": "Classification attempt #96"
+  },
+  "sections": []
+}

@@ -1,0 +1,24 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "category": "other",
+      "email": 140,
+      "priority": "low",
+      "reason": "OTHER_CATEGORY_REVIEW",
+      "review_key": 4
+    },
+    "occurred_at": "2026-12-04T15:42:52.120216+00:00",
+    "origin": "synthetic",
+    "record_id": 7000000000004,
+    "resource": "review",
+    "status": "pending",
+    "title": "Processing review"
+  },
+  "sections": []
+}

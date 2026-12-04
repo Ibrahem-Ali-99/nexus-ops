@@ -1,0 +1,120 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {
+          "expected_price": "12.500000",
+          "invoice_price": "13.000000",
+          "line": "1"
+        },
+        "event_id": 8000000150001,
+        "occurred_at": "2026-12-04T15:37:37.236838+00:00",
+        "section": "discrepancies",
+        "status": "review",
+        "title": "PRICE_MISMATCH"
+      },
+      {
+        "attributes": {
+          "po_number": "PO-4B-1012",
+          "po_status": "fully_received",
+          "receipt_lines": 1,
+          "receipts": 1
+        },
+        "event_id": 7000000000015,
+        "occurred_at": "2026-12-04T15:37:37.236838+00:00",
+        "section": "matching",
+        "status": "price_mismatch",
+        "title": "Purchase order and goods receipts"
+      },
+      {
+        "attributes": {},
+        "event_id": 9000000000040,
+        "occurred_at": "2026-12-04T15:35:38.125089+00:00",
+        "section": "invoice_audit",
+        "status": "validated",
+        "title": "invoice_processed"
+      },
+      {
+        "attributes": {
+          "latency_ms": 5,
+          "method": "pdf_text"
+        },
+        "event_id": 6000000000043,
+        "occurred_at": "2026-12-04T15:35:38.125089+00:00",
+        "section": "document_processing",
+        "status": "validated",
+        "title": "Extraction attempt"
+      },
+      {
+        "attributes": {
+          "currency": "USD",
+          "discount": "0.0000",
+          "item": "SKU-HOST-01",
+          "line": 1,
+          "line_total": "130.0000",
+          "quantity": "10.000000",
+          "tax": "0.0000",
+          "unit_price": "13.000000"
+        },
+        "event_id": 5000000000045,
+        "occurred_at": "2026-12-04T15:35:38.125089+00:00",
+        "section": "line_items",
+        "status": "recorded",
+        "title": "Line 1"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "amount": "153.4000",
+      "approval_state": "not_required",
+      "currency": "USD",
+      "discount": "0.0000",
+      "document": 40,
+      "document_status": "validated",
+      "due_date": "2026-12-10",
+      "extraction_method": "pdf_text",
+      "integrity": "valid",
+      "invoice_date": "2026-11-10",
+      "invoice_number": "INV-9C-PRICE-060ed3a8",
+      "po_number": "PO-4B-1012",
+      "po_status": "fully_received",
+      "processing": "validated",
+      "subtotal": "130.0000",
+      "supplier": "Cedar Ridge Parts",
+      "tax": "23.4000",
+      "validation": "valid"
+    },
+    "occurred_at": "2026-12-04T15:35:38.125089+00:00",
+    "origin": "unattributed",
+    "record_id": 40,
+    "resource": "invoice",
+    "status": "price_mismatch",
+    "title": "Invoice #40"
+  },
+  "sections": [
+    {
+      "count": 1,
+      "section": "discrepancies"
+    },
+    {
+      "count": 1,
+      "section": "document_processing"
+    },
+    {
+      "count": 1,
+      "section": "invoice_audit"
+    },
+    {
+      "count": 1,
+      "section": "line_items"
+    },
+    {
+      "count": 1,
+      "section": "matching"
+    }
+  ]
+}

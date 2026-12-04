@@ -64,6 +64,8 @@ INCLUDE_GLOBS = [
     "eval/results/phase-9e-*.xml",
     "eval/results/phase-9e-*.html",
     "eval/results/phase-9e1-*.json",
+    "eval/results/phase-9f-*.json",
+    "eval/results/phase-9f-public-screenshots/**",
 ]
 
 
@@ -82,7 +84,9 @@ def iter_files() -> list[Path]:
             continue
         if any(part in {"node_modules", "dist", "__pycache__", ".git", "phase-9b-candidate", "phase-9d-candidate"} for part in path.parts):
             continue
-        if path.name.endswith(".local.env") or path.name.startswith(".env.") and path.name not in {".env.example"}:
+        if path.name.endswith(".local.env") or (
+            path.name.startswith(".env.") and path.name not in {".env.example", ".env.showcase"}
+        ):
             continue
         rel = path.relative_to(ROOT)
         if rel in seen:

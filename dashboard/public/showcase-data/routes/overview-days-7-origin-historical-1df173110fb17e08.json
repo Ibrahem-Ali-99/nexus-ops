@@ -1,0 +1,14 @@
+{
+  "deadlines": [],
+  "delivery": [],
+  "groups": [],
+  "overdue": {
+    "milestones": 0,
+    "tickets": 0
+  },
+  "snapshot": {
+    "latest_at": null,
+    "refreshed_at": "2026-12-04T20:04:06.330405+00:00"
+  },
+  "trend": []
+}

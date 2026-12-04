@@ -1,0 +1,115 @@
+{
+  "has_next": false,
+  "items": [
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:42:21.409346+00:00",
+      "origin": "unattributed",
+      "record_id": 33,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #33"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:41:48.418750+00:00",
+      "origin": "unattributed",
+      "record_id": 29,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #29"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:36:22.801846+00:00",
+      "origin": "unattributed",
+      "record_id": 26,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #26"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:35:48.704520+00:00",
+      "origin": "unattributed",
+      "record_id": 22,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #22"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:28:49.278322+00:00",
+      "origin": "unattributed",
+      "record_id": 18,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #18"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:20:58.027885+00:00",
+      "origin": "unattributed",
+      "record_id": 14,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #14"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:12:12.631715+00:00",
+      "origin": "unattributed",
+      "record_id": 10,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #10"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:06:17.012778+00:00",
+      "origin": "unattributed",
+      "record_id": 6,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #6"
+    },
+    {
+      "attributes": {
+        "attempts": 0,
+        "entity": "inquiry"
+      },
+      "occurred_at": "2026-12-04T15:00:42.685313+00:00",
+      "origin": "unattributed",
+      "record_id": 2,
+      "resource": "crm",
+      "status": "pending",
+      "title": "CRM queue #2"
+    }
+  ],
+  "limit": 15,
+  "page": 1
+}

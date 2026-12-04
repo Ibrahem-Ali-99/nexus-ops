@@ -1,0 +1,262 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "attributes": {
+        "category": "other",
+        "email": 136,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:42:06.756351+00:00",
+      "origin": "synthetic",
+      "record_id": 20,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #20"
+    },
+    {
+      "attributes": {
+        "category": "other",
+        "email": 130,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "high",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:41:54.502968+00:00",
+      "origin": "synthetic",
+      "record_id": 19,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #19"
+    },
+    {
+      "attributes": {
+        "category": "access",
+        "email": 129,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:41:53.884637+00:00",
+      "origin": "synthetic",
+      "record_id": 18,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #18"
+    },
+    {
+      "attributes": {
+        "category": "other",
+        "email": 115,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:36:07.037188+00:00",
+      "origin": "synthetic",
+      "record_id": 17,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #17"
+    },
+    {
+      "attributes": {
+        "category": "other",
+        "email": 109,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "high",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:35:54.714452+00:00",
+      "origin": "synthetic",
+      "record_id": 16,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #16"
+    },
+    {
+      "attributes": {
+        "category": "access",
+        "email": 108,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:35:54.139811+00:00",
+      "origin": "synthetic",
+      "record_id": 15,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #15"
+    },
+    {
+      "attributes": {
+        "category": "other",
+        "email": 94,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:29:07.550747+00:00",
+      "origin": "synthetic",
+      "record_id": 14,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #14"
+    },
+    {
+      "attributes": {
+        "category": "other",
+        "email": 88,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "high",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:28:55.477365+00:00",
+      "origin": "synthetic",
+      "record_id": 13,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #13"
+    },
+    {
+      "attributes": {
+        "category": "access",
+        "email": 87,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:28:54.926472+00:00",
+      "origin": "synthetic",
+      "record_id": 12,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #12"
+    },
+    {
+      "attributes": {
+        "category": "other",
+        "email": 71,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:21:31.810234+00:00",
+      "origin": "synthetic",
+      "record_id": 11,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #11"
+    },
+    {
+      "attributes": {
+        "category": "other",
+        "email": 65,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "high",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:21:13.667187+00:00",
+      "origin": "synthetic",
+      "record_id": 10,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #10"
+    },
+    {
+      "attributes": {
+        "category": "access",
+        "email": 64,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:21:12.369712+00:00",
+      "origin": "synthetic",
+      "record_id": 9,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #9"
+    },
+    {
+      "attributes": {
+        "category": "other",
+        "email": 56,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:12:30.088320+00:00",
+      "origin": "synthetic",
+      "record_id": 8,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #8"
+    },
+    {
+      "attributes": {
+        "category": "other",
+        "email": 50,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "high",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:12:18.364254+00:00",
+      "origin": "synthetic",
+      "record_id": 7,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #7"
+    },
+    {
+      "attributes": {
+        "category": "access",
+        "email": 49,
+        "first_response_due": "2026-12-07T11:00:00+00:00",
+        "priority": "normal",
+        "resolution_due": "2026-12-08T15:00:00+00:00",
+        "sla_cycle": 1,
+        "sla_state": "outstanding"
+      },
+      "occurred_at": "2026-12-04T15:12:17.819227+00:00",
+      "origin": "synthetic",
+      "record_id": 6,
+      "resource": "ticket",
+      "status": "open",
+      "title": "Ticket #6"
+    }
+  ],
+  "limit": 15,
+  "page": 1
+}

@@ -175,7 +175,7 @@ Produce measurable security, 15-minute soak preflight, controlled failure recove
 - [x] 15-minute preflight completed (900.11 s); **4h soak not authorized** (free RAM &lt; 4 GiB) → sustained reliability **incomplete**
 - [x] Docs: `docs/phase-9e-*.md`
 - [x] Phase **9E.1** OpenSSL remediation (`3.5.10`) — Trivy OpenSSL blockers cleared; soak still incomplete
-- [ ] Public publish / Phase 9F — **not started** (stop here)
+- [x] Phase **9F** Option 1+2 implemented locally (static showcase + supervised runbook); **public deploy pending authorization**
 
 ### Exclusions
 
@@ -183,31 +183,33 @@ Purchases; public exposure; Docker Desktop/WSL restarts; operational mutations; 
 
 ---
 
-## 9F — Reliability, monitoring, and disaster recovery
+## 9F — Customer showcase (Option 1 + 2) + sustained-ops backlog
 
-### Objectives
+### Objectives (authorized 2026-12-04)
 
-Produce sustained-ops evidence appropriate to the chosen deployment scope (demo vs pilot vs production).
+Ship a **free public interactive dashboard** of the real Operations Command Center against sanitized precomputed records, keep supervised full-stack walkthroughs optional, and defer dedicated GPU hosting.
 
 ### Milestones
 
-1. Define RTO/RPO targets per scope.
-2. Off-host encrypted backup custody + second-host restore rehearsal (NIST CP-9 testing spirit).
-3. Monitoring ownership: health, queue depth, disk, GPU memory; alert path.
-4. Time-boxed soak (e.g., 72h) with synthetic load under `OLLAMA_NUM_PARALLEL=1`.
-5. Incident response runbook for demo/pilot (contacts, kill switch, disclosure rules).
-6. Image advisory remediation or signed risk acceptance.
+1. [x] Feasibility options + owner approval (Option 1 + 2; GPU deferred)
+2. [x] Verify free hosting limits (Cloudflare Pages preferred; GitHub Pages fallback)
+3. [x] Sanitized fixture export from greenfield-verified workflows
+4. [x] Showcase mode reusing real dashboard components + dark mode + disclosures/evidence links
+5. [x] Local verification (`eval/results/phase-9f-showcase-verification.json`)
+6. [x] Option 2 supervised walkthrough runbook (no public local-stack exposure)
+7. [ ] **Owner authorization** → public Cloudflare Pages (or approved fallback) deploy
+8. [ ] Sustained-ops backlog (soak/DR/RTO) remains tracked for live-API scopes — incomplete from 9E
 
 ### Exit criteria
 
-- [ ] Measured restore meeting stated RTO/RPO on isolated resources
-- [ ] Soak report with incidents and resolutions
-- [ ] Monitoring screenshots/alerts tested
-- [ ] Scope distinction preserved (demo ≠ production)
+- [x] Interactive static showcase verified locally
+- [ ] Public HTTPS showcase URL live (blocked on authorization)
+- [x] Scope distinction preserved (precomputed public demo ≠ production; Option 2 supervised only)
+- [ ] Live-API restricted showcase / soak/DR — still incomplete
 
 ### Exclusions
 
-Multi-region active-active; unpaid enterprise SRE staffing claims.
+Purchases; public full-stack; unsupervised tunnels; dedicated GPU; claiming production readiness.
 
 ---
 

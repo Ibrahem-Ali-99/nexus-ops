@@ -1,0 +1,187 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "attributes": {
+        "invoice": 48,
+        "reason": "human_review_required"
+      },
+      "occurred_at": "2026-12-04T15:41:40.539165+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000048,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 47,
+        "reason": "missing_goods_receipt"
+      },
+      "occurred_at": "2026-12-04T15:41:39.409801+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000047,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 46,
+        "reason": "missing_purchase_order"
+      },
+      "occurred_at": "2026-12-04T15:41:38.290701+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000046,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 45,
+        "reason": "price_mismatch"
+      },
+      "occurred_at": "2026-12-04T15:41:37.216400+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000045,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 43,
+        "reason": "human_review_required"
+      },
+      "occurred_at": "2026-12-04T15:35:41.154394+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000043,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 42,
+        "reason": "missing_goods_receipt"
+      },
+      "occurred_at": "2026-12-04T15:35:40.124728+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000042,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 41,
+        "reason": "missing_purchase_order"
+      },
+      "occurred_at": "2026-12-04T15:35:39.148500+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000041,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 40,
+        "reason": "price_mismatch"
+      },
+      "occurred_at": "2026-12-04T15:35:38.125089+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000040,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 39,
+        "reason": "quantity_mismatch"
+      },
+      "occurred_at": "2026-12-04T15:35:37.093141+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000039,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 37,
+        "reason": "human_review_required"
+      },
+      "occurred_at": "2026-12-04T15:28:42.541736+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000037,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 36,
+        "reason": "missing_goods_receipt"
+      },
+      "occurred_at": "2026-12-04T15:28:41.870799+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000036,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 35,
+        "reason": "missing_purchase_order"
+      },
+      "occurred_at": "2026-12-04T15:28:41.336613+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000035,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 34,
+        "reason": "price_mismatch"
+      },
+      "occurred_at": "2026-12-04T15:28:40.739113+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000034,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 33,
+        "reason": "quantity_mismatch"
+      },
+      "occurred_at": "2026-12-04T15:28:40.196016+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000033,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 32,
+        "reason": "missing_purchase_order"
+      },
+      "occurred_at": "2026-12-04T15:25:51.860801+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000032,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    }
+  ],
+  "limit": 15,
+  "page": 1
+}

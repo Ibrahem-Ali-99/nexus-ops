@@ -1,0 +1,49 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "metric": "approvals",
+      "occurred_at": "2026-12-04T18:29:53.845492+00:00",
+      "origin": "unattributed",
+      "record_id": 58,
+      "status": "expired"
+    },
+    {
+      "metric": "approvals",
+      "occurred_at": "2026-12-04T18:29:53.845492+00:00",
+      "origin": "unattributed",
+      "record_id": 57,
+      "status": "rejected"
+    },
+    {
+      "metric": "approvals",
+      "occurred_at": "2026-12-04T16:57:24.622933+00:00",
+      "origin": "unattributed",
+      "record_id": 44,
+      "status": "expired"
+    },
+    {
+      "metric": "approvals",
+      "occurred_at": "2026-12-04T16:57:24.622933+00:00",
+      "origin": "unattributed",
+      "record_id": 43,
+      "status": "rejected"
+    },
+    {
+      "metric": "email",
+      "occurred_at": "2026-12-04T15:45:20.517733+00:00",
+      "origin": "synthetic",
+      "record_id": 146,
+      "status": "received"
+    },
+    {
+      "metric": "approvals",
+      "occurred_at": "2026-12-04T15:45:20.516343+00:00",
+      "origin": "unattributed",
+      "record_id": 42,
+      "status": "approved"
+    }
+  ],
+  "limit": 6,
+  "page": 1
+}

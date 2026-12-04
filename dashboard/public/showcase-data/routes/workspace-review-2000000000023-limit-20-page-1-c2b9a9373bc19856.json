@@ -1,0 +1,21 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "inquiry": 23,
+      "reason": "EXTRACTION_REQUIRES_REVIEW"
+    },
+    "occurred_at": "2026-12-04T15:42:21.409346+00:00",
+    "origin": "synthetic",
+    "record_id": 2000000000023,
+    "resource": "review",
+    "status": "review",
+    "title": "Sales qualification"
+  },
+  "sections": []
+}

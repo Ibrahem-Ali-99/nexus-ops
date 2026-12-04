@@ -1,0 +1,42 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [
+      {
+        "attributes": {},
+        "event_id": 1000000000353,
+        "occurred_at": "2026-12-04T15:41:55.675353+00:00",
+        "section": "processing",
+        "status": "duplicate",
+        "title": "email_duplicate"
+      },
+      {
+        "attributes": {},
+        "event_id": 1000000000352,
+        "occurred_at": "2026-12-04T15:41:55.130556+00:00",
+        "section": "processing",
+        "status": "accepted",
+        "title": "email_persisted"
+      }
+    ],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "attachments": "none"
+    },
+    "occurred_at": "2026-12-04T15:41:55.130906+00:00",
+    "origin": "synthetic",
+    "record_id": 131,
+    "resource": "email",
+    "status": "received",
+    "title": "Email #131"
+  },
+  "sections": [
+    {
+      "count": 2,
+      "section": "processing"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "phase": "9F",
+  "kind": "showcase_verification",
+  "generated_at": "2026-12-04T18:56:26+00:00",
+  "ok": true,
+  "passed": 23,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "fixtures_present",
+      "ok": true,
+      "detail": "routes=498"
+    },
+    {
+      "name": "disclosure_meta",
+      "ok": true,
+      "detail": "This public environment uses precomputed, sanitized business records. It does not execute live AI workflows and does not connect to operational infrastructure."
+    },
+    {
+      "name": "link_github",
+      "ok": true,
+      "detail": "https://github.com/Ibrahem-Ali-99/nexus-ops"
+    },
+    {
+      "name": "link_ci",
+      "ok": true,
+      "detail": "https://github.com/Ibrahem-Ali-99/nexus-ops/actions"
+    },
+    {
+      "name": "link_acceptance",
+      "ok": true,
+      "detail": "https://github.com/Ibrahem-Ali-99/nexus-ops/blob/main/docs/phase-9c-end-to-end-acceptance.md"
+    },
+    {
+      "name": "live_ai_flag",
+      "ok": true,
+      "detail": "false"
+    },
+    {
+      "name": "fixture_sanitization",
+      "ok": true,
+      "detail": "no high-risk secret patterns in showcase-data"
+    },
+    {
+      "name": "showcase_build",
+      "ok": true,
+      "detail": "npm run build:showcase"
+    },
+    {
+      "name": "dist_index",
+      "ok": true,
+      "detail": "dashboard\\dist\\index.html"
+    },
+    {
+      "name": "disclosure_ui",
+      "ok": true,
+      "detail": "Precomputed showcase"
+    },
+    {
+      "name": "disclosure_ui_live",
+      "ok": true,
+      "detail": "does not execute live AI workflows"
+    },
+    {
+      "name": "github_link_bundle",
+      "ok": true,
+      "detail": "github.com/Ibrahem-Ali-99/nexus-ops"
+    },
+    {
+      "name": "showcase_client_wired",
+      "ok": true,
+      "detail": "showcase-data client present"
+    },
+    {
+      "name": "dist__headers",
+      "ok": true,
+      "detail": "dashboard\\dist\\_headers"
+    },
+    {
+      "name": "dist__redirects",
+      "ok": true,
+      "detail": "dashboard\\dist\\_redirects"
+    },
+    {
+      "name": "dist_manifest.json",
+      "ok": true,
+      "detail": "dashboard\\dist\\showcase-data\\manifest.json"
+    },
+    {
+      "name": "dist_meta.json",
+      "ok": true,
+      "detail": "dashboard\\dist\\showcase-data\\meta.json"
+    },
+    {
+      "name": "header_Content-Security-Policy",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "header_X-Frame-Options",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "header_X-Content-Type-Options",
+      "ok": true,
+      "detail": "present"
+    },
+    {
+      "name": "doc_phase-9f-public-showcase.md",
+      "ok": true,
+      "detail": "docs\\phase-9f-public-showcase.md"
+    },
+    {
+      "name": "doc_phase-9f-supervised-walkthrough.md",
+      "ok": true,
+      "detail": "docs\\phase-9f-supervised-walkthrough.md"
+    },
+    {
+      "name": "doc_2026-12-04-phase-9f-showcase-design.md",
+      "ok": true,
+      "detail": "docs\\superpowers\\specs\\2026-12-04-phase-9f-showcase-design.md"
+    }
+  ],
+  "public_deploy_authorized": false,
+  "note": "Local verification only. Public deployment and external account changes require explicit authorization."
+}

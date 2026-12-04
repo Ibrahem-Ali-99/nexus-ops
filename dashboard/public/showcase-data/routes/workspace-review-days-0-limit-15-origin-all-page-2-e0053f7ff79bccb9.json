@@ -1,0 +1,197 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "attributes": {
+        "category": "other",
+        "email": 119,
+        "priority": "low",
+        "reason": "OTHER_CATEGORY_REVIEW",
+        "review_key": 3
+      },
+      "occurred_at": "2026-12-04T15:36:55.132000+00:00",
+      "origin": "synthetic",
+      "record_id": 7000000000003,
+      "resource": "review",
+      "status": "pending",
+      "title": "Processing review"
+    },
+    {
+      "attributes": {
+        "inquiry": 19,
+        "reason": "human_review_required",
+        "task": 19
+      },
+      "occurred_at": "2026-12-04T15:36:22.801846+00:00",
+      "origin": "synthetic",
+      "record_id": 6000000000019,
+      "resource": "review",
+      "status": "review_required",
+      "title": "Sales follow-up draft"
+    },
+    {
+      "attributes": {
+        "inquiry": 19,
+        "reason": "EXTRACTION_REQUIRES_REVIEW"
+      },
+      "occurred_at": "2026-12-04T15:36:22.801846+00:00",
+      "origin": "synthetic",
+      "record_id": 2000000000019,
+      "resource": "review",
+      "status": "review",
+      "title": "Sales qualification"
+    },
+    {
+      "attributes": {
+        "draft": 17,
+        "reason": "human_review_required",
+        "ticket": 17
+      },
+      "occurred_at": "2026-12-04T15:36:07.056913+00:00",
+      "origin": "synthetic",
+      "record_id": 5000000000017,
+      "resource": "review",
+      "status": "review_required",
+      "title": "Support response draft"
+    },
+    {
+      "attributes": {
+        "draft": 16,
+        "reason": "human_review_required",
+        "ticket": 16
+      },
+      "occurred_at": "2026-12-04T15:35:54.730890+00:00",
+      "origin": "synthetic",
+      "record_id": 5000000000016,
+      "resource": "review",
+      "status": "review_required",
+      "title": "Support response draft"
+    },
+    {
+      "attributes": {
+        "draft": 15,
+        "reason": "human_review_required",
+        "ticket": 15
+      },
+      "occurred_at": "2026-12-04T15:35:54.156795+00:00",
+      "origin": "synthetic",
+      "record_id": 5000000000015,
+      "resource": "review",
+      "status": "review_required",
+      "title": "Support response draft"
+    },
+    {
+      "attributes": {
+        "inquiry": 18,
+        "reason": "human_review_required",
+        "task": 18
+      },
+      "occurred_at": "2026-12-04T15:35:51.447649+00:00",
+      "origin": "synthetic",
+      "record_id": 6000000000018,
+      "resource": "review",
+      "status": "review_required",
+      "title": "Sales follow-up draft"
+    },
+    {
+      "attributes": {
+        "inquiry": 18,
+        "reason": "EXTRACTION_REQUIRES_REVIEW"
+      },
+      "occurred_at": "2026-12-04T15:35:51.447649+00:00",
+      "origin": "synthetic",
+      "record_id": 2000000000018,
+      "resource": "review",
+      "status": "review",
+      "title": "Sales qualification"
+    },
+    {
+      "attributes": {
+        "inquiry": 17,
+        "reason": "human_review_required",
+        "task": 17
+      },
+      "occurred_at": "2026-12-04T15:35:48.704520+00:00",
+      "origin": "synthetic",
+      "record_id": 6000000000017,
+      "resource": "review",
+      "status": "review_required",
+      "title": "Sales follow-up draft"
+    },
+    {
+      "attributes": {
+        "inquiry": 16,
+        "reason": "human_review_required",
+        "task": 16
+      },
+      "occurred_at": "2026-12-04T15:35:46.041689+00:00",
+      "origin": "synthetic",
+      "record_id": 6000000000016,
+      "resource": "review",
+      "status": "review_required",
+      "title": "Sales follow-up draft"
+    },
+    {
+      "attributes": {
+        "inquiry": 16,
+        "reason": "EXTRACTION_REQUIRES_REVIEW"
+      },
+      "occurred_at": "2026-12-04T15:35:46.041689+00:00",
+      "origin": "synthetic",
+      "record_id": 2000000000016,
+      "resource": "review",
+      "status": "review",
+      "title": "Sales qualification"
+    },
+    {
+      "attributes": {
+        "invoice": 43,
+        "reason": "human_review_required"
+      },
+      "occurred_at": "2026-12-04T15:35:41.154394+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000043,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 42,
+        "reason": "missing_goods_receipt"
+      },
+      "occurred_at": "2026-12-04T15:35:40.124728+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000042,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 41,
+        "reason": "missing_purchase_order"
+      },
+      "occurred_at": "2026-12-04T15:35:39.148500+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000041,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    },
+    {
+      "attributes": {
+        "invoice": 40,
+        "reason": "price_mismatch"
+      },
+      "occurred_at": "2026-12-04T15:35:38.125089+00:00",
+      "origin": "unattributed",
+      "record_id": 1000000000040,
+      "resource": "review",
+      "status": "review",
+      "title": "Invoice discrepancy"
+    }
+  ],
+  "limit": 15,
+  "page": 2
+}

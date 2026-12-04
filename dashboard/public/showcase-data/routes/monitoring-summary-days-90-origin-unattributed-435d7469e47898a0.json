@@ -1,0 +1,70 @@
+{
+  "latency": [
+    {
+      "median_ms": 5.0,
+      "metric": "invoice_extraction",
+      "p95_ms": 8243.9,
+      "p99_ms": null,
+      "samples": 50
+    }
+  ],
+  "observed_at": "2026-12-04T20:04:17.815902+00:00",
+  "outcomes": [
+    {
+      "count": 9,
+      "metric": "crm",
+      "status": "pending"
+    },
+    {
+      "count": 9,
+      "metric": "duplicate_prevention",
+      "status": "document"
+    },
+    {
+      "count": 4,
+      "metric": "invoices",
+      "status": "human_review_required"
+    },
+    {
+      "count": 2,
+      "metric": "invoices",
+      "status": "matched"
+    },
+    {
+      "count": 4,
+      "metric": "invoices",
+      "status": "missing_goods_receipt"
+    },
+    {
+      "count": 7,
+      "metric": "invoices",
+      "status": "missing_purchase_order"
+    },
+    {
+      "count": 22,
+      "metric": "invoices",
+      "status": "not_reconciled"
+    },
+    {
+      "count": 4,
+      "metric": "invoices",
+      "status": "price_mismatch"
+    },
+    {
+      "count": 2,
+      "metric": "invoices",
+      "status": "quantity_mismatch"
+    }
+  ],
+  "retries": [
+    {
+      "completed": 35,
+      "failed": 1,
+      "retried": 9,
+      "stage": "document_processing",
+      "total": 54
+    }
+  ],
+  "sla": [],
+  "throughput": []
+}

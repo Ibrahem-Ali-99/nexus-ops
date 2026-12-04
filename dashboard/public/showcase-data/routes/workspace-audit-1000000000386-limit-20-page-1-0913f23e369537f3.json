@@ -1,0 +1,22 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "related_id": 146,
+      "related_resource": "email",
+      "section": "processing"
+    },
+    "occurred_at": "2026-12-04T15:45:20.516343+00:00",
+    "origin": "synthetic",
+    "record_id": 1000000000386,
+    "resource": "audit",
+    "status": "accepted",
+    "title": "email_persisted"
+  },
+  "sections": []
+}

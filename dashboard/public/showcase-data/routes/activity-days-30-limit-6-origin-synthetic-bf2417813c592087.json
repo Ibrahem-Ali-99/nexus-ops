@@ -1,0 +1,49 @@
+{
+  "has_next": true,
+  "items": [
+    {
+      "metric": "email",
+      "occurred_at": "2026-12-04T15:45:20.517733+00:00",
+      "origin": "synthetic",
+      "record_id": 146,
+      "status": "received"
+    },
+    {
+      "metric": "classification",
+      "occurred_at": "2026-12-04T15:45:20.516343+00:00",
+      "origin": "synthetic",
+      "record_id": 90,
+      "status": "operations"
+    },
+    {
+      "metric": "routing",
+      "occurred_at": "2026-12-04T15:45:20.516343+00:00",
+      "origin": "synthetic",
+      "record_id": 88,
+      "status": "processing"
+    },
+    {
+      "metric": "email",
+      "occurred_at": "2026-12-04T15:45:12.730785+00:00",
+      "origin": "synthetic",
+      "record_id": 145,
+      "status": "received"
+    },
+    {
+      "metric": "classification",
+      "occurred_at": "2026-12-04T15:45:12.729056+00:00",
+      "origin": "synthetic",
+      "record_id": 89,
+      "status": "operations"
+    },
+    {
+      "metric": "routing",
+      "occurred_at": "2026-12-04T15:45:12.729056+00:00",
+      "origin": "synthetic",
+      "record_id": 87,
+      "status": "processing"
+    }
+  ],
+  "limit": 6,
+  "page": 1
+}

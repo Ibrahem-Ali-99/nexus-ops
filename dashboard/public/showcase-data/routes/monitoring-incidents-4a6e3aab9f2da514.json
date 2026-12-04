@@ -1,0 +1,102 @@
+{
+  "external_delivery": "disabled",
+  "incidents": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "thresholds": [
+    {
+      "breached": null,
+      "checked_at": null,
+      "consecutive": 2,
+      "enabled": true,
+      "freshness": "unprobed",
+      "minimum_spacing_seconds": 60,
+      "signal": "crm_backlog",
+      "streak": null,
+      "threshold": 10,
+      "value": null,
+      "window_minutes": 10
+    },
+    {
+      "breached": null,
+      "checked_at": null,
+      "consecutive": 2,
+      "enabled": true,
+      "freshness": "unprobed",
+      "minimum_spacing_seconds": 60,
+      "signal": "espocrm_health",
+      "streak": null,
+      "threshold": 1,
+      "value": null,
+      "window_minutes": 10
+    },
+    {
+      "breached": null,
+      "checked_at": null,
+      "consecutive": 2,
+      "enabled": true,
+      "freshness": "unprobed",
+      "minimum_spacing_seconds": 60,
+      "signal": "n8n_health",
+      "streak": null,
+      "threshold": 1,
+      "value": null,
+      "window_minutes": 10
+    },
+    {
+      "breached": null,
+      "checked_at": null,
+      "consecutive": 2,
+      "enabled": true,
+      "freshness": "unprobed",
+      "minimum_spacing_seconds": 60,
+      "signal": "notification_backlog",
+      "streak": null,
+      "threshold": 5,
+      "value": null,
+      "window_minutes": 10
+    },
+    {
+      "breached": null,
+      "checked_at": null,
+      "consecutive": 2,
+      "enabled": true,
+      "freshness": "unprobed",
+      "minimum_spacing_seconds": 60,
+      "signal": "ollama_health",
+      "streak": null,
+      "threshold": 1,
+      "value": null,
+      "window_minutes": 10
+    },
+    {
+      "breached": null,
+      "checked_at": null,
+      "consecutive": 2,
+      "enabled": true,
+      "freshness": "unprobed",
+      "minimum_spacing_seconds": 60,
+      "signal": "overdue_processing",
+      "streak": null,
+      "threshold": 1,
+      "value": null,
+      "window_minutes": 15
+    },
+    {
+      "breached": null,
+      "checked_at": null,
+      "consecutive": 2,
+      "enabled": true,
+      "freshness": "unprobed",
+      "minimum_spacing_seconds": 60,
+      "signal": "routing_failures",
+      "streak": null,
+      "threshold": 3,
+      "value": null,
+      "window_minutes": 15
+    }
+  ]
+}

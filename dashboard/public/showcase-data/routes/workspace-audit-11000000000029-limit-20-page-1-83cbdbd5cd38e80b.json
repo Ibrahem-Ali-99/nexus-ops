@@ -1,0 +1,22 @@
+{
+  "events": {
+    "has_next": false,
+    "items": [],
+    "limit": 20,
+    "page": 1
+  },
+  "record": {
+    "attributes": {
+      "related_id": 41,
+      "related_resource": "approval",
+      "section": "approval_history"
+    },
+    "occurred_at": "2026-12-04T15:45:18.444611+00:00",
+    "origin": "unattributed",
+    "record_id": 11000000000029,
+    "resource": "audit",
+    "status": "recorded",
+    "title": "unauthorized"
+  },
+  "sections": []
+}
