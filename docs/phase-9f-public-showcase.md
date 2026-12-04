@@ -1,11 +1,11 @@
 # Phase 9F — Public interactive showcase
 
 **Status:** Publicly hosted on Cloudflare free tier (Workers Static Assets).  
-**Live URL:** https://nexus-ops.holistic-lizard.workers.dev  
+**Live URL:** https://nexus-ops.hurricane-velociraptor.workers.dev  
 **Companion design:** [showcase design](superpowers/specs/2026-12-04-phase-9f-showcase-design.md) · [plan](superpowers/plans/2026-12-04-phase-9f-showcase.md)  
 **Option 2:** [Supervised walkthrough](phase-9f-supervised-walkthrough.md)
 
-> Prefer `nexus-ops.pages.dev` once the temporary Cloudflare preview account is claimed and a Pages project can be created under the free plan. Until then the Workers Static Assets URL above is the canonical public showcase.
+> Cloudflare free-tier Workers Static Assets URL above is live. Prefer `nexus-ops.pages.dev` after claiming the temporary Cloudflare preview account and creating a free Pages project. **Claim promptly** or the temporary preview expires.
 
 ## What it is
 
